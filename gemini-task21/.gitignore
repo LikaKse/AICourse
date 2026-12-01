@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Изолированное окружение
+.venv/
+venv/
+
+# Модель и кэш Hugging Face
+.cache/
+*.safetensors
+*.bin
+
+# Runtime-база и экспорты
+data/*.db
+data/*.db-*
+data/*.sqlite
+data/*.sqlite-*
+data/exports/
+.corpus_tmp/
+
+# Логи и временные файлы
+logs/
+*.log
+*.tmp
+.DS_Store

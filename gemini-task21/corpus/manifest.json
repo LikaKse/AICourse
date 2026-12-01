@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "built_at": "2026-12-01T14:37:40+00:00",
+  "documents": [
+    {
+      "origin": "gemini-task12/README.md",
+      "corpus_path": "docs/README-task12.md",
+      "format": "markdown",
+      "title": "День 12. Персонализация ассистента",
+      "sha256": "f9fff94b4136ee90f7f8a4f36df6c8ce43b830ae4ff2ac554086c1642b3b6364",
+      "words": 5701,
+      "chars": 39054,
+      "nonblank_lines": 411,
+      "bytes": 60698
+    },
+    {
+      "origin": "gemini-task12/results/personalization/report.md",
+      "corpus_path": "docs/report-personalization.md",
+      "format": "markdown",
+      "title": "День 12 — эксперимент персонализации",
+      "sha256": "40c3eebd0af35d5111e50b04c26635e2f0e957e2c69040519a919e1c8928b924",
+      "words": 2855,
+      "chars": 21746,
+      "nonblank_lines": 231,
+      "bytes": 37291
+    },
+    {
+      "origin": "gemini-task20/README.md",
+      "corpus_path": "docs/README-task20.md",
+      "format": "markdown",
+      "title": "День 20. Orchestration MCP",
+      "sha256": "591318c1eb2f42baa65607da624113ed4c6834461078c4aac6e6f11f2c011b13",
+      "words": 762,
+      "chars": 6711,
+      "nonblank_lines": 192,
+      "bytes": 9524
+    },
+    {
+      "origin": "gemini-task17/README.md",
+      "corpus_path": "docs/README-task17.md",
+      "format": "markdown",
+      "title": "День 17. Первый инструмент MCP",
+      "sha256": "a8929595eee01d680559b71ec3088b66c40370373c7a0ea8c65745d142ab90a3",
+      "words": 870,
+      "chars": 7448,
+      "nonblank_lines": 223,
+      "bytes": 9632
+    },
+    {
+      "origin": "gemini-task20/DEMO.md",
+      "corpus_path": "docs/DEMO-task20.md",
+      "format": "markdown",
+      "title": "Сценарий видео Дня 20",
+      "sha256": "4b440990ed7e2c9e4585c832e6114a820f90cb764bbe5116c65d61527e28b8eb",
+      "words": 275,
+      "chars": 2342,
+      "nonblank_lines": 70,
+      "bytes": 3201
+    },
+    {
+      "origin": "gemini-task18/DEMO.md",
+      "corpus_path": "docs/DEMO-task18.md",
+      "format": "markdown",
+      "title": "Сценарий видео Дня 18",
+      "sha256": "283657da423fd30f43f10485e1335221d0842c3202465a256aa4129eb201c59a",
+      "words": 236,
+      "chars": 1905,
+      "nonblank_lines": 62,
+      "bytes": 2608
+    },
+    {
+      "origin": "gemini-task20/flow_agent.py",
+      "corpus_path": "code/flow_agent.py",
+      "format": "python",
+      "title": "Детерминированный state-machine агент для нескольких MCP-серверов.",
+      "sha256": "91a440082cd585997f4c80f271be886b0c98732034e1f6cda668d54ce87b5041",
+      "words": 1072,
+      "chars": 12257,
+      "nonblank_lines": 279,
+      "bytes": 12873
+    },
+    {
+      "origin": "gemini-task17/mcp_client.py",
+      "corpus_path": "code/mcp_client.py",
+      "format": "python",
+      "title": "MCP-клиент для собственного сервера Дня 17.",
+      "sha256": "96c66f37bb449925b582e87fb6644a4ad5525dcffefdc7ee8fd5a2b658bcbe2e",
+      "words": 873,
+      "chars": 9824,
+      "nonblank_lines": 217,
+      "bytes": 10318
+    },
+    {
+      "origin": "gemini-task18/storage.py",
+      "corpus_path": "code/storage.py",
+      "format": "python",
+      "title": "SQLite-хранилище наблюдений и агрегированных отчётов.",
+      "sha256": "d93090f952ca9a46ab1ff72e02975f992df102485d9fa2bd4425666e8c8cb14e",
+      "words": 595,
+      "chars": 8238,
+      "nonblank_lines": 212,
+      "bytes": 8391
+    },
+    {
+      "origin": "gemini-task20/workspace/context.txt",
+      "corpus_path": "text/context.txt",
+      "format": "text",
+      "title": "Контекст закупки: требуется ноутбук для мобильной разработки, бюджет до 2000 USD. Приоритет — автоно",
+      "sha256": "9a5ff4cb2efa80ba38fe37cbc7aabe7228eb5e77d3014c2dcbf6146ee23d2975",
+      "words": 17,
+      "chars": 126,
+      "nonblank_lines": 1,
+      "bytes": 225
+    }
+  ],
+  "totals": {
+    "documents": 10,
+    "words": 13256,
+    "chars": 109651,
+    "nonblank_lines": 1898,
+    "code_nonblank_lines": 708,
+    "prose_words": 10716,
+    "word_equivalent_pages": 26.51,
+    "code_equivalent_pages": 14.16,
+    "format_aware_pages": 35.59,
+    "by_format": {
+      "markdown": 6,
+      "python": 3,
+      "text": 1
+    }
+  }
+}

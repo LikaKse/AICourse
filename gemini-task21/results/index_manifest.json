@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-01T15:49:54+00:00",
+  "database": "/Users/ksevskayanzela/work/AICourse/gemini-task21/data/indexes.db",
+  "fixed": {
+    "active_index_id": "fixed-20261201T145151+0000-ce93549983-e3acc5",
+    "history": [
+      {
+        "index_id": "fixed-20261201T144957+0000-ce93549983-e855c3",
+        "status": "retired",
+        "build_fingerprint": "ce9354998381c0a5d2ad454f9dc1673709acbc34dae630dbf738b5fed24f1de4",
+        "created_at": "2026-12-01T14:49:57+00:00",
+        "chunk_count": 142,
+        "document_count": 10
+      },
+      {
+        "index_id": "fixed-20261201T145151+0000-ce93549983-e3acc5",
+        "status": "ready",
+        "build_fingerprint": "ce9354998381c0a5d2ad454f9dc1673709acbc34dae630dbf738b5fed24f1de4",
+        "created_at": "2026-12-01T14:51:51+00:00",
+        "chunk_count": 142,
+        "document_count": 10
+      }
+    ]
+  },
+  "structural": {
+    "active_index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+    "history": [
+      {
+        "index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+        "status": "ready",
+        "build_fingerprint": "4bfb4d25c4004564b9eaff5d939d124a0616de55e024a06fc01e1e0e0ea171e2",
+        "created_at": "2026-12-01T14:52:49+00:00",
+        "chunk_count": 249,
+        "document_count": 10
+      }
+    ]
+  }
+}

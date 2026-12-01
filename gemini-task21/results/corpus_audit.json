@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-01T14:51:01+00:00",
+  "summary": {
+    "clean": 10,
+    "review_required": 0,
+    "blocked": 0
+  },
+  "items": [
+    {
+      "path": "gemini-task12/README.md",
+      "sha256": "f9fff94b4136ee90f7f8a4f36df6c8ce43b830ae4ff2ac554086c1642b3b6364",
+      "status": "clean",
+      "findings": [],
+      "words": 5701,
+      "chars": 39054,
+      "nonblank_lines": 411,
+      "checked_at": "2026-12-01T14:51:01+00:00",
+      "origin": "gemini-task12/README.md",
+      "corpus_path": "docs/README-task12.md",
+      "format": "markdown"
+    },
+    {
+      "path": "gemini-task12/results/personalization/report.md",
+      "sha256": "40c3eebd0af35d5111e50b04c26635e2f0e957e2c69040519a919e1c8928b924",
+      "status": "clean",
+      "findings": [],
+      "words": 2855,
+      "chars": 21746,
+      "nonblank_lines": 231,
+      "checked_at": "2026-12-01T14:51:01+00:00",
+      "origin": "gemini-task12/results/personalization/report.md",
+      "corpus_path": "docs/report-personalization.md",
+      "format": "markdown"
+    },
+    {
+      "path": "gemini-task20/README.md",
+      "sha256": "591318c1eb2f42baa65607da624113ed4c6834461078c4aac6e6f11f2c011b13",
+      "status": "clean",
+      "findings": [],
+      "words": 762,
+      "chars": 6711,
+      "nonblank_lines": 192,
+      "checked_at": "2026-12-01T14:51:01+00:00",
+      "origin": "gemini-task20/README.md",
+      "corpus_path": "docs/README-task20.md",
+      "format": "markdown"
+    },
+    {
+      "path": "gemini-task17/README.md",
+      "sha256": "a8929595eee01d680559b71ec3088b66c40370373c7a0ea8c65745d142ab90a3",
+      "status": "clean",
+      "findings": [],
+      "words": 870,
+      "chars": 7448,
+      "nonblank_lines": 223,
+      "checked_at": "2026-12-01T14:51:01+00:00",
+      "origin": "gemini-task17/README.md",
+      "corpus_path": "docs/README-task17.md",
+      "format": "markdown"
+    },
+    {
+      "path": "gemini-task20/DEMO.md",
+      "sha256": "4b440990ed7e2c9e4585c832e6114a820f90cb764bbe5116c65d61527e28b8eb",
+      "status": "clean",
+      "findings": [],
+      "words": 275,
+      "chars": 2342,
+      "nonblank_lines": 70,
+      "checked_at": "2026-12-01T14:51:01+00:00",
+      "origin": "gemini-task20/DEMO.md",
+      "corpus_path": "docs/DEMO-task20.md",
+      "format": "markdown"
+    },
+    {
+      "path": "gemini-task18/DEMO.md",
+      "sha256": "283657da423fd30f43f10485e1335221d0842c3202465a256aa4129eb201c59a",
+      "status": "clean",
+      "findings": [],
+      "words": 236,
+      "chars": 1905,
+      "nonblank_lines": 62,
+      "checked_at": "2026-12-01T14:51:01+00:00",
+      "origin": "gemini-task18/DEMO.md",
+      "corpus_path": "docs/DEMO-task18.md",
+      "format": "markdown"
+    },
+    {
+      "path": "gemini-task20/flow_agent.py",
+      "sha256": "91a440082cd585997f4c80f271be886b0c98732034e1f6cda668d54ce87b5041",
+      "status": "clean",
+      "findings": [],
+      "words": 1072,
+      "chars": 12257,
+      "nonblank_lines": 279,
+      "checked_at": "2026-12-01T14:51:01+00:00",
+      "origin": "gemini-task20/flow_agent.py",
+      "corpus_path": "code/flow_agent.py",
+      "format": "python"
+    },
+    {
+      "path": "gemini-task17/mcp_client.py",
+      "sha256": "96c66f37bb449925b582e87fb6644a4ad5525dcffefdc7ee8fd5a2b658bcbe2e",
+      "status": "clean",
+      "findings": [],
+      "words": 873,
+      "chars": 9824,
+      "nonblank_lines": 217,
+      "checked_at": "2026-12-01T14:51:01+00:00",
+      "origin": "gemini-task17/mcp_client.py",
+      "corpus_path": "code/mcp_client.py",
+      "format": "python"
+    },
+    {
+      "path": "gemini-task18/storage.py",
+      "sha256": "d93090f952ca9a46ab1ff72e02975f992df102485d9fa2bd4425666e8c8cb14e",
+      "status": "clean",
+      "findings": [],
+      "words": 595,
+      "chars": 8238,
+      "nonblank_lines": 212,
+      "checked_at": "2026-12-01T14:51:01+00:00",
+      "origin": "gemini-task18/storage.py",
+      "corpus_path": "code/storage.py",
+      "format": "python"
+    },
+    {
+      "path": "gemini-task20/workspace/context.txt",
+      "sha256": "9a5ff4cb2efa80ba38fe37cbc7aabe7228eb5e77d3014c2dcbf6146ee23d2975",
+      "status": "clean",
+      "findings": [],
+      "words": 17,
+      "chars": 126,
+      "nonblank_lines": 1,
+      "checked_at": "2026-12-01T14:51:01+00:00",
+      "origin": "gemini-task20/workspace/context.txt",
+      "corpus_path": "text/context.txt",
+      "format": "text"
+    }
+  ]
+}
