@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "name": "day22-rag-eval",
+  "description": "10 контрольных вопросов по active structural индексу Дня 21. Expected answers и criteria используются только evaluation, не prompt.",
+  "questions": [
+    {
+      "id": "q01_mcp_servers",
+      "category": "architecture",
+      "question": "Какие три MCP-сервера и alias использует агент Дня 20?",
+      "expected_answer": "catalog — собственный Python, search и get_item; notes — собственный Python, search, get_note и summarize; filesystem — официальный @modelcontextprotocol/server-filesystem@2.4.0, read-only, включая read_text_file.",
+      "expected_source": "gemini-task20/README.md",
+      "expected_section": "День 20. Orchestration MCP",
+      "retrieval_scope": "index",
+      "evidence_groups": [
+        {"name": "catalog", "all_of": ["catalog"]},
+        {"name": "notes", "all_of": ["notes"]},
+        {"name": "filesystem", "all_of": ["filesystem", "server-filesystem@2.4.0"]},
+        {"name": "read_only", "any_of": ["read-only", "read only"]}
+      ],
+      "required_facts": [
+        {"id": "catalog", "all_of": ["catalog"]},
+        {"id": "notes", "all_of": ["notes"]},
+        {"id": "filesystem", "all_of": ["filesystem"]},
+        {"id": "readonly", "any_of": ["read-only", "read only"]},
+        {"id": "tools", "all_of": ["get_item", "get_note", "summarize"]}
+      ],
+      "forbidden": ["filesystem умеет писать", "filesystem has write"],
+      "manual_review_if": ["частично", "не уверен"]
+    },
+    {
+      "id": "q02_tool_routing",
+      "category": "MCP",
+      "question": "Как формируются публичные имена MCP-инструментов и почему catalog__search и notes__search не конфликтуют?",
+      "expected_answer": "Публичное имя имеет формат <server_alias>__<original_tool_name>. Маршрут хранится в точной таблице ToolRoute; менеджер берёт готовый маршрут из словаря, не парсит имя и не угадывает сервер.",
+      "expected_source": "gemini-task20/README.md",
+      "expected_section": "Публичные имена и маршрутизация",
+      "retrieval_scope": "index",
+      "evidence_groups": [
+        {"name": "format", "all_of": ["<server_alias>__<original_tool_name>"]},
+        {"name": "route", "all_of": ["ToolRoute"]},
+        {"name": "no_parse", "all_of": ["не парсит"]}
+      ],
+      "required_facts": [
+        {"id": "format", "all_of": ["server_alias", "original_tool_name"]},
+        {"id": "route", "all_of": ["ToolRoute"]},
+        {"id": "no_parse", "any_of": ["не парсит", "не угадывает", "exact"]}
+      ],
+      "forbidden": ["менеджер определяет сервер по префиксу в рантайме"],
+      "manual_review_if": ["частично", "не уверен"]
+    },
+    {
+      "id": "q03_task_errors",
+      "category": "MCP/errors",
+      "question": "Что происходит при 404 и при 5xx/сетевой ошибке в MCP-инструменте get_task Дня 17?",
+      "expected_answer": "404 превращается в TaskNotFound и затем в MCP ToolError. 5xx, сетевая ошибка, таймаут и невалидный JSON превращаются в TaskApiError и затем в MCP ToolError.",
+      "expected_source": "gemini-task17/README.md",
+      "expected_section": "MCP-сервер",
+      "retrieval_scope": "index",
+      "evidence_groups": [
+        {"name": "not_found", "all_of": ["TaskNotFound", "404"]},
+        {"name": "api_error", "all_of": ["TaskApiError", "5xx"]},
+        {"name": "tool_error", "all_of": ["ToolError"]}
+      ],
+      "required_facts": [
+        {"id": "404", "all_of": ["404", "TaskNotFound", "ToolError"]},
+        {"id": "5xx", "all_of": ["5xx", "TaskApiError", "ToolError"]},
+        {"id": "network", "any_of": ["сеть", "network", "таймаут", "timeout", "невалидный JSON"]}
+      ],
+      "forbidden": ["404 возвращает пустой Task", "404 возвращает задачу"],
+      "manual_review_if": ["частично", "не уверен"]
+    },
+    {
+      "id": "q04_fetched_at",
+      "category": "storage",
+      "question": "По какому полю ObservationStore фильтрует периоды в read_observations и build_report и почему?",
+      "expected_answer": "По fetched_at — времени получения данных приложением. observed_at хранится отдельно как исходное время API; поэтому каждый запуск учитывается отдельно даже при одинаковом observed_at.",
+      "expected_source": "gemini-task18/storage.py",
+      "expected_section": "SQLite-хранилище наблюдений и агрегированных отчётов.",
+      "retrieval_scope": "index",
+      "evidence_groups": [
+        {"name": "fetched", "all_of": ["Периоды всегда фильтруются по fetched_at"]},
+        {"name": "observed", "all_of": ["observed_at"]},
+        {"name": "reason", "any_of": ["времени получения", "каждый запуск", "отдельно"]}
+      ],
+      "required_facts": [
+        {"id": "fetched", "all_of": ["fetched_at"]},
+        {"id": "observed", "all_of": ["observed_at"]},
+        {"id": "reason", "any_of": ["время получения", "каждый запуск", "отдельно"]}
+      ],
+      "forbidden": ["фильтрация по observed_at", "фильтрует по observed_at"],
+      "manual_review_if": ["частично", "не уверен"]
+    },
+    {
+      "id": "q05_memory_layers",
+      "category": "memory",
+      "question": "Что хранят краткосрочная, рабочая и долговременная память в Дне 12?",
+      "expected_answer": "Краткосрочная — историю текущего диалога; рабочая — текущую задачу: цель, срок, бюджет, ограничения, результаты и статус; долговременная — устойчивые факты, решения и знания. Профиль пользователя хранится отдельно и не является слоем памяти.",
+      "expected_source": "gemini-task12/README.md",
+      "expected_section": "Актуальная архитектура",
+      "retrieval_scope": "index",
+      "evidence_groups": [
+        {"name": "short", "all_of": ["Краткосрочная память", "история текущего диалога"]},
+        {"name": "working", "all_of": ["Рабочая память", "цель", "статус"]},
+        {"name": "long", "all_of": ["Долговременная память", "устойчивые факты"]},
+        {"name": "profile", "all_of": ["Профиль пользователя", "отдельное"]}
+      ],
+      "required_facts": [
+        {"id": "short", "all_of": ["краткосрочная", "диалог"]},
+        {"id": "working", "all_of": ["рабочая", "задач"]},
+        {"id": "long", "all_of": ["долговременная", "факты"]},
+        {"id": "profile", "all_of": ["профиль", "отдельно"]}
+      ],
+      "forbidden": ["профиль хранится в long-term", "профиль — слой памяти"],
+      "manual_review_if": ["частично", "не уверен"]
+    },
+    {
+      "id": "q06_profile_b",
+      "category": "personalization",
+      "question": "Какие настройки у профиля B в отчёте персонализации?",
+      "expected_answer": "length: подробно; code: не показывать; style: формальный.",
+      "expected_source": "gemini-task12/results/personalization/report.md",
+      "expected_section": "Профиль B",
+      "retrieval_scope": "index",
+      "evidence_groups": [
+        {"name": "profile", "all_of": ["Профиль B"]},
+        {"name": "length", "all_of": ["length: подробно"]},
+        {"name": "code", "all_of": ["code: не показывать"]},
+        {"name": "style", "all_of": ["style: формальный"]}
+      ],
+      "required_facts": [
+        {"id": "length", "all_of": ["подробно"]},
+        {"id": "code", "all_of": ["не показывать"]},
+        {"id": "style", "all_of": ["формальный"]}
+      ],
+      "forbidden": ["length: кратко", "code: показывать", "style: неформальный"],
+      "manual_review_if": ["частично", "не уверен"]
+    },
+    {
+      "id": "q07_intent",
+      "category": "python-code",
+      "question": "Какие поля входят в dataclass Intent в flow_agent.py?",
+      "expected_answer": "context: bool; catalog: bool; notes: bool.",
+      "expected_source": "gemini-task20/flow_agent.py",
+      "expected_section": "Intent",
+      "retrieval_scope": "index",
+      "evidence_groups": [
+        {"name": "class", "all_of": ["class Intent"]},
+        {"name": "context", "all_of": ["context: bool"]},
+        {"name": "catalog", "all_of": ["catalog: bool"]},
+        {"name": "notes", "all_of": ["notes: bool"]}
+      ],
+      "required_facts": [
+        {"id": "context", "all_of": ["context"]},
+        {"id": "catalog", "all_of": ["catalog"]},
+        {"id": "notes", "all_of": ["notes"]}
+      ],
+      "forbidden": ["context: str", "catalog: list"],
+      "manual_review_if": ["частично", "не уверен"]
+    },
+    {
+      "id": "q08_content_text",
+      "category": "python-code",
+      "question": "Как _content_text в mcp_client.py собирает текст из result.content?",
+      "expected_answer": "Для TextContent или блока с type=text берётся block.text; объект с model_dump превращается в JSON; остальное — str(block). Блоки склеиваются через перевод строки; если результат пустой или whitespace-only, возвращается пустая строка.",
+      "expected_source": "gemini-task17/mcp_client.py",
+      "expected_section": "_content_text",
+      "retrieval_scope": "index",
+      "evidence_groups": [
+        {"name": "def", "all_of": ["def _content_text"]},
+        {"name": "text", "all_of": ["TextContent", "block.text"]},
+        {"name": "json", "all_of": ["model_dump", "json.dumps"]},
+        {"name": "join", "all_of": ["join(chunks)"]}
+      ],
+      "required_facts": [
+        {"id": "text", "all_of": ["TextContent", "text"]},
+        {"id": "json", "all_of": ["model_dump", "JSON"]},
+        {"id": "str", "any_of": ["str(block)", "str"]},
+        {"id": "join", "any_of": ["перевод строки", "newline", "join"]},
+        {"id": "empty", "any_of": ["пустая строка", "empty", "strip"]}
+      ],
+      "forbidden": ["все блоки заменяются на JSON"],
+      "manual_review_if": ["частично", "не уверен"]
+    },
+    {
+      "id": "q09_demo_observations",
+      "category": "storage/demo",
+      "question": "Что показывает demo Дня 18 по наблюдениям и отчётам?",
+      "expected_answer": "Demo создаёт 4 наблюдения и 2 отчёта: report #1 с двумя записями и report #2 с четырьмя. Финальный record_count=4, observation_ids=[1, 2, 3, 4]; observed_at одинаковый, fetched_at разные.",
+      "expected_source": "gemini-task18/DEMO.md",
+      "expected_section": "2. Демонстрационный запуск",
+      "retrieval_scope": "index",
+      "evidence_groups": [
+        {"name": "runs", "all_of": ["четыре строки"]},
+        {"name": "report1", "all_of": ["report #1", "двумя записями"]},
+        {"name": "report2", "all_of": ["report #2", "четырьмя записями"]},
+        {"name": "ids", "all_of": ["record_count=4", "observation_ids=[1, 2, 3, 4]"]}
+      ],
+      "required_facts": [
+        {"id": "observations", "all_of": ["4"]},
+        {"id": "reports", "all_of": ["2"]},
+        {"id": "report1", "all_of": ["2"]},
+        {"id": "report2", "all_of": ["4"]},
+        {"id": "ids", "all_of": ["1, 2, 3, 4"]},
+        {"id": "fetched", "any_of": ["fetched_at", "разные"]}
+      ],
+      "forbidden": ["3 наблюдения", "1 отчёт", "observation_ids=[1, 2, 3]"],
+      "manual_review_if": ["частично", "не уверен"]
+    },
+    {
+      "id": "q10_model_payload",
+      "category": "python-code/MCP",
+      "question": "Что возвращает MCPCallResult.to_model_payload при is_error=True и при is_error=False?",
+      "expected_answer": "При is_error=True возвращается словарь с error: content или сообщением, что MCP-инструмент завершился с ошибкой. При is_error=False возвращается source=mcp и tool, а result берётся из structured, иначе из content, если они есть.",
+      "expected_source": "gemini-task17/mcp_client.py",
+      "expected_section": "MCPCallResult",
+      "retrieval_scope": "index",
+      "evidence_groups": [
+        {"name": "class", "all_of": ["class MCPCallResult"]},
+        {"name": "error", "all_of": ["is_error", "\"error\""]},
+        {"name": "source", "all_of": ["\"source\": \"mcp\""]},
+        {"name": "result", "all_of": ["structured", "result"]}
+      ],
+      "required_facts": [
+        {"id": "error", "all_of": ["error"]},
+        {"id": "source", "all_of": ["source", "mcp"]},
+        {"id": "tool", "all_of": ["tool"]},
+        {"id": "result", "any_of": ["structured", "content"]}
+      ],
+      "forbidden": ["is_error=True возвращает source"],
+      "manual_review_if": ["частично", "не уверен"]
+    }
+  ]
+}

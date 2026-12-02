@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environments and caches
+.venv/
+venv/
+.cache/
+
+# Runtime
+*.db
+*.db-*
+logs/
+*.log
+*.tmp
+.DS_Store

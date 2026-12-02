@@ -1,0 +1,35 @@
+{
+  "schema_version": "1",
+  "created_at": "2026-12-02T13:16:32+00:00",
+  "run_id": "run_offline-20261202b",
+  "mode": "both",
+  "family": "structural",
+  "top_k": 5,
+  "model": "gemini-3.5-flash-lite",
+  "params": {
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "max_output_tokens": 1024,
+    "thinking_level": "LOW"
+  },
+  "prompt_version": "day22-v1",
+  "dataset_sha256": "6ed2da16f19f77809d38b85fbfd02576fd5644bd136df9be2bb6b7bd6d16b6e6",
+  "task21_db_sha256": "2e91857f8e24f8404f35f350b5fc10ec99e1d5b57155d7864129d37e9a60d656",
+  "active_indices": {
+    "fixed": {
+      "index_id": "fixed-20261201T145151+0000-ce93549983-e3acc5",
+      "build_fingerprint": "ce9354998381c0a5d2ad454f9dc1673709acbc34dae630dbf738b5fed24f1de4",
+      "chunk_count": 142
+    },
+    "structural": {
+      "index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+      "build_fingerprint": "4bfb4d25c4004564b9eaff5d939d124a0616de55e024a06fc01e1e0e0ea171e2",
+      "chunk_count": 249
+    }
+  },
+  "planned_requests": 20,
+  "used_requests": 20,
+  "hard_live_request_limit": 40,
+  "fake_llm": true,
+  "task21_db": "/Users/ksevskayanzela/work/AICourse/gemini-task21/data/indexes.db"
+}

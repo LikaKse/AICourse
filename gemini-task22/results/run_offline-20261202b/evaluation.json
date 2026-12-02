@@ -1,0 +1,1882 @@
+{
+  "summary": {
+    "questions": 10,
+    "requests_planned": 20,
+    "requests_used": 20,
+    "by_mode": {
+      "no-rag": {
+        "generation_miss": 10,
+        "total": 10
+      },
+      "rag": {
+        "correct": 8,
+        "total": 10,
+        "generation_miss": 1,
+        "manual_review": 1
+      }
+    },
+    "by_mode_errors": {
+      "no-rag": {
+        "correct": 0,
+        "retrieval_miss": 0,
+        "generation_miss": 10,
+        "manual_review": 0,
+        "llm_error": 0
+      },
+      "rag": {
+        "correct": 8,
+        "retrieval_miss": 0,
+        "generation_miss": 1,
+        "manual_review": 1,
+        "llm_error": 0
+      }
+    },
+    "error_categories": {
+      "generation_miss": 11,
+      "correct": 8,
+      "manual_review": 1
+    },
+    "no_rag_correct": 0,
+    "rag_correct": 8,
+    "delta_correct": 8,
+    "retrieval": {
+      "structural": {
+        "total": 10,
+        "hits": 10,
+        "document_hits": 10,
+        "ranks": [
+          1,
+          1,
+          4,
+          4,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hit_rate": 1.0,
+        "document_hit_rate": 1.0,
+        "hit_at_1": 0.8,
+        "hit_at_3": 0.8,
+        "hit_at_5": 1.0,
+        "mrr": 0.85
+      }
+    },
+    "manual_review": 1,
+    "llm_errors": 0,
+    "retrieval_misses": 0,
+    "generation_misses": 11
+  },
+  "results": [
+    {
+      "question_id": "q01_mcp_servers",
+      "question": "Какие три MCP-сервера и alias использует агент Дня 20?",
+      "mode": "no-rag",
+      "family": "none",
+      "prompt_sha256": "63d135b91096fdb99489db80969dc1d672d2f9ec48872de7bc5164adfd58dc1e",
+      "prompt": "Вопрос:\nКакие три MCP-сервера и alias использует агент Дня 20?\n\nОтвет:",
+      "retrieval": null,
+      "answer": "Я не располагаю проверенной информацией об этом проекте.",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "incorrect",
+        "matched_facts": [],
+        "failed_facts": [
+          "catalog",
+          "notes",
+          "filesystem",
+          "readonly",
+          "tools"
+        ],
+        "forbidden_hits": [],
+        "notes": []
+      },
+      "error_category": "generation_miss",
+      "citation_ok": true
+    },
+    {
+      "question_id": "q01_mcp_servers",
+      "question": "Какие три MCP-сервера и alias использует агент Дня 20?",
+      "mode": "rag",
+      "family": "structural",
+      "prompt_sha256": "49ceb28f1566dcd66e2d7c7332b0aebddae7721f0b4b5d124efc90f8f42abfd2",
+      "prompt": "Контекст:\n[S1]\nsource: gemini-task20/README.md\nsection: День 20. Orchestration MCP\nchunk_id: chk_65ca925725c9726c3ece\nlines: 1-14\n\n# День 20. Orchestration MCP\n\nОдин агент работает с тремя MCP-серверами:\n\n| Alias | Сервер | Инструменты |\n|---|---|---|\n| `catalog` | собственный Python | `search`, `get_item` |\n| `notes` | собственный Python | `search`, `get_note`, `summarize` |\n| `filesystem` | официальный `@modelcontextprotocol/server-filesystem@2.4.0` | read-only инструменты, включая `read_text_file` |\n\n**Автоматическая оркестрация выполняется детерминированным кодом, а не LLM.**\n`FlowAgent` — state machine: следующий инструмент выбирается по намерению запроса,\nдоступности серверов и результатам предыдущих вызовов. Gemini и API-ключи не\nиспользуются. Это сделано для предсказуемости и офлайн-тестируемости.\n\n[S2]\nsource: gemini-task20/DEMO.md\nsection: 4. Пояснение\nchunk_id: chk_c7a9a9e203be6231d71d\nlines: 70-81\n\n## 4. Пояснение\n\nПроговорить:\n\n1. `MultiMCPManager` держит три независимых соединения.\n2. `ToolRoute` — точная таблица public name → server/original tool.\n3. `catalog__search` и `notes__search` неоднозначности не создают.\n4. `FlowAgent` — state machine: выбор зависит от запроса, доступности и\n   предыдущих результатов.\n5. Пустой search — валидный результат, зависимые шаги пропускаются.\n6. `is_error`, `structured_content` и `content` обрабатываются по контракту MCP SDK.\n7. Filesystem запускается с `--read-only --confine-roots <workspace>`.\n\n[S3]\nsource: gemini-task20/README.md\nsection: Архитектура\nchunk_id: chk_638827a6c6a40d7f7857\nlines: 16-40\n\n## Архитектура\n\n```text\nmain.py\n  │\n  ▼\nMultiMCPManager\n  ├── ServerConnection(\"catalog\")\n  │      AsyncExitStack → ClientSession → stdio\n  ├── ServerConnection(\"notes\")\n  └── ServerConnection(\"filesystem\")\n  │\n  ▼\nUnified tool catalog + exact ToolRoute map\n  │\n  ▼\nFlowAgent (state machine)\n  ├── filesystem__read_text_file\n  ├── catalog__search / catalog__get_item\n  └── notes__search / notes__get_note / notes__summarize\n```\n\nКаждый сервер имеет отдельное `AsyncExitStack` и `ClientSession`. Запуск\nпоследовательный; при закрытии используются LIFO-порядок, чтобы корректно\nвыходить из anyio cancel scopes.\n\n[S4]\nsource: gemini-task20/README.md\nsection: Тесты\nchunk_id: chk_b01e20b8abd29d3cc763\nlines: 203-203\n\n## Тесты\n\n[S5]\nsource: gemini-task17/README.md\nsection: Агент и реестр\nchunk_id: chk_970a81af626f8986113a\nlines: 165-189\n\n## Агент и реестр\n\n`ToolRegistry` объединяет локальные инструменты Дня 6 и MCP `get_task`.\nМодель видит один список `FunctionDeclaration` и сама выбирает инструмент.\nРеестр по имени определяет источник:\n\n- `local` → `local_tools.dispatch`;\n- `mcp` → `TaskMCPClient.call_tool_for_model`.\n\nMCP-результат передаётся модели как:\n\n```json\n{\n  \"source\": \"mcp\",\n  \"tool\": \"get_task\",\n  \"result\": {\n    \"userId\": 1,\n    \"id\": 5,\n    \"title\": \"laboriosam mollitia et enim quasi adipisci quia provident illum\",\n    \"completed\": false\n  }\n}\n```\n\nОшибка инструмента возвращается как `{\"error\": \"...\"}`; цикл агента продолжается.\n\nВопрос:\nКакие три MCP-сервера и alias использует агент Дня 20?\n\nОтвет:",
+      "retrieval": {
+        "family": "structural",
+        "index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+        "status": "hit",
+        "document_hit": true,
+        "evidence_hit": true,
+        "rank_complete": 1,
+        "evidence_groups": {
+          "catalog": true,
+          "notes": true,
+          "filesystem": true,
+          "read_only": true
+        },
+        "ambiguous": false,
+        "chunks": [
+          {
+            "rank": 1,
+            "score": 0.851895,
+            "chunk_id": "chk_65ca925725c9726c3ece",
+            "source": "gemini-task20/README.md",
+            "title": "День 20. Orchestration MCP",
+            "section": "День 20. Orchestration MCP",
+            "section_path": [
+              "День 20. Orchestration MCP"
+            ],
+            "line_start": 1,
+            "line_end": 14,
+            "char_start": 0,
+            "char_end": 685,
+            "text": "# День 20. Orchestration MCP\n\nОдин агент работает с тремя MCP-серверами:\n\n| Alias | Сервер | Инструменты |\n|---|---|---|\n| `catalog` | собственный Python | `search`, `get_item` |\n| `notes` | собственный Python | `search`, `get_note`, `summarize` |\n| `filesystem` | официальный `@modelcontextprotocol/server-filesystem@2.4.0` | read-only инструменты, включая `read_text_file` |\n\n**Автоматическая оркестрация выполняется детерминированным кодом, а не LLM.**\n`FlowAgent` — state machine: следующий инструмент выбирается по намерению запроса,\nдоступности серверов и результатам предыдущих вызовов. Gemini и API-ключи не\nиспользуются. Это сделано для предсказуемости и офлайн-тестируемости."
+          },
+          {
+            "rank": 2,
+            "score": 0.847989,
+            "chunk_id": "chk_c7a9a9e203be6231d71d",
+            "source": "gemini-task20/DEMO.md",
+            "title": "Сценарий видео Дня 20",
+            "section": "4. Пояснение",
+            "section_path": [
+              "Сценарий видео Дня 20",
+              "4. Пояснение"
+            ],
+            "line_start": 70,
+            "line_end": 81,
+            "char_start": 1463,
+            "char_end": 2007,
+            "text": "## 4. Пояснение\n\nПроговорить:\n\n1. `MultiMCPManager` держит три независимых соединения.\n2. `ToolRoute` — точная таблица public name → server/original tool.\n3. `catalog__search` и `notes__search` неоднозначности не создают.\n4. `FlowAgent` — state machine: выбор зависит от запроса, доступности и\n   предыдущих результатов.\n5. Пустой search — валидный результат, зависимые шаги пропускаются.\n6. `is_error`, `structured_content` и `content` обрабатываются по контракту MCP SDK.\n7. Filesystem запускается с `--read-only --confine-roots <workspace>`."
+          },
+          {
+            "rank": 3,
+            "score": 0.845746,
+            "chunk_id": "chk_638827a6c6a40d7f7857",
+            "source": "gemini-task20/README.md",
+            "title": "День 20. Orchestration MCP",
+            "section": "Архитектура",
+            "section_path": [
+              "День 20. Orchestration MCP",
+              "Архитектура"
+            ],
+            "line_start": 16,
+            "line_end": 40,
+            "char_start": 687,
+            "char_end": 1295,
+            "text": "## Архитектура\n\n```text\nmain.py\n  │\n  ▼\nMultiMCPManager\n  ├── ServerConnection(\"catalog\")\n  │      AsyncExitStack → ClientSession → stdio\n  ├── ServerConnection(\"notes\")\n  └── ServerConnection(\"filesystem\")\n  │\n  ▼\nUnified tool catalog + exact ToolRoute map\n  │\n  ▼\nFlowAgent (state machine)\n  ├── filesystem__read_text_file\n  ├── catalog__search / catalog__get_item\n  └── notes__search / notes__get_note / notes__summarize\n```\n\nКаждый сервер имеет отдельное `AsyncExitStack` и `ClientSession`. Запуск\nпоследовательный; при закрытии используются LIFO-порядок, чтобы корректно\nвыходить из anyio cancel scopes."
+          },
+          {
+            "rank": 4,
+            "score": 0.845248,
+            "chunk_id": "chk_b01e20b8abd29d3cc763",
+            "source": "gemini-task20/README.md",
+            "title": "День 20. Orchestration MCP",
+            "section": "Тесты",
+            "section_path": [
+              "День 20. Orchestration MCP",
+              "Тесты"
+            ],
+            "line_start": 203,
+            "line_end": 203,
+            "char_start": 5401,
+            "char_end": 5409,
+            "text": "## Тесты"
+          },
+          {
+            "rank": 5,
+            "score": 0.838746,
+            "chunk_id": "chk_970a81af626f8986113a",
+            "source": "gemini-task17/README.md",
+            "title": "День 17. Первый инструмент MCP",
+            "section": "Агент и реестр",
+            "section_path": [
+              "День 17. Первый инструмент MCP",
+              "Агент и реестр"
+            ],
+            "line_start": 165,
+            "line_end": 189,
+            "char_start": 4003,
+            "char_end": 4619,
+            "text": "## Агент и реестр\n\n`ToolRegistry` объединяет локальные инструменты Дня 6 и MCP `get_task`.\nМодель видит один список `FunctionDeclaration` и сама выбирает инструмент.\nРеестр по имени определяет источник:\n\n- `local` → `local_tools.dispatch`;\n- `mcp` → `TaskMCPClient.call_tool_for_model`.\n\nMCP-результат передаётся модели как:\n\n```json\n{\n  \"source\": \"mcp\",\n  \"tool\": \"get_task\",\n  \"result\": {\n    \"userId\": 1,\n    \"id\": 5,\n    \"title\": \"laboriosam mollitia et enim quasi adipisci quia provident illum\",\n    \"completed\": false\n  }\n}\n```\n\nОшибка инструмента возвращается как `{\"error\": \"...\"}`; цикл агента продолжается."
+          }
+        ]
+      },
+      "answer": "catalog — собственный Python, search и get_item; notes — собственный Python, search, get_note и summarize; filesystem — официальный @modelcontextprotocol/server-filesystem@2.4.0, read-only, включая read_text_file. [S1]",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "correct",
+        "matched_facts": [
+          "catalog",
+          "notes",
+          "filesystem",
+          "readonly",
+          "tools"
+        ],
+        "failed_facts": [],
+        "forbidden_hits": [],
+        "notes": []
+      },
+      "error_category": "correct",
+      "citation_ok": true
+    },
+    {
+      "question_id": "q02_tool_routing",
+      "question": "Как формируются публичные имена MCP-инструментов и почему catalog__search и notes__search не конфликтуют?",
+      "mode": "no-rag",
+      "family": "none",
+      "prompt_sha256": "a13ebe17f6663cb10901c025a218637484453b3d4f0d70ca6444ead02ac6bcc3",
+      "prompt": "Вопрос:\nКак формируются публичные имена MCP-инструментов и почему catalog__search и notes__search не конфликтуют?\n\nОтвет:",
+      "retrieval": null,
+      "answer": "Я не располагаю проверенной информацией об этом проекте.",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "incorrect",
+        "matched_facts": [],
+        "failed_facts": [
+          "format",
+          "route",
+          "no_parse"
+        ],
+        "forbidden_hits": [],
+        "notes": []
+      },
+      "error_category": "generation_miss",
+      "citation_ok": true
+    },
+    {
+      "question_id": "q02_tool_routing",
+      "question": "Как формируются публичные имена MCP-инструментов и почему catalog__search и notes__search не конфликтуют?",
+      "mode": "rag",
+      "family": "structural",
+      "prompt_sha256": "495e72390b0af9aa94efb55812567e51009df00c5e2fc4571e648d736c264240",
+      "prompt": "Контекст:\n[S1]\nsource: gemini-task20/README.md\nsection: Публичные имена и маршрутизация\nchunk_id: chk_d6872f75ffe72f5377ab\nlines: 42-71\n\n## Публичные имена и маршрутизация\n\nФормат:\n\n```text\n<server_alias>__<original_tool_name>\n```\n\nПример:\n\n```text\ncatalog__search\ncatalog__get_item\nnotes__search\nnotes__get_note\nnotes__summarize\nfilesystem__read_text_file\n```\n\n`catalog__search` и `notes__search` имеют одинаковое оригинальное имя `search`.\nМаршрут хранится в точной таблице:\n\n```python\nroutes[\"catalog__search\"] = ToolRoute(\"catalog__search\", \"catalog\", \"search\")\nroutes[\"notes__search\"] = ToolRoute(\"notes__search\", \"notes\", \"search\")\n```\n\nВо время вызова менеджер берёт готовый `ToolRoute` из словаря. Он не парсит\nпубличное имя и не угадывает сервер. Поэтому одинаковые имена на разных\nсерверах не создают неоднозначности.\n\n[S2]\nsource: gemini-task20/README.md\nsection: State-machine FlowAgent\nchunk_id: chk_37c15b4c45d04cbbcc3c\nlines: 73-93\n\n## State-machine FlowAgent\n\n`classify_intent(query)` явно определяет:\n\n- `context` — упоминание контекста/файла/закупки;\n- `catalog` — упоминание каталога/товара/ноутбука;\n- `notes` — упоминание заметки.\n\n`choose_action(state, intent)` выбирает следующий шаг только при необходимости:\n\n1. контекст, если он запрошен и ещё не прочитан;\n2. каталог, если он запрошен и ещё не найден;\n3. товар, если поиск вернул непустой список;\n4. заметки, если они запрошены и ещё не найдены;\n5. заметка, если поиск вернул непустой список;\n6. резюме, если есть выбранная заметка.\n\nШесть вызовов — это пример полного запроса, а не жёстко зашитый цикл.\nЕсли `catalog` недоступен, шаги каталога пропускаются, а `notes` и\n`filesystem` продолжаются. Если `search` вернул пустой список, зависимые\n`get_item`/`get_note`/`summarize` не вызываются.\n\n[S3]\nsource: gemini-task20/flow_agent.py\nsection: classify_intent\nchunk_id: chk_ec932e1a6cf43782a077\nlines: 33-45\n\ndef classify_intent(query: str) -> Intent:\n    \"\"\"Явные правила намерения; не скрытая эвристика в глубине агента.\"\"\"\n    text = query.casefold()\n    wants_context = any(word in text for word in (\"контекст\", \"context\", \"файл\", \"file\", \"закупк\"))\n    wants_notes = any(word in text for word in (\"заметк\", \"note\", \"notes\"))\n    explicit_catalog = any(word in text for word in (\"каталог\", \"catalog\", \"товар\", \"product\", \"ноутбук\"))\n    # \"laptop\" — поисковый термин; если запрос явно про заметки, не включаем каталог.\n    wants_catalog = explicit_catalog or (\"laptop\" in text and not wants_notes)\n    if not (wants_context or wants_catalog or wants_notes):\n        # Общий запрос: пробуем оба содержательных источника, без файла.\n        wants_catalog = True\n        wants_notes = True\n    return Intent(context=wants_context, catalog=wants_catalog, notes=wants_notes)\n\n[S4]\nsource: gemini-task20/DEMO.md\nsection: 4. Пояснение\nchunk_id: chk_c7a9a9e203be6231d71d\nlines: 70-81\n\n## 4. Пояснение\n\nПроговорить:\n\n1. `MultiMCPManager` держит три независимых соединения.\n2. `ToolRoute` — точная таблица public name → server/original tool.\n3. `catalog__search` и `notes__search` неоднозначности не создают.\n4. `FlowAgent` — state machine: выбор зависит от запроса, доступности и\n   предыдущих результатов.\n5. Пустой search — валидный результат, зависимые шаги пропускаются.\n6. `is_error`, `structured_content` и `content` обрабатываются по контракту MCP SDK.\n7. Filesystem запускается с `--read-only --confine-roots <workspace>`.\n\n[S5]\nsource: gemini-task20/flow_agent.py\nsection: FlowAgent\nchunk_id: chk_0b5b3a3d1bac2a25f6ee\nlines: 205-223\n\n            elif action.key == \"catalog_search\":\n                model = CatalogSearch.model_validate(payload)\n                state.catalog_items = model.items\n                if not model.items:\n                    return self._record(action, result, \"empty\", reason=\"товары не найдены\")\n            elif action.key == \"catalog_item\":\n                model = CatalogItem.model_validate(payload)\n                state.item = model\n            elif action.key == \"notes_search\":\n                model = NotesSearch.model_validate(payload)\n                state.notes = model.items\n                if not model.items:\n                    return self._record(action, result, \"empty\", reason=\"заметки не найдены\")\n            elif action.key == \"notes_note\":\n                model = Note.model_validate(payload)\n                state.note = model\n            elif action.key == \"notes_summary\":\n                model = NotesSummary.model_validate(payload)\n                if not model.summary.strip():\n\n\nВопрос:\nКак формируются публичные имена MCP-инструментов и почему catalog__search и notes__search не конфликтуют?\n\nОтвет:",
+      "retrieval": {
+        "family": "structural",
+        "index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+        "status": "hit",
+        "document_hit": true,
+        "evidence_hit": true,
+        "rank_complete": 1,
+        "evidence_groups": {
+          "format": true,
+          "route": true,
+          "no_parse": true
+        },
+        "ambiguous": false,
+        "chunks": [
+          {
+            "rank": 1,
+            "score": 0.905212,
+            "chunk_id": "chk_d6872f75ffe72f5377ab",
+            "source": "gemini-task20/README.md",
+            "title": "День 20. Orchestration MCP",
+            "section": "Публичные имена и маршрутизация",
+            "section_path": [
+              "День 20. Orchestration MCP",
+              "Публичные имена и маршрутизация"
+            ],
+            "line_start": 42,
+            "line_end": 71,
+            "char_start": 1297,
+            "char_end": 1987,
+            "text": "## Публичные имена и маршрутизация\n\nФормат:\n\n```text\n<server_alias>__<original_tool_name>\n```\n\nПример:\n\n```text\ncatalog__search\ncatalog__get_item\nnotes__search\nnotes__get_note\nnotes__summarize\nfilesystem__read_text_file\n```\n\n`catalog__search` и `notes__search` имеют одинаковое оригинальное имя `search`.\nМаршрут хранится в точной таблице:\n\n```python\nroutes[\"catalog__search\"] = ToolRoute(\"catalog__search\", \"catalog\", \"search\")\nroutes[\"notes__search\"] = ToolRoute(\"notes__search\", \"notes\", \"search\")\n```\n\nВо время вызова менеджер берёт готовый `ToolRoute` из словаря. Он не парсит\nпубличное имя и не угадывает сервер. Поэтому одинаковые имена на разных\nсерверах не создают неоднозначности."
+          },
+          {
+            "rank": 2,
+            "score": 0.885489,
+            "chunk_id": "chk_37c15b4c45d04cbbcc3c",
+            "source": "gemini-task20/README.md",
+            "title": "День 20. Orchestration MCP",
+            "section": "State-machine FlowAgent",
+            "section_path": [
+              "День 20. Orchestration MCP",
+              "State-machine FlowAgent"
+            ],
+            "line_start": 73,
+            "line_end": 93,
+            "char_start": 1989,
+            "char_end": 2810,
+            "text": "## State-machine FlowAgent\n\n`classify_intent(query)` явно определяет:\n\n- `context` — упоминание контекста/файла/закупки;\n- `catalog` — упоминание каталога/товара/ноутбука;\n- `notes` — упоминание заметки.\n\n`choose_action(state, intent)` выбирает следующий шаг только при необходимости:\n\n1. контекст, если он запрошен и ещё не прочитан;\n2. каталог, если он запрошен и ещё не найден;\n3. товар, если поиск вернул непустой список;\n4. заметки, если они запрошены и ещё не найдены;\n5. заметка, если поиск вернул непустой список;\n6. резюме, если есть выбранная заметка.\n\nШесть вызовов — это пример полного запроса, а не жёстко зашитый цикл.\nЕсли `catalog` недоступен, шаги каталога пропускаются, а `notes` и\n`filesystem` продолжаются. Если `search` вернул пустой список, зависимые\n`get_item`/`get_note`/`summarize` не вызываются."
+          },
+          {
+            "rank": 3,
+            "score": 0.876457,
+            "chunk_id": "chk_ec932e1a6cf43782a077",
+            "source": "gemini-task20/flow_agent.py",
+            "title": "Детерминированный state-machine агент для нескольких MCP-серверов.",
+            "section": "classify_intent",
+            "section_path": [
+              "Детерминированный state-machine агент для нескольких MCP-серверов.",
+              "classify_intent"
+            ],
+            "line_start": 33,
+            "line_end": 45,
+            "char_start": 558,
+            "char_end": 1422,
+            "text": "def classify_intent(query: str) -> Intent:\n    \"\"\"Явные правила намерения; не скрытая эвристика в глубине агента.\"\"\"\n    text = query.casefold()\n    wants_context = any(word in text for word in (\"контекст\", \"context\", \"файл\", \"file\", \"закупк\"))\n    wants_notes = any(word in text for word in (\"заметк\", \"note\", \"notes\"))\n    explicit_catalog = any(word in text for word in (\"каталог\", \"catalog\", \"товар\", \"product\", \"ноутбук\"))\n    # \"laptop\" — поисковый термин; если запрос явно про заметки, не включаем каталог.\n    wants_catalog = explicit_catalog or (\"laptop\" in text and not wants_notes)\n    if not (wants_context or wants_catalog or wants_notes):\n        # Общий запрос: пробуем оба содержательных источника, без файла.\n        wants_catalog = True\n        wants_notes = True\n    return Intent(context=wants_context, catalog=wants_catalog, notes=wants_notes)"
+          },
+          {
+            "rank": 4,
+            "score": 0.875396,
+            "chunk_id": "chk_c7a9a9e203be6231d71d",
+            "source": "gemini-task20/DEMO.md",
+            "title": "Сценарий видео Дня 20",
+            "section": "4. Пояснение",
+            "section_path": [
+              "Сценарий видео Дня 20",
+              "4. Пояснение"
+            ],
+            "line_start": 70,
+            "line_end": 81,
+            "char_start": 1463,
+            "char_end": 2007,
+            "text": "## 4. Пояснение\n\nПроговорить:\n\n1. `MultiMCPManager` держит три независимых соединения.\n2. `ToolRoute` — точная таблица public name → server/original tool.\n3. `catalog__search` и `notes__search` неоднозначности не создают.\n4. `FlowAgent` — state machine: выбор зависит от запроса, доступности и\n   предыдущих результатов.\n5. Пустой search — валидный результат, зависимые шаги пропускаются.\n6. `is_error`, `structured_content` и `content` обрабатываются по контракту MCP SDK.\n7. Filesystem запускается с `--read-only --confine-roots <workspace>`."
+          },
+          {
+            "rank": 5,
+            "score": 0.868392,
+            "chunk_id": "chk_0b5b3a3d1bac2a25f6ee",
+            "source": "gemini-task20/flow_agent.py",
+            "title": "Детерминированный state-machine агент для нескольких MCP-серверов.",
+            "section": "FlowAgent",
+            "section_path": [
+              "Детерминированный state-machine агент для нескольких MCP-серверов.",
+              "FlowAgent"
+            ],
+            "line_start": 205,
+            "line_end": 223,
+            "char_start": 7435,
+            "char_end": 8434,
+            "text": "            elif action.key == \"catalog_search\":\n                model = CatalogSearch.model_validate(payload)\n                state.catalog_items = model.items\n                if not model.items:\n                    return self._record(action, result, \"empty\", reason=\"товары не найдены\")\n            elif action.key == \"catalog_item\":\n                model = CatalogItem.model_validate(payload)\n                state.item = model\n            elif action.key == \"notes_search\":\n                model = NotesSearch.model_validate(payload)\n                state.notes = model.items\n                if not model.items:\n                    return self._record(action, result, \"empty\", reason=\"заметки не найдены\")\n            elif action.key == \"notes_note\":\n                model = Note.model_validate(payload)\n                state.note = model\n            elif action.key == \"notes_summary\":\n                model = NotesSummary.model_validate(payload)\n                if not model.summary.strip():\n"
+          }
+        ]
+      },
+      "answer": "Публичное имя имеет формат <server_alias>__<original_tool_name>. Маршрут хранится в точной таблице ToolRoute; менеджер берёт готовый маршрут из словаря, не парсит имя и не угадывает сервер. [S1]",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "correct",
+        "matched_facts": [
+          "format",
+          "route",
+          "no_parse"
+        ],
+        "failed_facts": [],
+        "forbidden_hits": [],
+        "notes": []
+      },
+      "error_category": "correct",
+      "citation_ok": true
+    },
+    {
+      "question_id": "q03_task_errors",
+      "question": "Что происходит при 404 и при 5xx/сетевой ошибке в MCP-инструменте get_task Дня 17?",
+      "mode": "no-rag",
+      "family": "none",
+      "prompt_sha256": "a29b34b16ba1ed75b0caee19a2d3af45aade4597387ac530fe39820537c60641",
+      "prompt": "Вопрос:\nЧто происходит при 404 и при 5xx/сетевой ошибке в MCP-инструменте get_task Дня 17?\n\nОтвет:",
+      "retrieval": null,
+      "answer": "Я не располагаю проверенной информацией об этом проекте.",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "incorrect",
+        "matched_facts": [],
+        "failed_facts": [
+          "404",
+          "5xx",
+          "network"
+        ],
+        "forbidden_hits": [],
+        "notes": []
+      },
+      "error_category": "generation_miss",
+      "citation_ok": true
+    },
+    {
+      "question_id": "q03_task_errors",
+      "question": "Что происходит при 404 и при 5xx/сетевой ошибке в MCP-инструменте get_task Дня 17?",
+      "mode": "rag",
+      "family": "structural",
+      "prompt_sha256": "c5e33b6b20391aef2f6c648d3c682a3664c9d488040cbef1e095081edf9dda06",
+      "prompt": "Контекст:\n[S1]\nsource: gemini-task17/README.md\nsection: Офлайн, без сети и Gemini\nchunk_id: chk_55406606ba3c324efa74\nlines: 240-258\n\n### Офлайн, без сети и Gemini\n\n```bash\n.venv/bin/python -m unittest discover -s tests -t . -v\n```\n\nПроверяется:\n\n- HTTP-клиент JSONPlaceholder на `httpx2.MockTransport`: 200, 404, 500,\n  таймаут, невалидный JSON, неверный `task_id`;\n- регистрация `get_task`, входная схема `task_id: integer`, output schema;\n- вызов через in-memory MCP `Client`;\n- `ToolError` → MCP `is_error=True`;\n- lifecycle `TaskMCPClient`: список инструментов, вызов, таймауты, ошибки,\n  закрытие сессии;\n- маршрутизация local/MCP;\n- fake Gemini → `get_task` → `FunctionResponse` → финальный ответ;\n- локальный `calculate` не сломан;\n- секретов нет в файлах.\n\n[S2]\nsource: gemini-task17/mcp_client.py\nsection: MCPError\nchunk_id: chk_c19e6af1530762dc3ef2\nlines: 27-28\n\nclass MCPError(Exception):\n    \"\"\"Базовая ошибка MCP-клиента.\"\"\"\n\n[S3]\nsource: gemini-task17/README.md\nsection: Агент и реестр\nchunk_id: chk_970a81af626f8986113a\nlines: 165-189\n\n## Агент и реестр\n\n`ToolRegistry` объединяет локальные инструменты Дня 6 и MCP `get_task`.\nМодель видит один список `FunctionDeclaration` и сама выбирает инструмент.\nРеестр по имени определяет источник:\n\n- `local` → `local_tools.dispatch`;\n- `mcp` → `TaskMCPClient.call_tool_for_model`.\n\nMCP-результат передаётся модели как:\n\n```json\n{\n  \"source\": \"mcp\",\n  \"tool\": \"get_task\",\n  \"result\": {\n    \"userId\": 1,\n    \"id\": 5,\n    \"title\": \"laboriosam mollitia et enim quasi adipisci quia provident illum\",\n    \"completed\": false\n  }\n}\n```\n\nОшибка инструмента возвращается как `{\"error\": \"...\"}`; цикл агента продолжается.\n\n[S4]\nsource: gemini-task17/README.md\nsection: MCP-сервер\nchunk_id: chk_3e32521ae2516aa1fcb2\nlines: 141-147\n\n`TaskApi`:\n\n- URL: `{TASKS_API_BASE}/todos/{task_id}`;\n- `TASKS_API_BASE` по умолчанию `https://jsonplaceholder.typicode.com`;\n- таймаут 10 секунд;\n- 404 → `TaskNotFound` → MCP `ToolError`;\n- 5xx, сеть, таймаут, невалидный JSON → `TaskApiError` → MCP `ToolError`.\n\n[S5]\nsource: gemini-task17/mcp_client.py\nsection: MCPTimeoutError\nchunk_id: chk_6b5f995926d71c06c878\nlines: 35-36\n\nclass MCPTimeoutError(MCPError):\n    \"\"\"Истёк таймаут подключения или вызова.\"\"\"\n\nВопрос:\nЧто происходит при 404 и при 5xx/сетевой ошибке в MCP-инструменте get_task Дня 17?\n\nОтвет:",
+      "retrieval": {
+        "family": "structural",
+        "index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+        "status": "hit",
+        "document_hit": true,
+        "evidence_hit": true,
+        "rank_complete": 4,
+        "evidence_groups": {
+          "not_found": true,
+          "api_error": true,
+          "tool_error": true
+        },
+        "ambiguous": false,
+        "chunks": [
+          {
+            "rank": 1,
+            "score": 0.892037,
+            "chunk_id": "chk_55406606ba3c324efa74",
+            "source": "gemini-task17/README.md",
+            "title": "День 17. Первый инструмент MCP",
+            "section": "Офлайн, без сети и Gemini",
+            "section_path": [
+              "День 17. Первый инструмент MCP",
+              "Тесты",
+              "Офлайн, без сети и Gemini"
+            ],
+            "line_start": 240,
+            "line_end": 258,
+            "char_start": 5969,
+            "char_end": 6599,
+            "text": "### Офлайн, без сети и Gemini\n\n```bash\n.venv/bin/python -m unittest discover -s tests -t . -v\n```\n\nПроверяется:\n\n- HTTP-клиент JSONPlaceholder на `httpx2.MockTransport`: 200, 404, 500,\n  таймаут, невалидный JSON, неверный `task_id`;\n- регистрация `get_task`, входная схема `task_id: integer`, output schema;\n- вызов через in-memory MCP `Client`;\n- `ToolError` → MCP `is_error=True`;\n- lifecycle `TaskMCPClient`: список инструментов, вызов, таймауты, ошибки,\n  закрытие сессии;\n- маршрутизация local/MCP;\n- fake Gemini → `get_task` → `FunctionResponse` → финальный ответ;\n- локальный `calculate` не сломан;\n- секретов нет в файлах."
+          },
+          {
+            "rank": 2,
+            "score": 0.890335,
+            "chunk_id": "chk_c19e6af1530762dc3ef2",
+            "source": "gemini-task17/mcp_client.py",
+            "title": "MCP-клиент для собственного сервера Дня 17.",
+            "section": "MCPError",
+            "section_path": [
+              "MCP-клиент для собственного сервера Дня 17.",
+              "MCPError"
+            ],
+            "line_start": 27,
+            "line_end": 28,
+            "char_start": 528,
+            "char_end": 592,
+            "text": "class MCPError(Exception):\n    \"\"\"Базовая ошибка MCP-клиента.\"\"\""
+          },
+          {
+            "rank": 3,
+            "score": 0.890113,
+            "chunk_id": "chk_970a81af626f8986113a",
+            "source": "gemini-task17/README.md",
+            "title": "День 17. Первый инструмент MCP",
+            "section": "Агент и реестр",
+            "section_path": [
+              "День 17. Первый инструмент MCP",
+              "Агент и реестр"
+            ],
+            "line_start": 165,
+            "line_end": 189,
+            "char_start": 4003,
+            "char_end": 4619,
+            "text": "## Агент и реестр\n\n`ToolRegistry` объединяет локальные инструменты Дня 6 и MCP `get_task`.\nМодель видит один список `FunctionDeclaration` и сама выбирает инструмент.\nРеестр по имени определяет источник:\n\n- `local` → `local_tools.dispatch`;\n- `mcp` → `TaskMCPClient.call_tool_for_model`.\n\nMCP-результат передаётся модели как:\n\n```json\n{\n  \"source\": \"mcp\",\n  \"tool\": \"get_task\",\n  \"result\": {\n    \"userId\": 1,\n    \"id\": 5,\n    \"title\": \"laboriosam mollitia et enim quasi adipisci quia provident illum\",\n    \"completed\": false\n  }\n}\n```\n\nОшибка инструмента возвращается как `{\"error\": \"...\"}`; цикл агента продолжается."
+          },
+          {
+            "rank": 4,
+            "score": 0.889554,
+            "chunk_id": "chk_3e32521ae2516aa1fcb2",
+            "source": "gemini-task17/README.md",
+            "title": "День 17. Первый инструмент MCP",
+            "section": "MCP-сервер",
+            "section_path": [
+              "День 17. Первый инструмент MCP",
+              "MCP-сервер"
+            ],
+            "line_start": 141,
+            "line_end": 147,
+            "char_start": 3278,
+            "char_end": 3541,
+            "text": "`TaskApi`:\n\n- URL: `{TASKS_API_BASE}/todos/{task_id}`;\n- `TASKS_API_BASE` по умолчанию `https://jsonplaceholder.typicode.com`;\n- таймаут 10 секунд;\n- 404 → `TaskNotFound` → MCP `ToolError`;\n- 5xx, сеть, таймаут, невалидный JSON → `TaskApiError` → MCP `ToolError`."
+          },
+          {
+            "rank": 5,
+            "score": 0.889325,
+            "chunk_id": "chk_6b5f995926d71c06c878",
+            "source": "gemini-task17/mcp_client.py",
+            "title": "MCP-клиент для собственного сервера Дня 17.",
+            "section": "MCPTimeoutError",
+            "section_path": [
+              "MCP-клиент для собственного сервера Дня 17.",
+              "MCPTimeoutError"
+            ],
+            "line_start": 35,
+            "line_end": 36,
+            "char_start": 698,
+            "char_end": 778,
+            "text": "class MCPTimeoutError(MCPError):\n    \"\"\"Истёк таймаут подключения или вызова.\"\"\""
+          }
+        ]
+      },
+      "answer": "404 превращается в TaskNotFound и затем в MCP ToolError. 5xx, сетевая ошибка, таймаут и невалидный JSON превращаются в TaskApiError и затем в MCP ToolError. [S1]",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "correct",
+        "matched_facts": [
+          "404",
+          "5xx",
+          "network"
+        ],
+        "failed_facts": [],
+        "forbidden_hits": [],
+        "notes": []
+      },
+      "error_category": "correct",
+      "citation_ok": true
+    },
+    {
+      "question_id": "q04_fetched_at",
+      "question": "По какому полю ObservationStore фильтрует периоды в read_observations и build_report и почему?",
+      "mode": "no-rag",
+      "family": "none",
+      "prompt_sha256": "f9d5d79a8ef426665554b2ca37b2f653375371c977b2c2c3ba0dbd80b337b4ae",
+      "prompt": "Вопрос:\nПо какому полю ObservationStore фильтрует периоды в read_observations и build_report и почему?\n\nОтвет:",
+      "retrieval": null,
+      "answer": "Я не располагаю проверенной информацией об этом проекте.",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "incorrect",
+        "matched_facts": [],
+        "failed_facts": [
+          "fetched",
+          "observed",
+          "reason"
+        ],
+        "forbidden_hits": [],
+        "notes": []
+      },
+      "error_category": "generation_miss",
+      "citation_ok": true
+    },
+    {
+      "question_id": "q04_fetched_at",
+      "question": "По какому полю ObservationStore фильтрует периоды в read_observations и build_report и почему?",
+      "mode": "rag",
+      "family": "structural",
+      "prompt_sha256": "ca2bad82d5daea3d82f5924ed6cd67f66bf026831729fe336696a78da9917ea2",
+      "prompt": "Контекст:\n[S1]\nsource: gemini-task18/storage.py\nsection: ObservationStore\nchunk_id: chk_fd61b2f8ae96db72f17b\nlines: 132-157\n\n                source=row[\"source\"],\n            )\n            for row in rows\n        ]\n\n    def build_report(self, period_start: str, period_end: str) -> Report:\n        start, end = self._period(period_start, period_end)\n        with self._lock, self._conn:\n            aggregate = self._conn.execute(\n                \"\"\"\n                SELECT\n                    COUNT(*) AS record_count,\n                    AVG(temperature_c) AS temperature_avg,\n                    MIN(temperature_c) AS temperature_min,\n                    MAX(temperature_c) AS temperature_max,\n                    AVG(wind_speed_kmh) AS wind_speed_avg\n                FROM observations\n                WHERE fetched_at >= ? AND fetched_at <= ?\n                \"\"\",\n                (start, end),\n            ).fetchone()\n            ids = [\n                row[\"id\"]\n                for row in self._conn.execute(\n                    \"\"\"\n                    SELECT id FROM observations\n\n\n[S2]\nsource: gemini-task18/storage.py\nsection: ObservationStore\nchunk_id: chk_0ed3c5f55f67d7c493f3\nlines: 179-203\n\n                    generated_at, start, end, record_count,\n                    temperature_avg, temperature_min, temperature_max, wind_speed_avg,\n                    json.dumps(ids),\n                ),\n            )\n            report_id = int(cursor.lastrowid)\n        return Report(\n            report_id=report_id,\n            generated_at=generated_at,\n            period_start=start,\n            period_end=end,\n            record_count=record_count,\n            temperature_avg=temperature_avg,\n            temperature_min=temperature_min,\n            temperature_max=temperature_max,\n            wind_speed_avg=wind_speed_avg,\n            observation_ids=ids,\n        )\n\n    def read_reports(self) -> list[Report]:\n        with self._lock:\n            rows = self._conn.execute(\n                \"\"\"\n                SELECT id, generated_at, period_start, period_end, record_count,\n                       temperature_avg, temperature_min, temperature_max,\n\n\n[S3]\nsource: gemini-task18/storage.py\nsection: ObservationStore\nchunk_id: chk_5f67290e556b4eebec82\nlines: 108-131\n\n        end = normalize_iso(period_end, \"period_end\")\n        if start > end:\n            raise ValueError(\"period_start не может быть позже period_end.\")\n        return start, end\n\n    def read_observations(self, period_start: str, period_end: str) -> list[Observation]:\n        start, end = self._period(period_start, period_end)\n        with self._lock:\n            rows = self._conn.execute(\n                \"\"\"\n                SELECT id, observed_at, fetched_at, temperature_c, wind_speed_kmh, source\n                FROM observations\n                WHERE fetched_at >= ? AND fetched_at <= ?\n                ORDER BY fetched_at, id\n                \"\"\",\n                (start, end),\n            ).fetchall()\n        return [\n            Observation(\n                id=row[\"id\"],\n                observed_at=row[\"observed_at\"],\n                fetched_at=row[\"fetched_at\"],\n                temperature_c=row[\"temperature_c\"],\n                wind_speed_kmh=row[\"wind_speed_kmh\"],\n\n\n[S4]\nsource: gemini-task18/storage.py\nsection: SQLite-хранилище наблюдений и агрегированных отчётов.\nchunk_id: chk_4e2af72af418106de4e0\nlines: 1-21\n\n\"\"\"SQLite-хранилище наблюдений и агрегированных отчётов.\n\nПериоды всегда фильтруются по fetched_at — времени получения данных приложением.\nobserved_at сохраняется отдельно как исходное время API.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nimport sqlite3\nimport threading\nfrom pathlib import Path\nfrom typing import Any, Callable\n\nfrom models import (\n    Observation,\n    Report,\n    SavedObservation,\n    normalize_iso,\n    utc_now_iso,\n)\n\n[S5]\nsource: gemini-task18/storage.py\nsection: ObservationStore\nchunk_id: chk_a499d941d26c31670068\nlines: 204-226\n\n                       wind_speed_avg, observation_ids\n                FROM reports ORDER BY id\n                \"\"\"\n            ).fetchall()\n        return [\n            Report(\n                report_id=row[\"id\"],\n                generated_at=row[\"generated_at\"],\n                period_start=row[\"period_start\"],\n                period_end=row[\"period_end\"],\n                record_count=row[\"record_count\"],\n                temperature_avg=row[\"temperature_avg\"],\n                temperature_min=row[\"temperature_min\"],\n                temperature_max=row[\"temperature_max\"],\n                wind_speed_avg=row[\"wind_speed_avg\"],\n                observation_ids=json.loads(row[\"observation_ids\"]),\n            )\n            for row in rows\n        ]\n\n    def close(self) -> None:\n        with self._lock:\n            self._conn.close()\n\nВопрос:\nПо какому полю ObservationStore фильтрует периоды в read_observations и build_report и почему?\n\nОтвет:",
+      "retrieval": {
+        "family": "structural",
+        "index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+        "status": "hit",
+        "document_hit": true,
+        "evidence_hit": true,
+        "rank_complete": 4,
+        "evidence_groups": {
+          "fetched": true,
+          "observed": true,
+          "reason": true
+        },
+        "ambiguous": false,
+        "chunks": [
+          {
+            "rank": 1,
+            "score": 0.903618,
+            "chunk_id": "chk_fd61b2f8ae96db72f17b",
+            "source": "gemini-task18/storage.py",
+            "title": "SQLite-хранилище наблюдений и агрегированных отчётов.",
+            "section": "ObservationStore",
+            "section_path": [
+              "SQLite-хранилище наблюдений и агрегированных отчётов.",
+              "ObservationStore"
+            ],
+            "line_start": 132,
+            "line_end": 157,
+            "char_start": 4410,
+            "char_end": 5373,
+            "text": "                source=row[\"source\"],\n            )\n            for row in rows\n        ]\n\n    def build_report(self, period_start: str, period_end: str) -> Report:\n        start, end = self._period(period_start, period_end)\n        with self._lock, self._conn:\n            aggregate = self._conn.execute(\n                \"\"\"\n                SELECT\n                    COUNT(*) AS record_count,\n                    AVG(temperature_c) AS temperature_avg,\n                    MIN(temperature_c) AS temperature_min,\n                    MAX(temperature_c) AS temperature_max,\n                    AVG(wind_speed_kmh) AS wind_speed_avg\n                FROM observations\n                WHERE fetched_at >= ? AND fetched_at <= ?\n                \"\"\",\n                (start, end),\n            ).fetchone()\n            ids = [\n                row[\"id\"]\n                for row in self._conn.execute(\n                    \"\"\"\n                    SELECT id FROM observations\n"
+          },
+          {
+            "rank": 2,
+            "score": 0.900474,
+            "chunk_id": "chk_0ed3c5f55f67d7c493f3",
+            "source": "gemini-task18/storage.py",
+            "title": "SQLite-хранилище наблюдений и агрегированных отчётов.",
+            "section": "ObservationStore",
+            "section_path": [
+              "SQLite-хранилище наблюдений и агрегированных отчётов.",
+              "ObservationStore"
+            ],
+            "line_start": 179,
+            "line_end": 203,
+            "char_start": 6334,
+            "char_end": 7296,
+            "text": "                    generated_at, start, end, record_count,\n                    temperature_avg, temperature_min, temperature_max, wind_speed_avg,\n                    json.dumps(ids),\n                ),\n            )\n            report_id = int(cursor.lastrowid)\n        return Report(\n            report_id=report_id,\n            generated_at=generated_at,\n            period_start=start,\n            period_end=end,\n            record_count=record_count,\n            temperature_avg=temperature_avg,\n            temperature_min=temperature_min,\n            temperature_max=temperature_max,\n            wind_speed_avg=wind_speed_avg,\n            observation_ids=ids,\n        )\n\n    def read_reports(self) -> list[Report]:\n        with self._lock:\n            rows = self._conn.execute(\n                \"\"\"\n                SELECT id, generated_at, period_start, period_end, record_count,\n                       temperature_avg, temperature_min, temperature_max,\n"
+          },
+          {
+            "rank": 3,
+            "score": 0.897112,
+            "chunk_id": "chk_5f67290e556b4eebec82",
+            "source": "gemini-task18/storage.py",
+            "title": "SQLite-хранилище наблюдений и агрегированных отчётов.",
+            "section": "ObservationStore",
+            "section_path": [
+              "SQLite-хранилище наблюдений и агрегированных отчётов.",
+              "ObservationStore"
+            ],
+            "line_start": 108,
+            "line_end": 131,
+            "char_start": 3424,
+            "char_end": 4410,
+            "text": "        end = normalize_iso(period_end, \"period_end\")\n        if start > end:\n            raise ValueError(\"period_start не может быть позже period_end.\")\n        return start, end\n\n    def read_observations(self, period_start: str, period_end: str) -> list[Observation]:\n        start, end = self._period(period_start, period_end)\n        with self._lock:\n            rows = self._conn.execute(\n                \"\"\"\n                SELECT id, observed_at, fetched_at, temperature_c, wind_speed_kmh, source\n                FROM observations\n                WHERE fetched_at >= ? AND fetched_at <= ?\n                ORDER BY fetched_at, id\n                \"\"\",\n                (start, end),\n            ).fetchall()\n        return [\n            Observation(\n                id=row[\"id\"],\n                observed_at=row[\"observed_at\"],\n                fetched_at=row[\"fetched_at\"],\n                temperature_c=row[\"temperature_c\"],\n                wind_speed_kmh=row[\"wind_speed_kmh\"],\n"
+          },
+          {
+            "rank": 4,
+            "score": 0.894618,
+            "chunk_id": "chk_4e2af72af418106de4e0",
+            "source": "gemini-task18/storage.py",
+            "title": "SQLite-хранилище наблюдений и агрегированных отчётов.",
+            "section": "SQLite-хранилище наблюдений и агрегированных отчётов.",
+            "section_path": [
+              "SQLite-хранилище наблюдений и агрегированных отчётов."
+            ],
+            "line_start": 1,
+            "line_end": 21,
+            "char_start": 0,
+            "char_end": 449,
+            "text": "\"\"\"SQLite-хранилище наблюдений и агрегированных отчётов.\n\nПериоды всегда фильтруются по fetched_at — времени получения данных приложением.\nobserved_at сохраняется отдельно как исходное время API.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nimport sqlite3\nimport threading\nfrom pathlib import Path\nfrom typing import Any, Callable\n\nfrom models import (\n    Observation,\n    Report,\n    SavedObservation,\n    normalize_iso,\n    utc_now_iso,\n)"
+          },
+          {
+            "rank": 5,
+            "score": 0.890455,
+            "chunk_id": "chk_a499d941d26c31670068",
+            "source": "gemini-task18/storage.py",
+            "title": "SQLite-хранилище наблюдений и агрегированных отчётов.",
+            "section": "ObservationStore",
+            "section_path": [
+              "SQLite-хранилище наблюдений и агрегированных отчётов.",
+              "ObservationStore"
+            ],
+            "line_start": 204,
+            "line_end": 226,
+            "char_start": 7296,
+            "char_end": 8134,
+            "text": "                       wind_speed_avg, observation_ids\n                FROM reports ORDER BY id\n                \"\"\"\n            ).fetchall()\n        return [\n            Report(\n                report_id=row[\"id\"],\n                generated_at=row[\"generated_at\"],\n                period_start=row[\"period_start\"],\n                period_end=row[\"period_end\"],\n                record_count=row[\"record_count\"],\n                temperature_avg=row[\"temperature_avg\"],\n                temperature_min=row[\"temperature_min\"],\n                temperature_max=row[\"temperature_max\"],\n                wind_speed_avg=row[\"wind_speed_avg\"],\n                observation_ids=json.loads(row[\"observation_ids\"]),\n            )\n            for row in rows\n        ]\n\n    def close(self) -> None:\n        with self._lock:\n            self._conn.close()"
+          }
+        ]
+      },
+      "answer": "По fetched_at — времени получения данных приложением. observed_at хранится отдельно как исходное время API; поэтому каждый запуск учитывается отдельно даже при одинаковом observed_at. [S1]",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "correct",
+        "matched_facts": [
+          "fetched",
+          "observed",
+          "reason"
+        ],
+        "failed_facts": [],
+        "forbidden_hits": [],
+        "notes": []
+      },
+      "error_category": "correct",
+      "citation_ok": true
+    },
+    {
+      "question_id": "q05_memory_layers",
+      "question": "Что хранят краткосрочная, рабочая и долговременная память в Дне 12?",
+      "mode": "no-rag",
+      "family": "none",
+      "prompt_sha256": "09095a515e5eba8ee52420c82de474e1e9d712e9d1be8cd3996f0b726b52d67b",
+      "prompt": "Вопрос:\nЧто хранят краткосрочная, рабочая и долговременная память в Дне 12?\n\nОтвет:",
+      "retrieval": null,
+      "answer": "Я не располагаю проверенной информацией об этом проекте.",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "incorrect",
+        "matched_facts": [],
+        "failed_facts": [
+          "short",
+          "working",
+          "long",
+          "profile"
+        ],
+        "forbidden_hits": [],
+        "notes": []
+      },
+      "error_category": "generation_miss",
+      "citation_ok": true
+    },
+    {
+      "question_id": "q05_memory_layers",
+      "question": "Что хранят краткосрочная, рабочая и долговременная память в Дне 12?",
+      "mode": "rag",
+      "family": "structural",
+      "prompt_sha256": "cc6facd0f4f52d4e92dc78929c6a25a5a732faa61c4b047285127b6d4d813e69",
+      "prompt": "Контекст:\n[S1]\nsource: gemini-task12/README.md\nsection: Актуальная архитектура\nchunk_id: chk_96643ff02b7ec2c3d853\nlines: 7-14\n\n## Актуальная архитектура\n\n- **Краткосрочная память** — история текущего диалога, `state/short_term.json`.\n- **Рабочая память** — контекст текущей задачи: цель, срок, бюджет, ограничения, результаты, статус, `state/working_memory.json`.\n- **Долговременная память** — устойчивые факты, решения и знания, `state/long_term.json`. Настройки ответа в LT не хранятся.\n- **Профиль пользователя** — отдельное хранилище настроек ответа, `state/user_profile.json`: стиль, длина, показ кода, формат, дополнительные ограничения.\n\nИерархия инструкций: **явные требования текущего сообщения → актуальный профиль → общие настройки ассистента**. Профиль передаётся только в запрос ответа; менеджер памяти его не получает и не может изменить.\n\n[S2]\nsource: gemini-task12/README.md\nsection: Основа: архитектура Дня 11\nchunk_id: chk_7d158afa6300d38aeea2\nlines: 37-42\n\n| Слой | Что хранит | Файл | Кто пишет | Что читается в промпт |\n|---|---|---|---|---|\n| **Short-term** | история текущего диалога | `short_term.json` | код, без LLM | последние `SHORT_TERM_WINDOW` сообщений |\n| **Working** | текущая задача: цель, ограничения, промежуточные результаты, статус | `working_memory.json` | менеджер памяти (LLM) + проверки кода | вся задача, если она активна (`status ≠ done`) |\n| **Long-term** | факты, решения и знания; технические/предметные ограничения | `long_term.json` | менеджер памяти (LLM) + проверки кода; `preference` и стилевые `constraint` отклоняются | факты, кроме legacy `preference`/профильных `constraint` — они скрыты |\n| **Профиль** | стиль, длина, показ кода, формат, ограничения ответа | `state/user_profile.json` | код `profile.py`, не менеджер памяти | отдельным блоком в запросе ответа, приоритет 2 |\n\n[S3]\nsource: gemini-task12/README.md\nsection: Перенос Sticky Facts в долговременную память\nchunk_id: chk_849eba940cd2d580633d\nlines: 135-135\n\nТесты Дня 10 на три вида записей перенесены в `tests/test_long_term.py`.\n\n[S4]\nsource: gemini-task12/README.md\nsection: Архитектура\nchunk_id: chk_ada32d60cee5a4a626b4\nlines: 68-82\n\n## Архитектура\n\n```\ngemini-task12/\n├── config.py               # модель, тарифы, окно, флаги чтения, системные инструкции и иерархия\n├── agent.py                # Agent: update_memory() (1 вызов на сообщение), ask(), token_breakdown()\n├── profile.py              # UserProfile / ProfileStore; отдельное хранилище настроек ответа\n├── personalization_experiment.py  # 3 профиля × 5 вопросов + устойчивость C; report.md\n├── memory/\n│   ├── base.py             # MemoryLayer: load / save / clear / prompt_contents / stats; PromptBlock\n│   ├── storage.py          # заголовок файла {format_version, layer, saved_at}, атомарная запись\n│   ├── rules.py            # ЯВНЫЕ правила записи и чтения (таблицы + исполняемые check_*)\n│   ├── evidence.py         # проверка цитат и чисел (из Дня 10) + «вопрос — не факт»\n│   ├── short_term.py       # ShortTermMemory\n│   ├── working.py          # WorkingMemory (TaskState, архив завершённых задач)\n\n\n[S5]\nsource: gemini-task12/README.md\nsection: Архитектура\nchunk_id: chk_7672c7359584ede8203e\nlines: 94-102\n\n**Разделение слоёв.**\n- Каждый слой — отдельный класс со своим файлом.\n- В заголовке файла есть поле `layer`. Файл одного слоя нельзя загрузить в другой: будет `MemoryLoadError`.\n- Слои ничего не знают друг о друге. Связывает их только `MemoryManager`.\n- `clear(layer)` переписывает ровно один файл. Тест сравнивает SHA-256 всех трёх файлов до и после.\n- При создании `MemoryManager` загружает три файла. Это и есть восстановление после перезапуска.\n- Профиль — не слой памяти. `LongTermMemory.public_view()` скрывает старые `preference`, стилевые `constraint` и профильные ключи от менеджера памяти; `dump()` и `/memory` показывают полное содержимое файла.\n\n**Один вопрос пользователя** (`Agent.ask`, `remember=True`):\n\nВопрос:\nЧто хранят краткосрочная, рабочая и долговременная память в Дне 12?\n\nОтвет:",
+      "retrieval": {
+        "family": "structural",
+        "index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+        "status": "hit",
+        "document_hit": true,
+        "evidence_hit": true,
+        "rank_complete": 1,
+        "evidence_groups": {
+          "short": true,
+          "working": true,
+          "long": true,
+          "profile": true
+        },
+        "ambiguous": false,
+        "chunks": [
+          {
+            "rank": 1,
+            "score": 0.832003,
+            "chunk_id": "chk_96643ff02b7ec2c3d853",
+            "source": "gemini-task12/README.md",
+            "title": "День 12. Персонализация ассистента",
+            "section": "Актуальная архитектура",
+            "section_path": [
+              "День 12. Персонализация ассистента",
+              "Актуальная архитектура"
+            ],
+            "line_start": 7,
+            "line_end": 14,
+            "char_start": 803,
+            "char_end": 1528,
+            "text": "## Актуальная архитектура\n\n- **Краткосрочная память** — история текущего диалога, `state/short_term.json`.\n- **Рабочая память** — контекст текущей задачи: цель, срок, бюджет, ограничения, результаты, статус, `state/working_memory.json`.\n- **Долговременная память** — устойчивые факты, решения и знания, `state/long_term.json`. Настройки ответа в LT не хранятся.\n- **Профиль пользователя** — отдельное хранилище настроек ответа, `state/user_profile.json`: стиль, длина, показ кода, формат, дополнительные ограничения.\n\nИерархия инструкций: **явные требования текущего сообщения → актуальный профиль → общие настройки ассистента**. Профиль передаётся только в запрос ответа; менеджер памяти его не получает и не может изменить."
+          },
+          {
+            "rank": 2,
+            "score": 0.826351,
+            "chunk_id": "chk_7d158afa6300d38aeea2",
+            "source": "gemini-task12/README.md",
+            "title": "День 12. Персонализация ассистента",
+            "section": "Основа: архитектура Дня 11",
+            "section_path": [
+              "День 12. Персонализация ассистента",
+              "Основа: архитектура Дня 11"
+            ],
+            "line_start": 37,
+            "line_end": 42,
+            "char_start": 3082,
+            "char_end": 3938,
+            "text": "| Слой | Что хранит | Файл | Кто пишет | Что читается в промпт |\n|---|---|---|---|---|\n| **Short-term** | история текущего диалога | `short_term.json` | код, без LLM | последние `SHORT_TERM_WINDOW` сообщений |\n| **Working** | текущая задача: цель, ограничения, промежуточные результаты, статус | `working_memory.json` | менеджер памяти (LLM) + проверки кода | вся задача, если она активна (`status ≠ done`) |\n| **Long-term** | факты, решения и знания; технические/предметные ограничения | `long_term.json` | менеджер памяти (LLM) + проверки кода; `preference` и стилевые `constraint` отклоняются | факты, кроме legacy `preference`/профильных `constraint` — они скрыты |\n| **Профиль** | стиль, длина, показ кода, формат, ограничения ответа | `state/user_profile.json` | код `profile.py`, не менеджер памяти | отдельным блоком в запросе ответа, приоритет 2 |"
+          },
+          {
+            "rank": 3,
+            "score": 0.824402,
+            "chunk_id": "chk_849eba940cd2d580633d",
+            "source": "gemini-task12/README.md",
+            "title": "День 12. Персонализация ассистента",
+            "section": "Перенос Sticky Facts в долговременную память",
+            "section_path": [
+              "День 12. Персонализация ассистента",
+              "Перенос Sticky Facts в долговременную память"
+            ],
+            "line_start": 135,
+            "line_end": 135,
+            "char_start": 9083,
+            "char_end": 9155,
+            "text": "Тесты Дня 10 на три вида записей перенесены в `tests/test_long_term.py`."
+          },
+          {
+            "rank": 4,
+            "score": 0.820628,
+            "chunk_id": "chk_ada32d60cee5a4a626b4",
+            "source": "gemini-task12/README.md",
+            "title": "День 12. Персонализация ассистента",
+            "section": "Архитектура",
+            "section_path": [
+              "День 12. Персонализация ассистента",
+              "Архитектура"
+            ],
+            "line_start": 68,
+            "line_end": 82,
+            "char_start": 5114,
+            "char_end": 6048,
+            "text": "## Архитектура\n\n```\ngemini-task12/\n├── config.py               # модель, тарифы, окно, флаги чтения, системные инструкции и иерархия\n├── agent.py                # Agent: update_memory() (1 вызов на сообщение), ask(), token_breakdown()\n├── profile.py              # UserProfile / ProfileStore; отдельное хранилище настроек ответа\n├── personalization_experiment.py  # 3 профиля × 5 вопросов + устойчивость C; report.md\n├── memory/\n│   ├── base.py             # MemoryLayer: load / save / clear / prompt_contents / stats; PromptBlock\n│   ├── storage.py          # заголовок файла {format_version, layer, saved_at}, атомарная запись\n│   ├── rules.py            # ЯВНЫЕ правила записи и чтения (таблицы + исполняемые check_*)\n│   ├── evidence.py         # проверка цитат и чисел (из Дня 10) + «вопрос — не факт»\n│   ├── short_term.py       # ShortTermMemory\n│   ├── working.py          # WorkingMemory (TaskState, архив завершённых задач)\n"
+          },
+          {
+            "rank": 5,
+            "score": 0.820466,
+            "chunk_id": "chk_7672c7359584ede8203e",
+            "source": "gemini-task12/README.md",
+            "title": "День 12. Персонализация ассистента",
+            "section": "Архитектура",
+            "section_path": [
+              "День 12. Персонализация ассистента",
+              "Архитектура"
+            ],
+            "line_start": 94,
+            "line_end": 102,
+            "char_start": 6789,
+            "char_end": 7508,
+            "text": "**Разделение слоёв.**\n- Каждый слой — отдельный класс со своим файлом.\n- В заголовке файла есть поле `layer`. Файл одного слоя нельзя загрузить в другой: будет `MemoryLoadError`.\n- Слои ничего не знают друг о друге. Связывает их только `MemoryManager`.\n- `clear(layer)` переписывает ровно один файл. Тест сравнивает SHA-256 всех трёх файлов до и после.\n- При создании `MemoryManager` загружает три файла. Это и есть восстановление после перезапуска.\n- Профиль — не слой памяти. `LongTermMemory.public_view()` скрывает старые `preference`, стилевые `constraint` и профильные ключи от менеджера памяти; `dump()` и `/memory` показывают полное содержимое файла.\n\n**Один вопрос пользователя** (`Agent.ask`, `remember=True`):"
+          }
+        ]
+      },
+      "answer": "Краткосрочная — историю текущего диалога; рабочая — текущую задачу: цель, срок, бюджет, ограничения, результаты и статус; долговременная — устойчивые факты, решения и знания. Профиль пользователя хранится отдельно и не является слоем памяти. [S1]",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "correct",
+        "matched_facts": [
+          "short",
+          "working",
+          "long",
+          "profile"
+        ],
+        "failed_facts": [],
+        "forbidden_hits": [],
+        "notes": []
+      },
+      "error_category": "correct",
+      "citation_ok": true
+    },
+    {
+      "question_id": "q06_profile_b",
+      "question": "Какие настройки у профиля B в отчёте персонализации?",
+      "mode": "no-rag",
+      "family": "none",
+      "prompt_sha256": "28aa2f8170800e0e3a0d9e58f27106fd3dae160d68760642754e63d7c8193d3c",
+      "prompt": "Вопрос:\nКакие настройки у профиля B в отчёте персонализации?\n\nОтвет:",
+      "retrieval": null,
+      "answer": "Я не располагаю проверенной информацией об этом проекте.",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "incorrect",
+        "matched_facts": [],
+        "failed_facts": [
+          "length",
+          "code",
+          "style"
+        ],
+        "forbidden_hits": [],
+        "notes": []
+      },
+      "error_category": "generation_miss",
+      "citation_ok": true
+    },
+    {
+      "question_id": "q06_profile_b",
+      "question": "Какие настройки у профиля B в отчёте персонализации?",
+      "mode": "rag",
+      "family": "structural",
+      "prompt_sha256": "3be6968423d6341af1cf7ca35ea74343a95fd0e3079c663ba32e076a4105c74d",
+      "prompt": "Контекст:\n[S1]\nsource: gemini-task12/results/personalization/report.md\nsection: Профиль B\nchunk_id: chk_af4e4d94cec4000e2a9f\nlines: 86-88\n\n## Профиль B\n\nПредпочтения: length: подробно, code: не показывать, style: формальный.\n\n[S2]\nsource: gemini-task12/README.md\nsection: День 12. Персонализация ассистента\nchunk_id: chk_dd576de564b880022a64\nlines: 1-5\n\n# День 12. Персонализация ассистента\n\nПроект создан на основе Дня 11; код `gemini-task11` не менялся. Добавлена отдельная модель профиля: `profile.py` хранит настройки в `state/user_profile.json`, отдельно от трёх файлов памяти. При каждом `Agent.ask()` профиль перечитывается и при наличии настроек добавляется отдельным блоком в запрос; `tokens.profile` показывает его `count_tokens`.\n\nАвтоматическое извлечение фиксирует явные предпочтения с уверенностью не ниже 0.8, цитатой, источником и номером сообщения. Постоянное пожелание сохраняется сразу; обычная команда становится настройкой после повторного подтверждения. Кандидаты также переживают перезапуск. Явная отмена удаляет настройку. Дополнительные ограничения хранятся в поле `constraints`. В чате есть команды `/profile` и `/clear profile`.\n\n[S3]\nsource: gemini-task12/README.md\nsection: Запуск\nchunk_id: chk_b0e0f6bafcd9b19d76ac\nlines: 60-66\n\n- `/memory` — содержимое всех трёх слоёв памяти;\n- `/profile` — актуальные настройки профиля;\n- `/prompt` — что уйдёт в модель;\n- `/rules` — правила записи и чтения;\n- `/clear short|working|long|all|profile` — очистить слой или профиль;\n- `/task done` — завершить задачу;\n- `/exit` — выход.\n\n[S4]\nsource: gemini-task12/results/personalization/report.md\nsection: Профиль A\nchunk_id: chk_db1bec269ef72d002dce\nlines: 15-17\n\n## Профиль A\n\nПредпочтения: length: кратко, code: показывать, style: неформальный.\n\n[S5]\nsource: gemini-task12/README.md\nsection: Тесты\nchunk_id: chk_02eaf9e907a6405296a2\nlines: 515-515\n\n| `test_instruction_hierarchy.py` | приоритет текущего сообщения → профиля → общих настроек, фильтрация legacy LT в `public_view()`/`extraction_view()`, запрет preference и стилевых constraint |\n\nВопрос:\nКакие настройки у профиля B в отчёте персонализации?\n\nОтвет:",
+      "retrieval": {
+        "family": "structural",
+        "index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+        "status": "hit",
+        "document_hit": true,
+        "evidence_hit": true,
+        "rank_complete": 1,
+        "evidence_groups": {
+          "profile": true,
+          "length": true,
+          "code": true,
+          "style": true
+        },
+        "ambiguous": false,
+        "chunks": [
+          {
+            "rank": 1,
+            "score": 0.860146,
+            "chunk_id": "chk_af4e4d94cec4000e2a9f",
+            "source": "gemini-task12/results/personalization/report.md",
+            "title": "День 12 — эксперимент персонализации",
+            "section": "Профиль B",
+            "section_path": [
+              "День 12 — эксперимент персонализации",
+              "Профиль B"
+            ],
+            "line_start": 86,
+            "line_end": 88,
+            "char_start": 2984,
+            "char_end": 3069,
+            "text": "## Профиль B\n\nПредпочтения: length: подробно, code: не показывать, style: формальный."
+          },
+          {
+            "rank": 2,
+            "score": 0.845583,
+            "chunk_id": "chk_dd576de564b880022a64",
+            "source": "gemini-task12/README.md",
+            "title": "День 12. Персонализация ассистента",
+            "section": "День 12. Персонализация ассистента",
+            "section_path": [
+              "День 12. Персонализация ассистента"
+            ],
+            "line_start": 1,
+            "line_end": 5,
+            "char_start": 0,
+            "char_end": 801,
+            "text": "# День 12. Персонализация ассистента\n\nПроект создан на основе Дня 11; код `gemini-task11` не менялся. Добавлена отдельная модель профиля: `profile.py` хранит настройки в `state/user_profile.json`, отдельно от трёх файлов памяти. При каждом `Agent.ask()` профиль перечитывается и при наличии настроек добавляется отдельным блоком в запрос; `tokens.profile` показывает его `count_tokens`.\n\nАвтоматическое извлечение фиксирует явные предпочтения с уверенностью не ниже 0.8, цитатой, источником и номером сообщения. Постоянное пожелание сохраняется сразу; обычная команда становится настройкой после повторного подтверждения. Кандидаты также переживают перезапуск. Явная отмена удаляет настройку. Дополнительные ограничения хранятся в поле `constraints`. В чате есть команды `/profile` и `/clear profile`."
+          },
+          {
+            "rank": 3,
+            "score": 0.841704,
+            "chunk_id": "chk_b0e0f6bafcd9b19d76ac",
+            "source": "gemini-task12/README.md",
+            "title": "День 12. Персонализация ассистента",
+            "section": "Запуск",
+            "section_path": [
+              "День 12. Персонализация ассистента",
+              "Запуск"
+            ],
+            "line_start": 60,
+            "line_end": 66,
+            "char_start": 4822,
+            "char_end": 5112,
+            "text": "- `/memory` — содержимое всех трёх слоёв памяти;\n- `/profile` — актуальные настройки профиля;\n- `/prompt` — что уйдёт в модель;\n- `/rules` — правила записи и чтения;\n- `/clear short|working|long|all|profile` — очистить слой или профиль;\n- `/task done` — завершить задачу;\n- `/exit` — выход."
+          },
+          {
+            "rank": 4,
+            "score": 0.839188,
+            "chunk_id": "chk_db1bec269ef72d002dce",
+            "source": "gemini-task12/results/personalization/report.md",
+            "title": "День 12 — эксперимент персонализации",
+            "section": "Профиль A",
+            "section_path": [
+              "День 12 — эксперимент персонализации",
+              "Профиль A"
+            ],
+            "line_start": 15,
+            "line_end": 17,
+            "char_start": 894,
+            "char_end": 976,
+            "text": "## Профиль A\n\nПредпочтения: length: кратко, code: показывать, style: неформальный."
+          },
+          {
+            "rank": 5,
+            "score": 0.838267,
+            "chunk_id": "chk_02eaf9e907a6405296a2",
+            "source": "gemini-task12/README.md",
+            "title": "День 12. Персонализация ассистента",
+            "section": "Тесты",
+            "section_path": [
+              "День 12. Персонализация ассистента",
+              "Тесты"
+            ],
+            "line_start": 515,
+            "line_end": 515,
+            "char_start": 38662,
+            "char_end": 38856,
+            "text": "| `test_instruction_hierarchy.py` | приоритет текущего сообщения → профиля → общих настроек, фильтрация legacy LT в `public_view()`/`extraction_view()`, запрет preference и стилевых constraint |"
+          }
+        ]
+      },
+      "answer": "length: подробно; code: не показывать; style: формальный. [S1]",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "correct",
+        "matched_facts": [
+          "length",
+          "code",
+          "style"
+        ],
+        "failed_facts": [],
+        "forbidden_hits": [],
+        "notes": []
+      },
+      "error_category": "correct",
+      "citation_ok": true
+    },
+    {
+      "question_id": "q07_intent",
+      "question": "Какие поля входят в dataclass Intent в flow_agent.py?",
+      "mode": "no-rag",
+      "family": "none",
+      "prompt_sha256": "5350aaef051373e9e4abbe4a17521d07a38876367f0b38989ad695bc6b50b400",
+      "prompt": "Вопрос:\nКакие поля входят в dataclass Intent в flow_agent.py?\n\nОтвет:",
+      "retrieval": null,
+      "answer": "Я не располагаю проверенной информацией об этом проекте.",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "incorrect",
+        "matched_facts": [],
+        "failed_facts": [
+          "context",
+          "catalog",
+          "notes"
+        ],
+        "forbidden_hits": [],
+        "notes": []
+      },
+      "error_category": "generation_miss",
+      "citation_ok": true
+    },
+    {
+      "question_id": "q07_intent",
+      "question": "Какие поля входят в dataclass Intent в flow_agent.py?",
+      "mode": "rag",
+      "family": "structural",
+      "prompt_sha256": "825b4c16578357f0722e49aef7dd74880fe2f3a47ec9810314e0f7fe8651dddf",
+      "prompt": "Контекст:\n[S1]\nsource: gemini-task20/flow_agent.py\nsection: Intent\nchunk_id: chk_fc4e5519f2ff07654441\nlines: 26-30\n\n@dataclass(frozen=True)\nclass Intent:\n    context: bool\n    catalog: bool\n    notes: bool\n\n[S2]\nsource: gemini-task20/flow_agent.py\nsection: FlowAgent\nchunk_id: chk_2fbb4316010e14e38667\nlines: 246-271\n\n            status=status,\n            result=result_ if result_ is not None else result.structured,\n            reason=reason,\n        )\n\n    def _requested_done(self, intent: Intent, state: AgentState) -> bool:\n        checks = []\n        if intent.context:\n            checks.append(state.context is not None)\n        if intent.catalog:\n            checks.append(state.item is not None or state.catalog_items == [])\n        if intent.notes:\n            checks.append(state.summary is not None or state.notes == [])\n        return all(checks) if checks else True\n\n    def _final_text(self, intent: Intent, state: AgentState) -> str:\n        has_data = any((\n            state.context is not None,\n            state.item is not None,\n            state.note is not None,\n            state.summary is not None,\n        ))\n        parts: list[str] = []\n        if not has_data:\n            parts.append(\"Нет доступных данных; результат не выдумывается.\")\n        if state.context is not None:\n\n\n[S3]\nsource: gemini-task20/flow_agent.py\nsection: Action\nchunk_id: chk_34abf9dddd537741592b\nlines: 94-98\n\n@dataclass(frozen=True)\nclass Action:\n    key: str\n    public_name: str\n    args: dict\n\n[S4]\nsource: gemini-task20/flow_agent.py\nsection: FlowAgent\nchunk_id: chk_66d78cdd039afcb0a145\nlines: 101-122\n\nclass FlowAgent:\n    def __init__(self, manager: MultiMCPManager) -> None:\n        self.manager = manager\n\n    async def run(self, query: str) -> FlowResult:\n        intent = classify_intent(query)\n        state = AgentState()\n        steps: list[StepRecord] = []\n        term = search_term(query)\n\n        for _ in range(12):\n            action = self._choose_action(state, intent, term)\n            if action is None:\n                break\n            result = await self.manager.call_tool(action.public_name, action.args)\n            step = self._execute(action, result, state)\n            steps.append(step)\n            if step.status != \"ok\":\n                logger.warning(\"Шаг %s: %s\", action.public_name, step.reason)\n            if step.status in {\"error\", \"invalid\"}:\n                state.problems.append(f\"{step.public_name}: {step.reason}\")\n            if state.context_done and state.catalog_done and state.item_done and \\\n\n\n[S5]\nsource: gemini-task20/flow_agent.py\nsection: FlowAgent\nchunk_id: chk_a8b0506feffe53a02461\nlines: 149-166\n\n    def _has(self, state: AgentState, public_name: str, key: str) -> bool:\n        if public_name in self.manager.routes:\n            return True\n        state.attempted.add(key)\n        state.skipped.append((public_name, \"инструмент недоступен: сервер не подключён\"))\n        return False\n\n    def _choose_action(self, state: AgentState, intent: Intent, term: str) -> Action | None:\n        if intent.context and not state.context_done:\n            state.context_done = True\n            if not self._has(state, \"filesystem__read_text_file\", \"context\"):\n                return self._choose_action(state, intent, term)\n            return Action(\"context\", \"filesystem__read_text_file\", {\"path\": str(config.CONTEXT_FILE)})\n\n        if intent.catalog and not state.catalog_done:\n            state.catalog_done = True\n            if not self._has(state, \"catalog__search\", \"catalog_search\"):\n                return self._choose_action(state, intent, term)\n\n\nВопрос:\nКакие поля входят в dataclass Intent в flow_agent.py?\n\nОтвет:",
+      "retrieval": {
+        "family": "structural",
+        "index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+        "status": "hit",
+        "document_hit": true,
+        "evidence_hit": true,
+        "rank_complete": 1,
+        "evidence_groups": {
+          "class": true,
+          "context": true,
+          "catalog": true,
+          "notes": true
+        },
+        "ambiguous": false,
+        "chunks": [
+          {
+            "rank": 1,
+            "score": 0.906164,
+            "chunk_id": "chk_fc4e5519f2ff07654441",
+            "source": "gemini-task20/flow_agent.py",
+            "title": "Детерминированный state-machine агент для нескольких MCP-серверов.",
+            "section": "Intent",
+            "section_path": [
+              "Детерминированный state-machine агент для нескольких MCP-серверов.",
+              "Intent"
+            ],
+            "line_start": 26,
+            "line_end": 30,
+            "char_start": 466,
+            "char_end": 555,
+            "text": "@dataclass(frozen=True)\nclass Intent:\n    context: bool\n    catalog: bool\n    notes: bool"
+          },
+          {
+            "rank": 2,
+            "score": 0.894559,
+            "chunk_id": "chk_2fbb4316010e14e38667",
+            "source": "gemini-task20/flow_agent.py",
+            "title": "Детерминированный state-machine агент для нескольких MCP-серверов.",
+            "section": "FlowAgent",
+            "section_path": [
+              "Детерминированный state-machine агент для нескольких MCP-серверов.",
+              "FlowAgent"
+            ],
+            "line_start": 246,
+            "line_end": 271,
+            "char_start": 9414,
+            "char_end": 10405,
+            "text": "            status=status,\n            result=result_ if result_ is not None else result.structured,\n            reason=reason,\n        )\n\n    def _requested_done(self, intent: Intent, state: AgentState) -> bool:\n        checks = []\n        if intent.context:\n            checks.append(state.context is not None)\n        if intent.catalog:\n            checks.append(state.item is not None or state.catalog_items == [])\n        if intent.notes:\n            checks.append(state.summary is not None or state.notes == [])\n        return all(checks) if checks else True\n\n    def _final_text(self, intent: Intent, state: AgentState) -> str:\n        has_data = any((\n            state.context is not None,\n            state.item is not None,\n            state.note is not None,\n            state.summary is not None,\n        ))\n        parts: list[str] = []\n        if not has_data:\n            parts.append(\"Нет доступных данных; результат не выдумывается.\")\n        if state.context is not None:\n"
+          },
+          {
+            "rank": 3,
+            "score": 0.884609,
+            "chunk_id": "chk_34abf9dddd537741592b",
+            "source": "gemini-task20/flow_agent.py",
+            "title": "Детерминированный state-machine агент для нескольких MCP-серверов.",
+            "section": "Action",
+            "section_path": [
+              "Детерминированный state-machine агент для нескольких MCP-серверов.",
+              "Action"
+            ],
+            "line_start": 94,
+            "line_end": 98,
+            "char_start": 2612,
+            "char_end": 2698,
+            "text": "@dataclass(frozen=True)\nclass Action:\n    key: str\n    public_name: str\n    args: dict"
+          },
+          {
+            "rank": 4,
+            "score": 0.881439,
+            "chunk_id": "chk_66d78cdd039afcb0a145",
+            "source": "gemini-task20/flow_agent.py",
+            "title": "Детерминированный state-machine агент для нескольких MCP-серверов.",
+            "section": "FlowAgent",
+            "section_path": [
+              "Детерминированный state-machine агент для нескольких MCP-серверов.",
+              "FlowAgent"
+            ],
+            "line_start": 101,
+            "line_end": 122,
+            "char_start": 2701,
+            "char_end": 3638,
+            "text": "class FlowAgent:\n    def __init__(self, manager: MultiMCPManager) -> None:\n        self.manager = manager\n\n    async def run(self, query: str) -> FlowResult:\n        intent = classify_intent(query)\n        state = AgentState()\n        steps: list[StepRecord] = []\n        term = search_term(query)\n\n        for _ in range(12):\n            action = self._choose_action(state, intent, term)\n            if action is None:\n                break\n            result = await self.manager.call_tool(action.public_name, action.args)\n            step = self._execute(action, result, state)\n            steps.append(step)\n            if step.status != \"ok\":\n                logger.warning(\"Шаг %s: %s\", action.public_name, step.reason)\n            if step.status in {\"error\", \"invalid\"}:\n                state.problems.append(f\"{step.public_name}: {step.reason}\")\n            if state.context_done and state.catalog_done and state.item_done and \\\n"
+          },
+          {
+            "rank": 5,
+            "score": 0.880559,
+            "chunk_id": "chk_a8b0506feffe53a02461",
+            "source": "gemini-task20/flow_agent.py",
+            "title": "Детерминированный state-machine агент для нескольких MCP-серверов.",
+            "section": "FlowAgent",
+            "section_path": [
+              "Детерминированный state-machine агент для нескольких MCP-серверов.",
+              "FlowAgent"
+            ],
+            "line_start": 149,
+            "line_end": 166,
+            "char_start": 4587,
+            "char_end": 5539,
+            "text": "    def _has(self, state: AgentState, public_name: str, key: str) -> bool:\n        if public_name in self.manager.routes:\n            return True\n        state.attempted.add(key)\n        state.skipped.append((public_name, \"инструмент недоступен: сервер не подключён\"))\n        return False\n\n    def _choose_action(self, state: AgentState, intent: Intent, term: str) -> Action | None:\n        if intent.context and not state.context_done:\n            state.context_done = True\n            if not self._has(state, \"filesystem__read_text_file\", \"context\"):\n                return self._choose_action(state, intent, term)\n            return Action(\"context\", \"filesystem__read_text_file\", {\"path\": str(config.CONTEXT_FILE)})\n\n        if intent.catalog and not state.catalog_done:\n            state.catalog_done = True\n            if not self._has(state, \"catalog__search\", \"catalog_search\"):\n                return self._choose_action(state, intent, term)\n"
+          }
+        ]
+      },
+      "answer": "context: bool; catalog: bool; notes: bool. [S1]",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "correct",
+        "matched_facts": [
+          "context",
+          "catalog",
+          "notes"
+        ],
+        "failed_facts": [],
+        "forbidden_hits": [],
+        "notes": []
+      },
+      "error_category": "correct",
+      "citation_ok": true
+    },
+    {
+      "question_id": "q08_content_text",
+      "question": "Как _content_text в mcp_client.py собирает текст из result.content?",
+      "mode": "no-rag",
+      "family": "none",
+      "prompt_sha256": "0c07abf3f99019f2c8e511332c93286f82bc7be224c18d2e23bee491bc7e37aa",
+      "prompt": "Вопрос:\nКак _content_text в mcp_client.py собирает текст из result.content?\n\nОтвет:",
+      "retrieval": null,
+      "answer": "Я не располагаю проверенной информацией об этом проекте.",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "incorrect",
+        "matched_facts": [],
+        "failed_facts": [
+          "text",
+          "json",
+          "str",
+          "join",
+          "empty"
+        ],
+        "forbidden_hits": [],
+        "notes": []
+      },
+      "error_category": "generation_miss",
+      "citation_ok": true
+    },
+    {
+      "question_id": "q08_content_text",
+      "question": "Как _content_text в mcp_client.py собирает текст из result.content?",
+      "mode": "rag",
+      "family": "structural",
+      "prompt_sha256": "3398693b6d7b5f6b6342664bb1438c4559c4fa3f2642e19bc1d1b4dd8a6a4d15",
+      "prompt": "Контекст:\n[S1]\nsource: gemini-task17/mcp_client.py\nsection: _content_text\nchunk_id: chk_f2ea175d2fb32391a1f7\nlines: 89-99\n\ndef _content_text(result: Any) -> str:\n    chunks: list[str] = []\n    for block in getattr(result, \"content\", None) or []:\n        if isinstance(block, TextContent) or getattr(block, \"type\", None) == \"text\":\n            chunks.append(block.text)\n        elif hasattr(block, \"model_dump\"):\n            chunks.append(json.dumps(block.model_dump(mode=\"json\"), ensure_ascii=False, default=str))\n        else:\n            chunks.append(str(block))\n    text = \"\\n\".join(chunks)\n    return text if text.strip() else \"\"\n\n[S2]\nsource: gemini-task17/mcp_client.py\nsection: MCPCallResult\nchunk_id: chk_34cd4cc413e0418322d4\nlines: 63-78\n\n@dataclass(frozen=True)\nclass MCPCallResult:\n    tool: str\n    content: str\n    structured: Any\n    is_error: bool\n\n    def to_model_payload(self) -> dict:\n        if self.is_error:\n            return {\"error\": self.content or f\"MCP-инструмент {self.tool} завершился с ошибкой.\"}\n        payload: dict[str, Any] = {\"source\": \"mcp\", \"tool\": self.tool}\n        if self.structured is not None:\n            payload[\"result\"] = self.structured\n        elif self.content:\n            payload[\"result\"] = self.content\n        return payload\n\n[S3]\nsource: gemini-task17/mcp_client.py\nsection: TaskMCPClient\nchunk_id: chk_c8fb6c349a067980e789\nlines: 234-255\n\n        try:\n            raw = await self._with_timeout(\n                self._session.call_tool(name, args),\n                self.call_timeout,\n                f\"tools/call {name}\",\n            )\n        except MCPError:\n            raise\n        except Exception as exc:\n            raise MCPToolError(f\"Ошибка MCP-вызова {name}: {type(exc).__name__}: {exc}\") from exc\n\n        content = _content_text(raw)\n        structured = getattr(raw, \"structured_content\", None)\n        is_error = bool(getattr(raw, \"is_error\", False))\n        result = MCPCallResult(tool=name, content=content, structured=structured, is_error=is_error)\n        if is_error:\n            logger.warning(\"MCP инструмент %s вернул ошибку: %s\", name, _preview(content))\n        else:\n            logger.info(\"MCP результат %s: %s\", name, _preview(structured if structured is not None else content))\n        return result\n\n    async def call_tool_for_model(self, name: str, arguments: dict[str, Any]) -> dict:\n\n\n[S4]\nsource: gemini-task17/mcp_client.py\nsection: TaskMCPClient\nchunk_id: chk_7343ee1bf9d0495fabda\nlines: 256-257\n\n        result = await self.call_tool(name, arguments)\n        return result.to_model_payload()\n\n[S5]\nsource: gemini-task17/mcp_client.py\nsection: _preview\nchunk_id: chk_b9b3f6023f977658d9bd\nlines: 81-86\n\ndef _preview(value: Any, limit: int = config.LOG_PREVIEW_CHARS) -> str:\n    try:\n        text = json.dumps(value, ensure_ascii=False, default=str)\n    except (TypeError, ValueError):\n        text = repr(value)\n    return text if len(text) <= limit else text[:limit] + f\"… (+{len(text) - limit} симв.)\"\n\nВопрос:\nКак _content_text в mcp_client.py собирает текст из result.content?\n\nОтвет:",
+      "retrieval": {
+        "family": "structural",
+        "index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+        "status": "hit",
+        "document_hit": true,
+        "evidence_hit": true,
+        "rank_complete": 1,
+        "evidence_groups": {
+          "def": true,
+          "text": true,
+          "json": true,
+          "join": true
+        },
+        "ambiguous": false,
+        "chunks": [
+          {
+            "rank": 1,
+            "score": 0.912306,
+            "chunk_id": "chk_f2ea175d2fb32391a1f7",
+            "source": "gemini-task17/mcp_client.py",
+            "title": "MCP-клиент для собственного сервера Дня 17.",
+            "section": "_content_text",
+            "section_path": [
+              "MCP-клиент для собственного сервера Дня 17.",
+              "_content_text"
+            ],
+            "line_start": 89,
+            "line_end": 99,
+            "char_start": 2407,
+            "char_end": 2918,
+            "text": "def _content_text(result: Any) -> str:\n    chunks: list[str] = []\n    for block in getattr(result, \"content\", None) or []:\n        if isinstance(block, TextContent) or getattr(block, \"type\", None) == \"text\":\n            chunks.append(block.text)\n        elif hasattr(block, \"model_dump\"):\n            chunks.append(json.dumps(block.model_dump(mode=\"json\"), ensure_ascii=False, default=str))\n        else:\n            chunks.append(str(block))\n    text = \"\\n\".join(chunks)\n    return text if text.strip() else \"\""
+          },
+          {
+            "rank": 2,
+            "score": 0.884822,
+            "chunk_id": "chk_34cd4cc413e0418322d4",
+            "source": "gemini-task17/mcp_client.py",
+            "title": "MCP-клиент для собственного сервера Дня 17.",
+            "section": "MCPCallResult",
+            "section_path": [
+              "MCP-клиент для собственного сервера Дня 17.",
+              "MCPCallResult"
+            ],
+            "line_start": 63,
+            "line_end": 78,
+            "char_start": 1567,
+            "char_end": 2100,
+            "text": "@dataclass(frozen=True)\nclass MCPCallResult:\n    tool: str\n    content: str\n    structured: Any\n    is_error: bool\n\n    def to_model_payload(self) -> dict:\n        if self.is_error:\n            return {\"error\": self.content or f\"MCP-инструмент {self.tool} завершился с ошибкой.\"}\n        payload: dict[str, Any] = {\"source\": \"mcp\", \"tool\": self.tool}\n        if self.structured is not None:\n            payload[\"result\"] = self.structured\n        elif self.content:\n            payload[\"result\"] = self.content\n        return payload"
+          },
+          {
+            "rank": 3,
+            "score": 0.883098,
+            "chunk_id": "chk_c8fb6c349a067980e789",
+            "source": "gemini-task17/mcp_client.py",
+            "title": "MCP-клиент для собственного сервера Дня 17.",
+            "section": "TaskMCPClient",
+            "section_path": [
+              "MCP-клиент для собственного сервера Дня 17.",
+              "TaskMCPClient"
+            ],
+            "line_start": 234,
+            "line_end": 255,
+            "char_start": 8748,
+            "char_end": 9728,
+            "text": "        try:\n            raw = await self._with_timeout(\n                self._session.call_tool(name, args),\n                self.call_timeout,\n                f\"tools/call {name}\",\n            )\n        except MCPError:\n            raise\n        except Exception as exc:\n            raise MCPToolError(f\"Ошибка MCP-вызова {name}: {type(exc).__name__}: {exc}\") from exc\n\n        content = _content_text(raw)\n        structured = getattr(raw, \"structured_content\", None)\n        is_error = bool(getattr(raw, \"is_error\", False))\n        result = MCPCallResult(tool=name, content=content, structured=structured, is_error=is_error)\n        if is_error:\n            logger.warning(\"MCP инструмент %s вернул ошибку: %s\", name, _preview(content))\n        else:\n            logger.info(\"MCP результат %s: %s\", name, _preview(structured if structured is not None else content))\n        return result\n\n    async def call_tool_for_model(self, name: str, arguments: dict[str, Any]) -> dict:\n"
+          },
+          {
+            "rank": 4,
+            "score": 0.879715,
+            "chunk_id": "chk_7343ee1bf9d0495fabda",
+            "source": "gemini-task17/mcp_client.py",
+            "title": "MCP-клиент для собственного сервера Дня 17.",
+            "section": "TaskMCPClient",
+            "section_path": [
+              "MCP-клиент для собственного сервера Дня 17.",
+              "TaskMCPClient"
+            ],
+            "line_start": 256,
+            "line_end": 257,
+            "char_start": 9728,
+            "char_end": 9823,
+            "text": "        result = await self.call_tool(name, arguments)\n        return result.to_model_payload()"
+          },
+          {
+            "rank": 5,
+            "score": 0.876934,
+            "chunk_id": "chk_b9b3f6023f977658d9bd",
+            "source": "gemini-task17/mcp_client.py",
+            "title": "MCP-клиент для собственного сервера Дня 17.",
+            "section": "_preview",
+            "section_path": [
+              "MCP-клиент для собственного сервера Дня 17.",
+              "_preview"
+            ],
+            "line_start": 81,
+            "line_end": 86,
+            "char_start": 2103,
+            "char_end": 2404,
+            "text": "def _preview(value: Any, limit: int = config.LOG_PREVIEW_CHARS) -> str:\n    try:\n        text = json.dumps(value, ensure_ascii=False, default=str)\n    except (TypeError, ValueError):\n        text = repr(value)\n    return text if len(text) <= limit else text[:limit] + f\"… (+{len(text) - limit} симв.)\""
+          }
+        ]
+      },
+      "answer": "Для TextContent или блока с type=text берётся block.text; объект с model_dump превращается в JSON; остальное — str(block). Блоки склеиваются через перевод строки; если результат пустой или whitespace-only, возвращается пустая строка. [S1]",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "correct",
+        "matched_facts": [
+          "text",
+          "json",
+          "str",
+          "join",
+          "empty"
+        ],
+        "failed_facts": [],
+        "forbidden_hits": [],
+        "notes": []
+      },
+      "error_category": "correct",
+      "citation_ok": true
+    },
+    {
+      "question_id": "q09_demo_observations",
+      "question": "Что показывает demo Дня 18 по наблюдениям и отчётам?",
+      "mode": "no-rag",
+      "family": "none",
+      "prompt_sha256": "cf9957b0e40945c41ebfb0b96f843835372b4d1e03400f967a6a92968415731d",
+      "prompt": "Вопрос:\nЧто показывает demo Дня 18 по наблюдениям и отчётам?\n\nОтвет:",
+      "retrieval": null,
+      "answer": "Я не располагаю проверенной информацией об этом проекте.",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "incorrect",
+        "matched_facts": [],
+        "failed_facts": [
+          "observations",
+          "reports",
+          "report1",
+          "report2",
+          "ids",
+          "fetched"
+        ],
+        "forbidden_hits": [],
+        "notes": []
+      },
+      "error_category": "generation_miss",
+      "citation_ok": true
+    },
+    {
+      "question_id": "q09_demo_observations",
+      "question": "Что показывает demo Дня 18 по наблюдениям и отчётам?",
+      "mode": "rag",
+      "family": "structural",
+      "prompt_sha256": "cf14b35bd820136b58df83f916b8990f06828b35e0056e85f43600c57cf9ffb7",
+      "prompt": "Контекст:\n[S1]\nsource: gemini-task18/DEMO.md\nsection: 2. Демонстрационный запуск\nchunk_id: chk_a9f686df5e47ffc7b775\nlines: 36-50\n\n## 2. Демонстрационный запуск\n\n```bash\n./demo.sh\n```\n\nЧто показать:\n\n- четыре строки `run #1..#4`;\n- одинаковый `observed_at` от Open-Meteo;\n- разные `fetched_at` — приложение учитывает каждый запуск;\n- `report #1` с двумя записями;\n- `report #2` с четырьмя записями;\n- `ObservationStore`: 4 строки и последний отчёт `record_count=4`,\n  `observation_ids=[1, 2, 3, 4]`.\n\n[S2]\nsource: gemini-task18/DEMO.md\nsection: 4. Проверка накопления\nchunk_id: chk_55d1be65f0d2fcfad1a5\nlines: 65-72\n\n## 4. Проверка накопления\n\n```bash\n.venv/bin/python scheduler.py --once --db data/demo.db\n```\n\nПоказать, что в базе появляется пятая запись, а новый отчёт строится уже по\nпяти записям.\n\n[S3]\nsource: gemini-task18/DEMO.md\nsection: Сценарий видео Дня 18\nchunk_id: chk_3b9790c40af0677dd204\nlines: 1-4\n\n# Сценарий видео Дня 18\n\nОриентировочная длительность: 3–4 минуты.\nGemini не используется, API-ключи не нужны.\n\n[S4]\nsource: gemini-task18/DEMO.md\nsection: 3. Пояснение\nchunk_id: chk_447b595f399196155ec1\nlines: 52-63\n\n## 3. Пояснение\n\nПроговорить:\n\n1. `scheduler.py` не обращается к SQLite и Open-Meteo напрямую.\n2. Все вызовы идут через `WeatherMCPClient` и stdio MCP-сервер.\n3. `fetch_weather` получает данные.\n4. `save_observation` сохраняет каждую успешную итерацию.\n5. `read_observations` читает период.\n6. `build_report` агрегирует все записи периода и сохраняет отчёт.\n7. Фильтрация идёт по `fetched_at`, поэтому одинаковый `observed_at` не\n   приводит к потере запусков.\n\n[S5]\nsource: gemini-task18/DEMO.md\nsection: 1. MCP-инструменты\nchunk_id: chk_a03808f5d763f37be4c9\nlines: 19-34\n\n## 1. MCP-инструменты\n\n```bash\n.venv/bin/python scheduler.py --list-tools\n```\n\nЧто показать:\n\n- сервер `weather-history 0.1.0`;\n- протокол `2025-11-25`;\n- четыре инструмента:\n  - `fetch_weather`;\n  - `save_observation`;\n  - `read_observations`;\n  - `build_report`;\n- схемы параметров.\n\nВопрос:\nЧто показывает demo Дня 18 по наблюдениям и отчётам?\n\nОтвет:",
+      "retrieval": {
+        "family": "structural",
+        "index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+        "status": "hit",
+        "document_hit": true,
+        "evidence_hit": true,
+        "rank_complete": 1,
+        "evidence_groups": {
+          "runs": true,
+          "report1": true,
+          "report2": true,
+          "ids": true
+        },
+        "ambiguous": false,
+        "chunks": [
+          {
+            "rank": 1,
+            "score": 0.854005,
+            "chunk_id": "chk_a9f686df5e47ffc7b775",
+            "source": "gemini-task18/DEMO.md",
+            "title": "Сценарий видео Дня 18",
+            "section": "2. Демонстрационный запуск",
+            "section_path": [
+              "Сценарий видео Дня 18",
+              "2. Демонстрационный запуск"
+            ],
+            "line_start": 36,
+            "line_end": 50,
+            "char_start": 606,
+            "char_end": 974,
+            "text": "## 2. Демонстрационный запуск\n\n```bash\n./demo.sh\n```\n\nЧто показать:\n\n- четыре строки `run #1..#4`;\n- одинаковый `observed_at` от Open-Meteo;\n- разные `fetched_at` — приложение учитывает каждый запуск;\n- `report #1` с двумя записями;\n- `report #2` с четырьмя записями;\n- `ObservationStore`: 4 строки и последний отчёт `record_count=4`,\n  `observation_ids=[1, 2, 3, 4]`."
+          },
+          {
+            "rank": 2,
+            "score": 0.839757,
+            "chunk_id": "chk_55d1be65f0d2fcfad1a5",
+            "source": "gemini-task18/DEMO.md",
+            "title": "Сценарий видео Дня 18",
+            "section": "4. Проверка накопления",
+            "section_path": [
+              "Сценарий видео Дня 18",
+              "4. Проверка накопления"
+            ],
+            "line_start": 65,
+            "line_end": 72,
+            "char_start": 1438,
+            "char_end": 1622,
+            "text": "## 4. Проверка накопления\n\n```bash\n.venv/bin/python scheduler.py --once --db data/demo.db\n```\n\nПоказать, что в базе появляется пятая запись, а новый отчёт строится уже по\nпяти записям."
+          },
+          {
+            "rank": 3,
+            "score": 0.835666,
+            "chunk_id": "chk_3b9790c40af0677dd204",
+            "source": "gemini-task18/DEMO.md",
+            "title": "Сценарий видео Дня 18",
+            "section": "Сценарий видео Дня 18",
+            "section_path": [
+              "Сценарий видео Дня 18"
+            ],
+            "line_start": 1,
+            "line_end": 4,
+            "char_start": 0,
+            "char_end": 110,
+            "text": "# Сценарий видео Дня 18\n\nОриентировочная длительность: 3–4 минуты.\nGemini не используется, API-ключи не нужны."
+          },
+          {
+            "rank": 4,
+            "score": 0.835505,
+            "chunk_id": "chk_447b595f399196155ec1",
+            "source": "gemini-task18/DEMO.md",
+            "title": "Сценарий видео Дня 18",
+            "section": "3. Пояснение",
+            "section_path": [
+              "Сценарий видео Дня 18",
+              "3. Пояснение"
+            ],
+            "line_start": 52,
+            "line_end": 63,
+            "char_start": 976,
+            "char_end": 1436,
+            "text": "## 3. Пояснение\n\nПроговорить:\n\n1. `scheduler.py` не обращается к SQLite и Open-Meteo напрямую.\n2. Все вызовы идут через `WeatherMCPClient` и stdio MCP-сервер.\n3. `fetch_weather` получает данные.\n4. `save_observation` сохраняет каждую успешную итерацию.\n5. `read_observations` читает период.\n6. `build_report` агрегирует все записи периода и сохраняет отчёт.\n7. Фильтрация идёт по `fetched_at`, поэтому одинаковый `observed_at` не\n   приводит к потере запусков."
+          },
+          {
+            "rank": 5,
+            "score": 0.835302,
+            "chunk_id": "chk_a03808f5d763f37be4c9",
+            "source": "gemini-task18/DEMO.md",
+            "title": "Сценарий видео Дня 18",
+            "section": "1. MCP-инструменты",
+            "section_path": [
+              "Сценарий видео Дня 18",
+              "1. MCP-инструменты"
+            ],
+            "line_start": 19,
+            "line_end": 34,
+            "char_start": 320,
+            "char_end": 604,
+            "text": "## 1. MCP-инструменты\n\n```bash\n.venv/bin/python scheduler.py --list-tools\n```\n\nЧто показать:\n\n- сервер `weather-history 0.1.0`;\n- протокол `2025-11-25`;\n- четыре инструмента:\n  - `fetch_weather`;\n  - `save_observation`;\n  - `read_observations`;\n  - `build_report`;\n- схемы параметров."
+          }
+        ]
+      },
+      "answer": "Demo показывает 3 наблюдения и 1 отчёт; observation_ids=[1, 2, 3]. [S1]",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "incorrect",
+        "matched_facts": [
+          "reports",
+          "report1"
+        ],
+        "failed_facts": [
+          "observations",
+          "report2",
+          "ids",
+          "fetched"
+        ],
+        "forbidden_hits": [
+          "3 наблюдения",
+          "1 отчёт",
+          "observation_ids=[1, 2, 3]"
+        ],
+        "notes": []
+      },
+      "error_category": "generation_miss",
+      "citation_ok": true
+    },
+    {
+      "question_id": "q10_model_payload",
+      "question": "Что возвращает MCPCallResult.to_model_payload при is_error=True и при is_error=False?",
+      "mode": "no-rag",
+      "family": "none",
+      "prompt_sha256": "483d6faa03186d45c63cdbe23d97c3e0f480c194271f86e4bcbb4460312d2799",
+      "prompt": "Вопрос:\nЧто возвращает MCPCallResult.to_model_payload при is_error=True и при is_error=False?\n\nОтвет:",
+      "retrieval": null,
+      "answer": "Я не располагаю проверенной информацией об этом проекте.",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "incorrect",
+        "matched_facts": [],
+        "failed_facts": [
+          "error",
+          "source",
+          "tool",
+          "result"
+        ],
+        "forbidden_hits": [],
+        "notes": []
+      },
+      "error_category": "generation_miss",
+      "citation_ok": true
+    },
+    {
+      "question_id": "q10_model_payload",
+      "question": "Что возвращает MCPCallResult.to_model_payload при is_error=True и при is_error=False?",
+      "mode": "rag",
+      "family": "structural",
+      "prompt_sha256": "e9018203f8ef12e130a6a402a6074554835b85e9a16cc1f30cf1299a9e93371d",
+      "prompt": "Контекст:\n[S1]\nsource: gemini-task17/mcp_client.py\nsection: MCPCallResult\nchunk_id: chk_34cd4cc413e0418322d4\nlines: 63-78\n\n@dataclass(frozen=True)\nclass MCPCallResult:\n    tool: str\n    content: str\n    structured: Any\n    is_error: bool\n\n    def to_model_payload(self) -> dict:\n        if self.is_error:\n            return {\"error\": self.content or f\"MCP-инструмент {self.tool} завершился с ошибкой.\"}\n        payload: dict[str, Any] = {\"source\": \"mcp\", \"tool\": self.tool}\n        if self.structured is not None:\n            payload[\"result\"] = self.structured\n        elif self.content:\n            payload[\"result\"] = self.content\n        return payload\n\n[S2]\nsource: gemini-task17/mcp_client.py\nsection: TaskMCPClient\nchunk_id: chk_c8fb6c349a067980e789\nlines: 234-255\n\n        try:\n            raw = await self._with_timeout(\n                self._session.call_tool(name, args),\n                self.call_timeout,\n                f\"tools/call {name}\",\n            )\n        except MCPError:\n            raise\n        except Exception as exc:\n            raise MCPToolError(f\"Ошибка MCP-вызова {name}: {type(exc).__name__}: {exc}\") from exc\n\n        content = _content_text(raw)\n        structured = getattr(raw, \"structured_content\", None)\n        is_error = bool(getattr(raw, \"is_error\", False))\n        result = MCPCallResult(tool=name, content=content, structured=structured, is_error=is_error)\n        if is_error:\n            logger.warning(\"MCP инструмент %s вернул ошибку: %s\", name, _preview(content))\n        else:\n            logger.info(\"MCP результат %s: %s\", name, _preview(structured if structured is not None else content))\n        return result\n\n    async def call_tool_for_model(self, name: str, arguments: dict[str, Any]) -> dict:\n\n\n[S3]\nsource: gemini-task20/flow_agent.py\nsection: FlowAgent\nchunk_id: chk_a6376748f08988b326c2\nlines: 185-204\n\n            return Action(\"notes_note\", \"notes__get_note\", {\"note_id\": state.notes[0].id})\n\n        if state.note is not None and not state.summary_done:\n            state.summary_done = True\n            if not self._has(state, \"notes__summarize\", \"notes_summary\"):\n                return self._choose_action(state, intent, term)\n            return Action(\"notes_summary\", \"notes__summarize\", {\"note_ids\": [state.note.id]})\n\n        return None\n\n    def _execute(self, action: Action, result: ToolCallResult, state: AgentState) -> StepRecord:\n        if result.is_error:\n            return self._record(action, result, \"error\", reason=result.error_text)\n        payload = result.structured\n        if payload is None:\n            return self._record(action, result, \"invalid\", reason=\"нет structuredContent\")\n        try:\n            if action.key == \"context\":\n                model = FileContent.model_validate(payload)\n                state.context = model.content\n\n\n[S4]\nsource: gemini-task17/mcp_client.py\nsection: TaskMCPClient\nchunk_id: chk_7343ee1bf9d0495fabda\nlines: 256-257\n\n        result = await self.call_tool(name, arguments)\n        return result.to_model_payload()\n\n[S5]\nsource: gemini-task17/mcp_client.py\nsection: TaskMCPClient\nchunk_id: chk_cccb0612658fb0345869\nlines: 123-147\n\n        self._transport_factory = transport_factory or stdio_client\n        self._session_factory = session_factory or ClientSession\n        self._validate_environment = validate_environment\n        self._errlog = errlog if errlog is not None else sys.stderr\n\n        self._stack: AsyncExitStack | None = None\n        self._session: Any | None = None\n        self.tools: list[MCPToolInfo] = []\n        self.server_info: str | None = None\n        self.protocol_version: str | None = None\n        self.connected = False\n\n    def build_server_parameters(self) -> StdioServerParameters:\n        return StdioServerParameters(\n            command=str(self.python_bin),\n            args=[\"-u\", str(self.server_py)],\n            cwd=str(config.PROJECT_ROOT),\n            env={\n                \"TASKS_API_BASE\": self.api_base,\n                \"PYTHONUNBUFFERED\": \"1\",\n            },\n        )\n\n    def _check_environment(self) -> None:\n        if not self.python_bin.is_file():\n\n\nВопрос:\nЧто возвращает MCPCallResult.to_model_payload при is_error=True и при is_error=False?\n\nОтвет:",
+      "retrieval": {
+        "family": "structural",
+        "index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+        "status": "hit",
+        "document_hit": true,
+        "evidence_hit": true,
+        "rank_complete": 1,
+        "evidence_groups": {
+          "class": true,
+          "error": true,
+          "source": true,
+          "result": true
+        },
+        "ambiguous": false,
+        "chunks": [
+          {
+            "rank": 1,
+            "score": 0.91973,
+            "chunk_id": "chk_34cd4cc413e0418322d4",
+            "source": "gemini-task17/mcp_client.py",
+            "title": "MCP-клиент для собственного сервера Дня 17.",
+            "section": "MCPCallResult",
+            "section_path": [
+              "MCP-клиент для собственного сервера Дня 17.",
+              "MCPCallResult"
+            ],
+            "line_start": 63,
+            "line_end": 78,
+            "char_start": 1567,
+            "char_end": 2100,
+            "text": "@dataclass(frozen=True)\nclass MCPCallResult:\n    tool: str\n    content: str\n    structured: Any\n    is_error: bool\n\n    def to_model_payload(self) -> dict:\n        if self.is_error:\n            return {\"error\": self.content or f\"MCP-инструмент {self.tool} завершился с ошибкой.\"}\n        payload: dict[str, Any] = {\"source\": \"mcp\", \"tool\": self.tool}\n        if self.structured is not None:\n            payload[\"result\"] = self.structured\n        elif self.content:\n            payload[\"result\"] = self.content\n        return payload"
+          },
+          {
+            "rank": 2,
+            "score": 0.896679,
+            "chunk_id": "chk_c8fb6c349a067980e789",
+            "source": "gemini-task17/mcp_client.py",
+            "title": "MCP-клиент для собственного сервера Дня 17.",
+            "section": "TaskMCPClient",
+            "section_path": [
+              "MCP-клиент для собственного сервера Дня 17.",
+              "TaskMCPClient"
+            ],
+            "line_start": 234,
+            "line_end": 255,
+            "char_start": 8748,
+            "char_end": 9728,
+            "text": "        try:\n            raw = await self._with_timeout(\n                self._session.call_tool(name, args),\n                self.call_timeout,\n                f\"tools/call {name}\",\n            )\n        except MCPError:\n            raise\n        except Exception as exc:\n            raise MCPToolError(f\"Ошибка MCP-вызова {name}: {type(exc).__name__}: {exc}\") from exc\n\n        content = _content_text(raw)\n        structured = getattr(raw, \"structured_content\", None)\n        is_error = bool(getattr(raw, \"is_error\", False))\n        result = MCPCallResult(tool=name, content=content, structured=structured, is_error=is_error)\n        if is_error:\n            logger.warning(\"MCP инструмент %s вернул ошибку: %s\", name, _preview(content))\n        else:\n            logger.info(\"MCP результат %s: %s\", name, _preview(structured if structured is not None else content))\n        return result\n\n    async def call_tool_for_model(self, name: str, arguments: dict[str, Any]) -> dict:\n"
+          },
+          {
+            "rank": 3,
+            "score": 0.891381,
+            "chunk_id": "chk_a6376748f08988b326c2",
+            "source": "gemini-task20/flow_agent.py",
+            "title": "Детерминированный state-machine агент для нескольких MCP-серверов.",
+            "section": "FlowAgent",
+            "section_path": [
+              "Детерминированный state-machine агент для нескольких MCP-серверов.",
+              "FlowAgent"
+            ],
+            "line_start": 185,
+            "line_end": 204,
+            "char_start": 6467,
+            "char_end": 7435,
+            "text": "            return Action(\"notes_note\", \"notes__get_note\", {\"note_id\": state.notes[0].id})\n\n        if state.note is not None and not state.summary_done:\n            state.summary_done = True\n            if not self._has(state, \"notes__summarize\", \"notes_summary\"):\n                return self._choose_action(state, intent, term)\n            return Action(\"notes_summary\", \"notes__summarize\", {\"note_ids\": [state.note.id]})\n\n        return None\n\n    def _execute(self, action: Action, result: ToolCallResult, state: AgentState) -> StepRecord:\n        if result.is_error:\n            return self._record(action, result, \"error\", reason=result.error_text)\n        payload = result.structured\n        if payload is None:\n            return self._record(action, result, \"invalid\", reason=\"нет structuredContent\")\n        try:\n            if action.key == \"context\":\n                model = FileContent.model_validate(payload)\n                state.context = model.content\n"
+          },
+          {
+            "rank": 4,
+            "score": 0.885815,
+            "chunk_id": "chk_7343ee1bf9d0495fabda",
+            "source": "gemini-task17/mcp_client.py",
+            "title": "MCP-клиент для собственного сервера Дня 17.",
+            "section": "TaskMCPClient",
+            "section_path": [
+              "MCP-клиент для собственного сервера Дня 17.",
+              "TaskMCPClient"
+            ],
+            "line_start": 256,
+            "line_end": 257,
+            "char_start": 9728,
+            "char_end": 9823,
+            "text": "        result = await self.call_tool(name, arguments)\n        return result.to_model_payload()"
+          },
+          {
+            "rank": 5,
+            "score": 0.881924,
+            "chunk_id": "chk_cccb0612658fb0345869",
+            "source": "gemini-task17/mcp_client.py",
+            "title": "MCP-клиент для собственного сервера Дня 17.",
+            "section": "TaskMCPClient",
+            "section_path": [
+              "MCP-клиент для собственного сервера Дня 17.",
+              "TaskMCPClient"
+            ],
+            "line_start": 123,
+            "line_end": 147,
+            "char_start": 3872,
+            "char_end": 4841,
+            "text": "        self._transport_factory = transport_factory or stdio_client\n        self._session_factory = session_factory or ClientSession\n        self._validate_environment = validate_environment\n        self._errlog = errlog if errlog is not None else sys.stderr\n\n        self._stack: AsyncExitStack | None = None\n        self._session: Any | None = None\n        self.tools: list[MCPToolInfo] = []\n        self.server_info: str | None = None\n        self.protocol_version: str | None = None\n        self.connected = False\n\n    def build_server_parameters(self) -> StdioServerParameters:\n        return StdioServerParameters(\n            command=str(self.python_bin),\n            args=[\"-u\", str(self.server_py)],\n            cwd=str(config.PROJECT_ROOT),\n            env={\n                \"TASKS_API_BASE\": self.api_base,\n                \"PYTHONUNBUFFERED\": \"1\",\n            },\n        )\n\n    def _check_environment(self) -> None:\n        if not self.python_bin.is_file():\n"
+          }
+        ]
+      },
+      "answer": "При is_error=True возвращается error; при is_error=False — source=mcp и tool. [S1]",
+      "llm": {
+        "model": "gemini-3.5-flash-lite",
+        "params": {
+          "temperature": 0.0,
+          "top_p": 1.0,
+          "max_output_tokens": 1024,
+          "thinking_level": "LOW"
+        },
+        "usage": {
+          "input_tokens": null,
+          "output_tokens": null,
+          "total_tokens": null
+        },
+        "latency_ms": 0.0,
+        "error": null
+      },
+      "generation": {
+        "status": "manual_review",
+        "matched_facts": [
+          "error",
+          "source",
+          "tool"
+        ],
+        "failed_facts": [
+          "result"
+        ],
+        "forbidden_hits": [],
+        "notes": []
+      },
+      "error_category": "manual_review",
+      "citation_ok": true
+    }
+  ]
+}
