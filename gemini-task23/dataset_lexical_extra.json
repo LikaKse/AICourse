@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "name": "day23-lexical-extra",
+  "description": "Отдельный version stress-test; не входит в основную десятку Day22.",
+  "questions": [
+    {
+      "id": "q11_filesystem_version",
+      "category": "version/lexical",
+      "question": "Что указано в разделе Filesystem MCP 2.4.0 про --read-only и --confine-roots?",
+      "expected_answer": "Используется @modelcontextprotocol/server-filesystem@2.4.0; --read-only означает отсутствие write-инструментов; --confine-roots ограничивает доступ workspace, а list_allowed_directories должен вернуть ровно один путь.",
+      "expected_source": "gemini-task20/README.md",
+      "expected_section": "Filesystem MCP 2.4.0",
+      "retrieval_scope": "extra",
+      "evidence_groups": [
+        {"name": "version", "all_of": ["2.4.0"]},
+        {"name": "readonly", "all_of": ["--read-only"]},
+        {"name": "confine", "all_of": ["--confine-roots"]},
+        {"name": "workspace", "all_of": ["workspace"]}
+      ],
+      "required_facts": [
+        {"id": "version", "all_of": ["2.4.0"]},
+        {"id": "readonly", "all_of": ["read-only"]},
+        {"id": "confine", "all_of": ["confine-roots"]},
+        {"id": "workspace", "all_of": ["workspace"]}
+      ],
+      "forbidden": ["filesystem имеет write-инструменты"],
+      "retrieval_scope_note": "extra stress-test, not part of main 10"
+    }
+  ]
+}

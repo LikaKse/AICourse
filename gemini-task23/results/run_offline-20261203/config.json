@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "created_at": "2026-12-02T14:42:35+00:00",
+  "run_id": "run_offline-20261203",
+  "family": "both",
+  "top_k": 5,
+  "raw_k": 20,
+  "model": "intfloat/multilingual-e5-small",
+  "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "rrf_k": 60,
+  "rrf_vector_weight": 1.0,
+  "rrf_lexical_weight": 1.0,
+  "mmr_lambda": 0.7,
+  "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "rewrite_provider": "fake",
+  "rewrite_version": "day23-fake-rewrite-v1",
+  "planned_rewrite_requests": 11,
+  "used_rewrite_requests": 11,
+  "db_sha256": "2e91857f8e24f8404f35f350b5fc10ec99e1d5b57155d7864129d37e9a60d656",
+  "active_indices": {
+    "fixed": {
+      "index_id": "fixed-20261201T145151+0000-ce93549983-e3acc5",
+      "build_fingerprint": "ce9354998381c0a5d2ad454f9dc1673709acbc34dae630dbf738b5fed24f1de4",
+      "chunk_count": 142
+    },
+    "structural": {
+      "index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+      "build_fingerprint": "4bfb4d25c4004564b9eaff5d939d124a0616de55e024a06fc01e1e0e0ea171e2",
+      "chunk_count": 249
+    }
+  },
+  "dataset_sha256": "6ed2da16f19f77809d38b85fbfd02576fd5644bd136df9be2bb6b7bd6d16b6e6",
+  "extra_dataset_sha256": "21127e785134c79be895955618262a9072a18894ff11467d49bc425d0d21d2a7"
+}

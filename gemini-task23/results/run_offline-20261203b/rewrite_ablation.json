@@ -1,0 +1,150 @@
+{
+  "fixed": {
+    "vector": {
+      "original": {
+        "questions": 10,
+        "hit_count": 9,
+        "hit_at_1": 0.5,
+        "hit_at_3": 0.8,
+        "hit_at_5": 0.9,
+        "mrr": 0.641667,
+        "avg_context_chunks": 5.0,
+        "avg_relevant": 1.9,
+        "avg_partially_relevant": 0.2,
+        "avg_irrelevant": 2.5,
+        "avg_candidates_before": 20.0,
+        "avg_candidates_after": 5.0,
+        "improved": 0,
+        "worsened": 0,
+        "unchanged": 10
+      },
+      "rewritten": {
+        "questions": 10,
+        "hit_count": 8,
+        "hit_at_1": 0.3,
+        "hit_at_3": 0.7,
+        "hit_at_5": 0.8,
+        "mrr": 0.486667,
+        "avg_context_chunks": 5.0,
+        "avg_relevant": 1.7,
+        "avg_partially_relevant": 0.2,
+        "avg_irrelevant": 2.6,
+        "avg_candidates_before": 20.0,
+        "avg_candidates_after": 5.0,
+        "improved": 0,
+        "worsened": 4,
+        "unchanged": 6
+      }
+    },
+    "hybrid": {
+      "original": {
+        "questions": 10,
+        "hit_count": 9,
+        "hit_at_1": 0.4,
+        "hit_at_3": 0.9,
+        "hit_at_5": 0.9,
+        "mrr": 0.65,
+        "avg_context_chunks": 5.0,
+        "avg_relevant": 1.8,
+        "avg_partially_relevant": 0.5,
+        "avg_irrelevant": 2.3,
+        "avg_candidates_before": 31.5,
+        "avg_candidates_after": 5.0,
+        "improved": 3,
+        "worsened": 1,
+        "unchanged": 6
+      },
+      "rewritten": {
+        "questions": 10,
+        "hit_count": 9,
+        "hit_at_1": 0.4,
+        "hit_at_3": 0.8,
+        "hit_at_5": 0.9,
+        "mrr": 0.603333,
+        "avg_context_chunks": 5.0,
+        "avg_relevant": 1.7,
+        "avg_partially_relevant": 0.5,
+        "avg_irrelevant": 2.4,
+        "avg_candidates_before": 31.3,
+        "avg_candidates_after": 5.0,
+        "improved": 3,
+        "worsened": 2,
+        "unchanged": 5
+      }
+    }
+  },
+  "structural": {
+    "vector": {
+      "original": {
+        "questions": 10,
+        "hit_count": 10,
+        "hit_at_1": 0.8,
+        "hit_at_3": 0.8,
+        "hit_at_5": 1.0,
+        "mrr": 0.85,
+        "avg_context_chunks": 5.0,
+        "avg_relevant": 1.4,
+        "avg_partially_relevant": 0.4,
+        "avg_irrelevant": 2.9,
+        "avg_candidates_before": 19.1,
+        "avg_candidates_after": 5.0,
+        "improved": 0,
+        "worsened": 0,
+        "unchanged": 10
+      },
+      "rewritten": {
+        "questions": 10,
+        "hit_count": 10,
+        "hit_at_1": 0.7,
+        "hit_at_3": 0.7,
+        "hit_at_5": 1.0,
+        "mrr": 0.765,
+        "avg_context_chunks": 5.0,
+        "avg_relevant": 1.4,
+        "avg_partially_relevant": 0.5,
+        "avg_irrelevant": 2.6,
+        "avg_candidates_before": 19.0,
+        "avg_candidates_after": 5.0,
+        "improved": 0,
+        "worsened": 2,
+        "unchanged": 8
+      }
+    },
+    "hybrid": {
+      "original": {
+        "questions": 10,
+        "hit_count": 10,
+        "hit_at_1": 0.6,
+        "hit_at_3": 0.8,
+        "hit_at_5": 1.0,
+        "mrr": 0.728333,
+        "avg_context_chunks": 5.0,
+        "avg_relevant": 1.5,
+        "avg_partially_relevant": 0.4,
+        "avg_irrelevant": 2.7,
+        "avg_candidates_before": 31.4,
+        "avg_candidates_after": 5.0,
+        "improved": 0,
+        "worsened": 3,
+        "unchanged": 7
+      },
+      "rewritten": {
+        "questions": 10,
+        "hit_count": 10,
+        "hit_at_1": 0.6,
+        "hit_at_3": 0.8,
+        "hit_at_5": 1.0,
+        "mrr": 0.728333,
+        "avg_context_chunks": 5.0,
+        "avg_relevant": 1.5,
+        "avg_partially_relevant": 0.4,
+        "avg_irrelevant": 2.6,
+        "avg_candidates_before": 31.0,
+        "avg_candidates_after": 5.0,
+        "improved": 1,
+        "worsened": 3,
+        "unchanged": 6
+      }
+    }
+  }
+}

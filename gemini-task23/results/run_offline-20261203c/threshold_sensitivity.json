@@ -1,0 +1,1134 @@
+{
+  "fixed": {
+    "absolute_0.55": {
+      "raw_avg": 20.0,
+      "raw_min": 20,
+      "raw_max": 20,
+      "unique_avg": 20.0,
+      "unique_min": 20,
+      "unique_max": 20,
+      "retained_raw_avg": 20.0,
+      "retained_raw_min": 20,
+      "retained_raw_max": 20,
+      "retained_avg": 20.0,
+      "retained_min": 20,
+      "retained_max": 20,
+      "final_avg": 5.0,
+      "final_min": 5,
+      "final_max": 5,
+      "per_question": {
+        "q01_mcp_servers": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q02_tool_routing": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q03_task_errors": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q04_fetched_at": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q05_memory_layers": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q06_profile_b": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q07_intent": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q08_content_text": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q09_demo_observations": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q10_model_payload": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        }
+      },
+      "hit@1": 0.5,
+      "hit@3": 0.8,
+      "hit@5": 0.9,
+      "mrr": 0.641667,
+      "avg_irrelevant": 2.5
+    },
+    "absolute_0.65": {
+      "raw_avg": 20.0,
+      "raw_min": 20,
+      "raw_max": 20,
+      "unique_avg": 20.0,
+      "unique_min": 20,
+      "unique_max": 20,
+      "retained_raw_avg": 20.0,
+      "retained_raw_min": 20,
+      "retained_raw_max": 20,
+      "retained_avg": 20.0,
+      "retained_min": 20,
+      "retained_max": 20,
+      "final_avg": 5.0,
+      "final_min": 5,
+      "final_max": 5,
+      "per_question": {
+        "q01_mcp_servers": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q02_tool_routing": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q03_task_errors": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q04_fetched_at": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q05_memory_layers": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q06_profile_b": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q07_intent": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q08_content_text": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q09_demo_observations": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q10_model_payload": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        }
+      },
+      "hit@1": 0.5,
+      "hit@3": 0.8,
+      "hit@5": 0.9,
+      "mrr": 0.641667,
+      "avg_irrelevant": 2.5
+    },
+    "top1_minus_0.01": {
+      "raw_avg": 20.0,
+      "raw_min": 20,
+      "raw_max": 20,
+      "unique_avg": 20.0,
+      "unique_min": 20,
+      "unique_max": 20,
+      "retained_raw_avg": 2.3,
+      "retained_raw_min": 1,
+      "retained_raw_max": 4,
+      "retained_avg": 2.3,
+      "retained_min": 1,
+      "retained_max": 4,
+      "final_avg": 2.3,
+      "final_min": 1,
+      "final_max": 4,
+      "per_question": {
+        "q01_mcp_servers": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 2,
+          "retained_unique": 2,
+          "final": 2
+        },
+        "q02_tool_routing": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 3,
+          "retained_unique": 3,
+          "final": 3
+        },
+        "q03_task_errors": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 3,
+          "retained_unique": 3,
+          "final": 3
+        },
+        "q04_fetched_at": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 2,
+          "retained_unique": 2,
+          "final": 2
+        },
+        "q05_memory_layers": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 1,
+          "retained_unique": 1,
+          "final": 1
+        },
+        "q06_profile_b": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 4,
+          "retained_unique": 4,
+          "final": 4
+        },
+        "q07_intent": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 3,
+          "retained_unique": 3,
+          "final": 3
+        },
+        "q08_content_text": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 1,
+          "retained_unique": 1,
+          "final": 1
+        },
+        "q09_demo_observations": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 1,
+          "retained_unique": 1,
+          "final": 1
+        },
+        "q10_model_payload": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 3,
+          "retained_unique": 3,
+          "final": 3
+        }
+      },
+      "hit@1": 0.5,
+      "hit@3": 0.7,
+      "hit@5": 0.7,
+      "mrr": 0.566667,
+      "avg_irrelevant": 0.7
+    },
+    "top1_minus_0.02": {
+      "raw_avg": 20.0,
+      "raw_min": 20,
+      "raw_max": 20,
+      "unique_avg": 20.0,
+      "unique_min": 20,
+      "unique_max": 20,
+      "retained_raw_avg": 5.8,
+      "retained_raw_min": 1,
+      "retained_raw_max": 11,
+      "retained_avg": 5.8,
+      "retained_min": 1,
+      "retained_max": 11,
+      "final_avg": 4.0,
+      "final_min": 1,
+      "final_max": 5,
+      "per_question": {
+        "q01_mcp_servers": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 7,
+          "retained_unique": 7,
+          "final": 5
+        },
+        "q02_tool_routing": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 8,
+          "retained_unique": 8,
+          "final": 5
+        },
+        "q03_task_errors": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 11,
+          "retained_unique": 11,
+          "final": 5
+        },
+        "q04_fetched_at": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 3,
+          "retained_unique": 3,
+          "final": 3
+        },
+        "q05_memory_layers": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 4,
+          "retained_unique": 4,
+          "final": 4
+        },
+        "q06_profile_b": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 8,
+          "retained_unique": 8,
+          "final": 5
+        },
+        "q07_intent": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 6,
+          "retained_unique": 6,
+          "final": 5
+        },
+        "q08_content_text": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 1,
+          "retained_unique": 1,
+          "final": 1
+        },
+        "q09_demo_observations": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 2,
+          "retained_unique": 2,
+          "final": 2
+        },
+        "q10_model_payload": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 8,
+          "retained_unique": 8,
+          "final": 5
+        }
+      },
+      "hit@1": 0.5,
+      "hit@3": 0.8,
+      "hit@5": 0.9,
+      "mrr": 0.641667,
+      "avg_irrelevant": 1.9
+    },
+    "top1_minus_0.03": {
+      "raw_avg": 20.0,
+      "raw_min": 20,
+      "raw_max": 20,
+      "unique_avg": 20.0,
+      "unique_min": 20,
+      "unique_max": 20,
+      "retained_raw_avg": 12.7,
+      "retained_raw_min": 3,
+      "retained_raw_max": 20,
+      "retained_avg": 12.7,
+      "retained_min": 3,
+      "retained_max": 20,
+      "final_avg": 4.8,
+      "final_min": 3,
+      "final_max": 5,
+      "per_question": {
+        "q01_mcp_servers": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 14,
+          "retained_unique": 14,
+          "final": 5
+        },
+        "q02_tool_routing": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 15,
+          "retained_unique": 15,
+          "final": 5
+        },
+        "q03_task_errors": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q04_fetched_at": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 15,
+          "retained_unique": 15,
+          "final": 5
+        },
+        "q05_memory_layers": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 10,
+          "retained_unique": 10,
+          "final": 5
+        },
+        "q06_profile_b": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 15,
+          "retained_unique": 15,
+          "final": 5
+        },
+        "q07_intent": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 9,
+          "retained_unique": 9,
+          "final": 5
+        },
+        "q08_content_text": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 3,
+          "retained_unique": 3,
+          "final": 3
+        },
+        "q09_demo_observations": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 6,
+          "retained_unique": 6,
+          "final": 5
+        },
+        "q10_model_payload": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        }
+      },
+      "hit@1": 0.5,
+      "hit@3": 0.8,
+      "hit@5": 0.9,
+      "mrr": 0.641667,
+      "avg_irrelevant": 2.3
+    },
+    "top1_minus_0.05": {
+      "raw_avg": 20.0,
+      "raw_min": 20,
+      "raw_max": 20,
+      "unique_avg": 20.0,
+      "unique_min": 20,
+      "unique_max": 20,
+      "retained_raw_avg": 20.0,
+      "retained_raw_min": 20,
+      "retained_raw_max": 20,
+      "retained_avg": 20.0,
+      "retained_min": 20,
+      "retained_max": 20,
+      "final_avg": 5.0,
+      "final_min": 5,
+      "final_max": 5,
+      "per_question": {
+        "q01_mcp_servers": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q02_tool_routing": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q03_task_errors": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q04_fetched_at": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q05_memory_layers": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q06_profile_b": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q07_intent": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q08_content_text": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q09_demo_observations": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q10_model_payload": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        }
+      },
+      "hit@1": 0.5,
+      "hit@3": 0.8,
+      "hit@5": 0.9,
+      "mrr": 0.641667,
+      "avg_irrelevant": 2.5
+    }
+  },
+  "structural": {
+    "absolute_0.55": {
+      "raw_avg": 20.0,
+      "raw_min": 20,
+      "raw_max": 20,
+      "unique_avg": 19.1,
+      "unique_min": 12,
+      "unique_max": 20,
+      "retained_raw_avg": 20.0,
+      "retained_raw_min": 20,
+      "retained_raw_max": 20,
+      "retained_avg": 19.1,
+      "retained_min": 12,
+      "retained_max": 20,
+      "final_avg": 5.0,
+      "final_min": 5,
+      "final_max": 5,
+      "per_question": {
+        "q01_mcp_servers": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q02_tool_routing": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q03_task_errors": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q04_fetched_at": {
+          "raw": 20,
+          "unique": 19,
+          "retained_raw": 20,
+          "retained_unique": 19,
+          "final": 5
+        },
+        "q05_memory_layers": {
+          "raw": 20,
+          "unique": 12,
+          "retained_raw": 20,
+          "retained_unique": 12,
+          "final": 5
+        },
+        "q06_profile_b": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q07_intent": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q08_content_text": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q09_demo_observations": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q10_model_payload": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        }
+      },
+      "hit@1": 0.8,
+      "hit@3": 0.8,
+      "hit@5": 1.0,
+      "mrr": 0.85,
+      "avg_irrelevant": 2.9
+    },
+    "absolute_0.65": {
+      "raw_avg": 20.0,
+      "raw_min": 20,
+      "raw_max": 20,
+      "unique_avg": 19.1,
+      "unique_min": 12,
+      "unique_max": 20,
+      "retained_raw_avg": 20.0,
+      "retained_raw_min": 20,
+      "retained_raw_max": 20,
+      "retained_avg": 19.1,
+      "retained_min": 12,
+      "retained_max": 20,
+      "final_avg": 5.0,
+      "final_min": 5,
+      "final_max": 5,
+      "per_question": {
+        "q01_mcp_servers": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q02_tool_routing": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q03_task_errors": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q04_fetched_at": {
+          "raw": 20,
+          "unique": 19,
+          "retained_raw": 20,
+          "retained_unique": 19,
+          "final": 5
+        },
+        "q05_memory_layers": {
+          "raw": 20,
+          "unique": 12,
+          "retained_raw": 20,
+          "retained_unique": 12,
+          "final": 5
+        },
+        "q06_profile_b": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q07_intent": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q08_content_text": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q09_demo_observations": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q10_model_payload": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        }
+      },
+      "hit@1": 0.8,
+      "hit@3": 0.8,
+      "hit@5": 1.0,
+      "mrr": 0.85,
+      "avg_irrelevant": 2.9
+    },
+    "top1_minus_0.01": {
+      "raw_avg": 20.0,
+      "raw_min": 20,
+      "raw_max": 20,
+      "unique_avg": 19.1,
+      "unique_min": 12,
+      "unique_max": 20,
+      "retained_raw_avg": 2.7,
+      "retained_raw_min": 1,
+      "retained_raw_max": 10,
+      "retained_avg": 2.7,
+      "retained_min": 1,
+      "retained_max": 10,
+      "final_avg": 2.2,
+      "final_min": 1,
+      "final_max": 5,
+      "per_question": {
+        "q01_mcp_servers": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 4,
+          "retained_unique": 4,
+          "final": 4
+        },
+        "q02_tool_routing": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 1,
+          "retained_unique": 1,
+          "final": 1
+        },
+        "q03_task_errors": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 10,
+          "retained_unique": 10,
+          "final": 5
+        },
+        "q04_fetched_at": {
+          "raw": 20,
+          "unique": 19,
+          "retained_raw": 4,
+          "retained_unique": 4,
+          "final": 4
+        },
+        "q05_memory_layers": {
+          "raw": 20,
+          "unique": 12,
+          "retained_raw": 3,
+          "retained_unique": 3,
+          "final": 3
+        },
+        "q06_profile_b": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 1,
+          "retained_unique": 1,
+          "final": 1
+        },
+        "q07_intent": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 1,
+          "retained_unique": 1,
+          "final": 1
+        },
+        "q08_content_text": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 1,
+          "retained_unique": 1,
+          "final": 1
+        },
+        "q09_demo_observations": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 1,
+          "retained_unique": 1,
+          "final": 1
+        },
+        "q10_model_payload": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 1,
+          "retained_unique": 1,
+          "final": 1
+        }
+      },
+      "hit@1": 0.8,
+      "hit@3": 0.8,
+      "hit@5": 1.0,
+      "mrr": 0.85,
+      "avg_irrelevant": 0.7
+    },
+    "top1_minus_0.02": {
+      "raw_avg": 20.0,
+      "raw_min": 20,
+      "raw_max": 20,
+      "unique_avg": 19.1,
+      "unique_min": 12,
+      "unique_max": 20,
+      "retained_raw_avg": 8.0,
+      "retained_raw_min": 1,
+      "retained_raw_max": 20,
+      "retained_avg": 7.2,
+      "retained_min": 1,
+      "retained_max": 20,
+      "final_avg": 3.4,
+      "final_min": 1,
+      "final_max": 5,
+      "per_question": {
+        "q01_mcp_servers": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 15,
+          "retained_unique": 15,
+          "final": 5
+        },
+        "q02_tool_routing": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 2,
+          "retained_unique": 2,
+          "final": 2
+        },
+        "q03_task_errors": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q04_fetched_at": {
+          "raw": 20,
+          "unique": 19,
+          "retained_raw": 10,
+          "retained_unique": 10,
+          "final": 5
+        },
+        "q05_memory_layers": {
+          "raw": 20,
+          "unique": 12,
+          "retained_raw": 20,
+          "retained_unique": 12,
+          "final": 5
+        },
+        "q06_profile_b": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 3,
+          "retained_unique": 3,
+          "final": 3
+        },
+        "q07_intent": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 2,
+          "retained_unique": 2,
+          "final": 2
+        },
+        "q08_content_text": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 1,
+          "retained_unique": 1,
+          "final": 1
+        },
+        "q09_demo_observations": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 6,
+          "retained_unique": 6,
+          "final": 5
+        },
+        "q10_model_payload": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 1,
+          "retained_unique": 1,
+          "final": 1
+        }
+      },
+      "hit@1": 0.8,
+      "hit@3": 0.8,
+      "hit@5": 1.0,
+      "mrr": 0.85,
+      "avg_irrelevant": 1.8
+    },
+    "top1_minus_0.03": {
+      "raw_avg": 20.0,
+      "raw_min": 20,
+      "raw_max": 20,
+      "unique_avg": 19.1,
+      "unique_min": 12,
+      "unique_max": 20,
+      "retained_raw_avg": 11.4,
+      "retained_raw_min": 3,
+      "retained_raw_max": 20,
+      "retained_avg": 10.6,
+      "retained_min": 3,
+      "retained_max": 20,
+      "final_avg": 4.5,
+      "final_min": 3,
+      "final_max": 5,
+      "per_question": {
+        "q01_mcp_servers": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q02_tool_routing": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 4,
+          "retained_unique": 4,
+          "final": 4
+        },
+        "q03_task_errors": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q04_fetched_at": {
+          "raw": 20,
+          "unique": 19,
+          "retained_raw": 15,
+          "retained_unique": 15,
+          "final": 5
+        },
+        "q05_memory_layers": {
+          "raw": 20,
+          "unique": 12,
+          "retained_raw": 20,
+          "retained_unique": 12,
+          "final": 5
+        },
+        "q06_profile_b": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 15,
+          "retained_unique": 15,
+          "final": 5
+        },
+        "q07_intent": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 8,
+          "retained_unique": 8,
+          "final": 5
+        },
+        "q08_content_text": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 3,
+          "retained_unique": 3,
+          "final": 3
+        },
+        "q09_demo_observations": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 6,
+          "retained_unique": 6,
+          "final": 5
+        },
+        "q10_model_payload": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 3,
+          "retained_unique": 3,
+          "final": 3
+        }
+      },
+      "hit@1": 0.8,
+      "hit@3": 0.8,
+      "hit@5": 1.0,
+      "mrr": 0.85,
+      "avg_irrelevant": 2.6
+    },
+    "top1_minus_0.05": {
+      "raw_avg": 20.0,
+      "raw_min": 20,
+      "raw_max": 20,
+      "unique_avg": 19.1,
+      "unique_min": 12,
+      "unique_max": 20,
+      "retained_raw_avg": 19.5,
+      "retained_raw_min": 16,
+      "retained_raw_max": 20,
+      "retained_avg": 18.6,
+      "retained_min": 12,
+      "retained_max": 20,
+      "final_avg": 5.0,
+      "final_min": 5,
+      "final_max": 5,
+      "per_question": {
+        "q01_mcp_servers": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q02_tool_routing": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q03_task_errors": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q04_fetched_at": {
+          "raw": 20,
+          "unique": 19,
+          "retained_raw": 20,
+          "retained_unique": 19,
+          "final": 5
+        },
+        "q05_memory_layers": {
+          "raw": 20,
+          "unique": 12,
+          "retained_raw": 20,
+          "retained_unique": 12,
+          "final": 5
+        },
+        "q06_profile_b": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q07_intent": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 19,
+          "retained_unique": 19,
+          "final": 5
+        },
+        "q08_content_text": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 16,
+          "retained_unique": 16,
+          "final": 5
+        },
+        "q09_demo_observations": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        },
+        "q10_model_payload": {
+          "raw": 20,
+          "unique": 20,
+          "retained_raw": 20,
+          "retained_unique": 20,
+          "final": 5
+        }
+      },
+      "hit@1": 0.8,
+      "hit@3": 0.8,
+      "hit@5": 1.0,
+      "mrr": 0.85,
+      "avg_irrelevant": 2.9
+    }
+  }
+}
