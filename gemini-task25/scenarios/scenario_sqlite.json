@@ -1,0 +1,144 @@
+{
+  "scenario_id": "scenario_sqlite",
+  "title": "SQLite observations and scaling",
+  "description": "15 пользовательских сообщений, 5 control-вопросов. Antecedent каждого control однозначен.",
+  "messages": [
+    {
+      "index": 1,
+      "text": "Хочу понять, как ObservationStore Дня 18 хранит наблюдения и отчёты."
+    },
+    {
+      "index": 2,
+      "text": "Начнём с чтения наблюдений: как read_observations выбирает период?"
+    },
+    {
+      "index": 3,
+      "text": "А по какому полю всё фильтруется?",
+      "control_id": "B-C1",
+      "expected_chunk_id": "chk_5f67290e556b4eebec82",
+      "expected_source": "gemini-task18/storage.py",
+      "expected_title": "SQLite-хранилище наблюдений и агрегированных отчётов.",
+      "expected_section": "ObservationStore",
+      "relevance_rationale": "Antecedent — read_observations из сообщения 2; чанк содержит WHERE fetched_at >= ? AND fetched_at <= ?.",
+      "expected_rewrite_terms": [
+        "read_observations",
+        "fetched_at",
+        "период"
+      ],
+      "content_anchors": [
+        "read_observations",
+        "fetched_at"
+      ]
+    },
+    {
+      "index": 4,
+      "text": "Почему observed_at хранят отдельно?"
+    },
+    {
+      "index": 5,
+      "text": "А почему не по времени API?",
+      "control_id": "B-C2",
+      "expected_chunk_id": "chk_4e2af72af418106de4e0",
+      "expected_source": "gemini-task18/storage.py",
+      "expected_title": "SQLite-хранилище наблюдений и агрегированных отчётов.",
+      "expected_section": "SQLite-хранилище наблюдений и агрегированных отчётов.",
+      "relevance_rationale": "Antecedent — observed_at из сообщения 4; чанк прямо говорит, что observed_at хранится отдельно как исходное время API.",
+      "expected_rewrite_terms": [
+        "observed_at",
+        "fetched_at",
+        "время API"
+      ],
+      "content_anchors": [
+        "observed_at",
+        "fetched_at"
+      ]
+    },
+    {
+      "index": 6,
+      "text": "Теперь про build_report и агрегаты."
+    },
+    {
+      "index": 7,
+      "text": "А как строятся отчёты?",
+      "control_id": "B-C3",
+      "expected_chunk_id": "chk_fd61b2f8ae96db72f17b",
+      "expected_source": "gemini-task18/storage.py",
+      "expected_title": "SQLite-хранилище наблюдений и агрегированных отчётов.",
+      "expected_section": "ObservationStore",
+      "relevance_rationale": "Antecedent — build_report из сообщения 6; чанк содержит COUNT, AVG, MIN, MAX, observation_ids.",
+      "expected_rewrite_terms": [
+        "build_report",
+        "агрегаты",
+        "отчёты"
+      ],
+      "content_anchors": [
+        "build_report",
+        "COUNT",
+        "AVG"
+      ]
+    },
+    {
+      "index": 8,
+      "text": "Какие агрегаты входят в отчёт?"
+    },
+    {
+      "index": 9,
+      "text": "Теперь про рост объёма данных в SQLite."
+    },
+    {
+      "index": 10,
+      "text": "А если документов станет больше?",
+      "control_id": "B-C4",
+      "expected_chunk_id": "chk_9acac827923770e27b82",
+      "expected_source": "gemini-task18/storage.py",
+      "expected_title": "SQLite-хранилище наблюдений и агрегированных отчётов.",
+      "expected_section": "ObservationStore",
+      "relevance_rationale": "Antecedent — рост объёма SQLite из сообщения 9; чанк содержит индексы observations(fetched_at) и reports(generated_at).",
+      "expected_rewrite_terms": [
+        "SQLite",
+        "рост",
+        "индексы",
+        "документов"
+      ],
+      "content_anchors": [
+        "idx_reports_generated_at",
+        "observations(fetched_at)"
+      ]
+    },
+    {
+      "index": 11,
+      "text": "Как это проверить на demo?"
+    },
+    {
+      "index": 12,
+      "text": "А как проверить накопление?",
+      "control_id": "B-C5",
+      "expected_chunk_id": "chk_55d1be65f0d2fcfad1a5",
+      "expected_source": "gemini-task18/DEMO.md",
+      "expected_title": "Сценарий видео Дня 18",
+      "expected_section": "4. Проверка накопления",
+      "relevance_rationale": "Antecedent — demo из сообщения 11; чанк описывает пятую запись и новый отчёт по пяти записям.",
+      "expected_rewrite_terms": [
+        "demo",
+        "проверка",
+        "накопление"
+      ],
+      "content_anchors": [
+        "пятая запись",
+        "пяти записям"
+      ]
+    },
+    {
+      "index": 13,
+      "text": "Зафиксируй цель: понять хранение и масштабирование."
+    },
+    {
+      "index": 14,
+      "text": "Что мы уже выяснили про ограничения?"
+    },
+    {
+      "index": 15,
+      "text": "Спасибо, продолжаем."
+    }
+  ]
+}

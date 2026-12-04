@@ -1,0 +1,3 @@
+# Day25 does not add dependencies.
+# RAG worker uses the existing Day21 environment and local model cache.
+# Parent uses only the Python standard library.

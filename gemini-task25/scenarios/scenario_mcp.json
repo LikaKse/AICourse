@@ -1,0 +1,148 @@
+{
+  "scenario_id": "scenario_mcp",
+  "title": "MCP orchestration",
+  "description": "15 пользовательских сообщений, 5 control-вопросов. Antecedent каждого control однозначен.",
+  "messages": [
+    {
+      "index": 1,
+      "text": "Хочу разобраться, как в Дне 20 устроена MCP-оркестрация."
+    },
+    {
+      "index": 2,
+      "text": "Начнём с filesystem MCP 2.4.0: что дают --read-only и --confine-roots?"
+    },
+    {
+      "index": 3,
+      "text": "Какая команда запускает filesystem-сервер?"
+    },
+    {
+      "index": 4,
+      "text": "Что проверяет filesystem после подключения — --read-only и --confine-roots?"
+    },
+    {
+      "index": 5,
+      "text": "А какие ещё ограничения есть у него?",
+      "control_id": "A-C1",
+      "expected_chunk_id": "chk_4c48655d96d0b1887c78",
+      "expected_source": "gemini-task20/README.md",
+      "expected_title": "День 20. Orchestration MCP",
+      "expected_section": "Filesystem MCP 2.4.0",
+      "relevance_rationale": "Вопрос про ограничения filesystem; чанк содержит --read-only, --confine-roots, list_allowed_directories и workspace.",
+      "expected_rewrite_terms": [
+        "filesystem",
+        "MCP",
+        "2.4.0",
+        "ограничения"
+      ],
+      "content_anchors": [
+        "--read-only",
+        "--confine-roots",
+        "list_allowed_directories"
+      ]
+    },
+    {
+      "index": 6,
+      "text": "Теперь про MultiMCPManager: как он связывает несколько серверов?"
+    },
+    {
+      "index": 7,
+      "text": "А какие структуры он использует для каждого сервера?",
+      "control_id": "A-C2",
+      "expected_chunk_id": "chk_638827a6c6a40d7f7857",
+      "expected_source": "gemini-task20/README.md",
+      "expected_title": "День 20. Orchestration MCP",
+      "expected_section": "Архитектура",
+      "relevance_rationale": "Antecedent — MultiMCPManager из сообщения 6; чанк описывает MultiMCPManager, ServerConnection, AsyncExitStack и ClientSession.",
+      "expected_rewrite_terms": [
+        "MultiMCPManager",
+        "AsyncExitStack",
+        "ClientSession"
+      ],
+      "content_anchors": [
+        "MultiMCPManager",
+        "AsyncExitStack",
+        "ClientSession"
+      ]
+    },
+    {
+      "index": 8,
+      "text": "Теперь про объединённый каталог инструментов и ToolRoute."
+    },
+    {
+      "index": 9,
+      "text": "А почему одинаковые имена не конфликтуют?",
+      "control_id": "A-C3",
+      "expected_chunk_id": "chk_d6872f75ffe72f5377ab",
+      "expected_source": "gemini-task20/README.md",
+      "expected_title": "День 20. Orchestration MCP",
+      "expected_section": "Публичные имена и маршрутизация",
+      "relevance_rationale": "Antecedent — ToolRoute из сообщения 8; чанк объясняет точную таблицу маршрутов и отсутствие парсинга имени.",
+      "expected_rewrite_terms": [
+        "catalog__search",
+        "notes__search",
+        "ToolRoute"
+      ],
+      "content_anchors": [
+        "ToolRoute",
+        "catalog__search",
+        "notes__search"
+      ]
+    },
+    {
+      "index": 10,
+      "text": "Теперь про FlowAgent и choose_action."
+    },
+    {
+      "index": 11,
+      "text": "А как выбирается следующий шаг?",
+      "control_id": "A-C4",
+      "expected_chunk_id": "chk_37c15b4c45d04cbbcc3c",
+      "expected_source": "gemini-task20/README.md",
+      "expected_title": "День 20. Orchestration MCP",
+      "expected_section": "State-machine FlowAgent",
+      "relevance_rationale": "Antecedent — FlowAgent/choose_action из сообщения 10; чанк содержит порядок шагов 1–6.",
+      "expected_rewrite_terms": [
+        "FlowAgent",
+        "choose_action",
+        "следующий шаг"
+      ],
+      "content_anchors": [
+        "choose_action",
+        "classify_intent",
+        "следующий"
+      ]
+    },
+    {
+      "index": 12,
+      "text": "И ещё про MCP-контракты CallToolResult."
+    },
+    {
+      "index": 13,
+      "text": "А что считается валидным результатом?",
+      "control_id": "A-C5",
+      "expected_chunk_id": "chk_c1245a86d896e1c27185",
+      "expected_source": "gemini-task20/README.md",
+      "expected_title": "День 20. Orchestration MCP",
+      "expected_section": "MCP-ошибки и контракты",
+      "relevance_rationale": "Antecedent — CallToolResult из сообщения 12; чанк содержит items=[], structured_content и is_error.",
+      "expected_rewrite_terms": [
+        "CallToolResult",
+        "items=[]",
+        "structured_content"
+      ],
+      "content_anchors": [
+        "items=[]",
+        "structured_content",
+        "is_error"
+      ]
+    },
+    {
+      "index": 14,
+      "text": "Зафиксируй цель: разобраться в MCP-оркестрации."
+    },
+    {
+      "index": 15,
+      "text": "Что мы уже выяснили про ограничения?"
+    }
+  ]
+}
