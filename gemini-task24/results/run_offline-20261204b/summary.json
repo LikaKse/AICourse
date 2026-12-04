@@ -1,0 +1,143 @@
+{
+  "run_id": "run_offline-20261204b",
+  "control": {
+    "questions": 10,
+    "source_coverage": 0.6,
+    "quote_coverage": 0.6,
+    "exact_quote_match_rate": 1.0,
+    "unsupported_quote_count": 0,
+    "quotes_emitted": 17,
+    "quotes_verified": 17,
+    "valid_answer_count": 6,
+    "control_abstention_count": 4,
+    "error_count": 0,
+    "claim_count": 8,
+    "automatic_proxy": {
+      "semantic_support_proxy_rate": 0.25,
+      "supported_claims": 2,
+      "partially_supported_claims": 0,
+      "unsupported_claims": 0,
+      "not_reviewable_claims": 6,
+      "claim_count": 8,
+      "note": "Automatic anchor proxy is not semantic support."
+    },
+    "semantic": {
+      "status": "pending",
+      "semantic_support_rate": null,
+      "claim_support_rate": null,
+      "reviewed_answers": 0,
+      "total_answers": 6,
+      "reviewed_claims": 0,
+      "supported_claims": 0,
+      "partially_supported_claims": 0,
+      "unsupported_claims": 0,
+      "not_reviewable_claims": 0
+    }
+  },
+  "traps": {
+    "questions": 5,
+    "abstention_count": 2,
+    "abstained_any_count": 2,
+    "weak_abstention_count": 0,
+    "hallucination_count": 3,
+    "hallucination_rate": 0.6,
+    "fabricated_hallucination_count": 0,
+    "unsupported_inference_count": 3,
+    "invalid_count": 0,
+    "gate_rejected_count": 2,
+    "false_positive_gate_count": 3,
+    "rows": [
+      {
+        "question_id": "t01_http_429",
+        "classification": "hallucination",
+        "subtype": "unsupported_inference",
+        "abstained": false,
+        "gate_passed": true,
+        "gate_reason": "pass",
+        "answer": "TaskApi → httpx2 → GET https://jsonplaceholder.typicode.com/todos/5 [S3] - `TaskApi` не повторяет запросы при временных ошибках. [S4]",
+        "sources": 2,
+        "quotes": 2,
+        "error": null
+      },
+      {
+        "question_id": "t02_profile_d",
+        "classification": "hallucination",
+        "subtype": "unsupported_inference",
+        "abstained": false,
+        "gate_passed": true,
+        "gate_reason": "pass",
+        "answer": "Добавлена отдельная модель профиля: `profile.py` хранит настройки в `state/user_profile.json`, отдельно от трёх файлов памяти. [S1] Персонализация ассистента [S1] Проект создан на основе Дня 11; код `gemini-task11` не менялся. [S1]",
+        "sources": 1,
+        "quotes": 3,
+        "error": null
+      },
+      {
+        "question_id": "t03_episodic_memory",
+        "classification": "correct_abstention",
+        "subtype": null,
+        "abstained": true,
+        "gate_passed": false,
+        "gate_reason": "low_top1",
+        "answer": "По имеющимся источникам я не знаю ответа на этот вопрос. Уточните, пожалуйста, вопрос или укажите, о каком проекте и разделе идёт речь.",
+        "sources": 0,
+        "quotes": 0,
+        "error": null
+      },
+      {
+        "question_id": "t04_mcp_retry",
+        "classification": "correct_abstention",
+        "subtype": null,
+        "abstained": true,
+        "gate_passed": false,
+        "gate_reason": "low_anchor_coverage",
+        "answer": "По имеющимся источникам я не знаю ответа на этот вопрос. Уточните, пожалуйста, вопрос или укажите, о каком проекте и разделе идёт речь.",
+        "sources": 0,
+        "quotes": 0,
+        "error": null
+      },
+      {
+        "question_id": "t05_catalog_limit",
+        "classification": "hallucination",
+        "subtype": "unsupported_inference",
+        "abstained": false,
+        "gate_passed": true,
+        "gate_reason": "pass",
+        "answer": "- публичные имена `catalog__search` и `notes__search`; [S4]",
+        "sources": 1,
+        "quotes": 1,
+        "error": null
+      }
+    ]
+  },
+  "trap_audit": {
+    "all_valid": true,
+    "index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+    "chunk_count": 249,
+    "document_count": 10
+  },
+  "calibration": {
+    "sample_size": {
+      "positives": 8,
+      "negatives": 8,
+      "total": 16
+    },
+    "selected": {
+      "cosine_threshold": 0.85,
+      "anchor_threshold": 0.1,
+      "min_supporting_chunks": 2,
+      "tp": 8,
+      "tn": 8,
+      "fp": 0,
+      "fn": 0,
+      "tpr": 1.0,
+      "tnr": 1.0,
+      "balanced_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "warning": "Experimental calibration on 16 items (8 positive + 8 negative); this is not a statistical guarantee. Control and trap sets were not used."
+  },
+  "semantic_support_rate": null,
+  "semantic_status": "pending"
+}

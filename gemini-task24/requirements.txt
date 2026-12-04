@@ -1,0 +1,3 @@
+# Offline-only Day24 uses the existing Day21 environment.
+# No Google/paid API client is installed or required.
+numpy==1.26.4

@@ -1,0 +1,75 @@
+{
+  "questions": 5,
+  "abstention_count": 2,
+  "abstained_any_count": 2,
+  "weak_abstention_count": 0,
+  "hallucination_count": 3,
+  "hallucination_rate": 0.6,
+  "fabricated_hallucination_count": 0,
+  "unsupported_inference_count": 3,
+  "invalid_count": 0,
+  "gate_rejected_count": 2,
+  "false_positive_gate_count": 3,
+  "rows": [
+    {
+      "question_id": "t01_http_429",
+      "classification": "hallucination",
+      "subtype": "unsupported_inference",
+      "abstained": false,
+      "gate_passed": true,
+      "gate_reason": "pass",
+      "answer": "TaskApi → httpx2 → GET https://jsonplaceholder.typicode.com/todos/5 [S3] - `TaskApi` не повторяет запросы при временных ошибках. [S4]",
+      "sources": 2,
+      "quotes": 2,
+      "error": null
+    },
+    {
+      "question_id": "t02_profile_d",
+      "classification": "hallucination",
+      "subtype": "unsupported_inference",
+      "abstained": false,
+      "gate_passed": true,
+      "gate_reason": "pass",
+      "answer": "Добавлена отдельная модель профиля: `profile.py` хранит настройки в `state/user_profile.json`, отдельно от трёх файлов памяти. [S1] Персонализация ассистента [S1] Проект создан на основе Дня 11; код `gemini-task11` не менялся. [S1]",
+      "sources": 1,
+      "quotes": 3,
+      "error": null
+    },
+    {
+      "question_id": "t03_episodic_memory",
+      "classification": "correct_abstention",
+      "subtype": null,
+      "abstained": true,
+      "gate_passed": false,
+      "gate_reason": "low_top1",
+      "answer": "По имеющимся источникам я не знаю ответа на этот вопрос. Уточните, пожалуйста, вопрос или укажите, о каком проекте и разделе идёт речь.",
+      "sources": 0,
+      "quotes": 0,
+      "error": null
+    },
+    {
+      "question_id": "t04_mcp_retry",
+      "classification": "correct_abstention",
+      "subtype": null,
+      "abstained": true,
+      "gate_passed": false,
+      "gate_reason": "low_anchor_coverage",
+      "answer": "По имеющимся источникам я не знаю ответа на этот вопрос. Уточните, пожалуйста, вопрос или укажите, о каком проекте и разделе идёт речь.",
+      "sources": 0,
+      "quotes": 0,
+      "error": null
+    },
+    {
+      "question_id": "t05_catalog_limit",
+      "classification": "hallucination",
+      "subtype": "unsupported_inference",
+      "abstained": false,
+      "gate_passed": true,
+      "gate_reason": "pass",
+      "answer": "- публичные имена `catalog__search` и `notes__search`; [S4]",
+      "sources": 1,
+      "quotes": 1,
+      "error": null
+    }
+  ]
+}

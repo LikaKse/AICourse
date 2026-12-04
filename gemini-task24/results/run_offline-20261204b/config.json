@@ -1,0 +1,71 @@
+{
+  "schema_version": "day24-v1",
+  "created_at": "2026-12-04T09:36:53+00:00",
+  "run_id": "run_offline-20261204b",
+  "family": "structural",
+  "top_k": 5,
+  "raw_k": 20,
+  "provider": "fake-extractive",
+  "fake_llm": true,
+  "live_requests": 0,
+  "db_path": "/Users/ksevskayanzela/work/AICourse/gemini-task21/data/indexes.db",
+  "db_sha256": "2e91857f8e24f8404f35f350b5fc10ec99e1d5b57155d7864129d37e9a60d656",
+  "active_index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+  "active_index": {
+    "index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+    "build_fingerprint": "4bfb4d25c4004564b9eaff5d939d124a0616de55e024a06fc01e1e0e0ea171e2",
+    "chunk_count": 249,
+    "document_count": 10
+  },
+  "dataset_sha256": {
+    "control": "6ed2da16f19f77809d38b85fbfd02576fd5644bd136df9be2bb6b7bd6d16b6e6",
+    "traps": "11f3dde8168da736d06036a73c1605dab6301117fa89f89decd33f1d6884db3d",
+    "calibration": "e7c72206516a95c30e008001fd6aa1c3a1002b3e3485386558e5e5b0015c5aed",
+    "trap_audit": "f12f81a5ce073d809900d78ead2088c2b06da50a372a1200bc81f39580703e44",
+    "calibration_audit": "df54966e66a029608c268f35c6837260acfbd0afe69b67d64bdfb294b11074c6",
+    "threshold": "7018cf7b6fad30a0474cad1608b15fa1fa0f56781d1d31b8b49aee3f4e33abcc",
+    "calibration_results": "c39ff51b7656032006370ce46e4e8e962ea35f464e01f02fd5336636a7af0b98"
+  },
+  "threshold": {
+    "cosine_threshold": 0.85,
+    "anchor_threshold": 0.1,
+    "min_supporting_chunks": 2,
+    "warning": "Experimental calibration on 16 items (8 positive + 8 negative); this is not a statistical guarantee. Control and trap sets were not used."
+  },
+  "prompt_version": "day24-prompt-v1",
+  "normalizer_version": "ws-v1",
+  "anchor_policy_version": "anchors-v2",
+  "claim_splitter_version": "claims-v1",
+  "trap_audit_guard": {
+    "audit_index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+    "active_index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+    "audit_db_sha256": "2e91857f8e24f8404f35f350b5fc10ec99e1d5b57155d7864129d37e9a60d656",
+    "current_db_sha256": "2e91857f8e24f8404f35f350b5fc10ec99e1d5b57155d7864129d37e9a60d656",
+    "chunk_count": 249,
+    "document_count": 10
+  },
+  "calibration": {
+    "sample_size": {
+      "positives": 8,
+      "negatives": 8,
+      "total": 16
+    },
+    "selected": {
+      "cosine_threshold": 0.85,
+      "anchor_threshold": 0.1,
+      "min_supporting_chunks": 2,
+      "tp": 8,
+      "tn": 8,
+      "fp": 0,
+      "fn": 0,
+      "tpr": 1.0,
+      "tnr": 1.0,
+      "balanced_accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "warning": "Experimental calibration on 16 items (8 positive + 8 negative); this is not a statistical guarantee. Control and trap sets were not used.",
+    "dataset_sha256": "e7c72206516a95c30e008001fd6aa1c3a1002b3e3485386558e5e5b0015c5aed"
+  }
+}

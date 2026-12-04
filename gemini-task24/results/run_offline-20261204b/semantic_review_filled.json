@@ -1,0 +1,153 @@
+{
+  "schema_version": "day24-semantic-review-v1",
+  "run_id": "run_offline-20261204b",
+  "status": "complete",
+  "items": [
+    {
+      "question_id": "q02_tool_routing",
+      "answer_sha256": "36f5c23f0792526d8a4ba0321322a10195e86d14bbdfccc3587ec2a0f52e6ba0",
+      "quotes_sha256": "159861823ba43d2794128ebe45b01c3edd342bb739b5e2b6fb1708b1095ddefa",
+      "answer_verdict": "partially_supported",
+      "reviewer": "assistant-manual-review",
+      "reviewed_at": "2026-12-04",
+      "notes": "Цитаты подтверждают, что у catalog__search и notes__search одинаковое исходное имя search и что это не создаёт неоднозначности. Ответ не раскрывает формат <server_alias>__<original_tool_name> и роль ToolRoute, поэтому answer-level partially_supported.",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "claim_sha256": "1f846a4e6f82d259298cc4d929ab5aa4348b244edbd836f7d345e73bfa2f5c37",
+          "supporting_quote_ids": [
+            "Q2"
+          ],
+          "verdict": "supported",
+          "notes": "Заголовок не является отдельным утверждением; фактическая часть дословно подтверждена Q2."
+        },
+        {
+          "claim_id": "C2",
+          "claim_sha256": "b01a57854f59e3fe990303689252a9a166f8dc8e2086f6f7e65726d2642d30f5",
+          "supporting_quote_ids": [
+            "Q3"
+          ],
+          "verdict": "supported",
+          "notes": "Q3 дословно подтверждает отсутствие неоднозначности."
+        }
+      ]
+    },
+    {
+      "question_id": "q03_task_errors",
+      "answer_sha256": "06242b11906a6ce7c12cd66f6b5470b937bc0c6594a10d94d1a683e30a595a74",
+      "quotes_sha256": "0eb404f5c41e2d1bb044917a909c6ec64033b0c6c0eabc5933f332dc8f9c08eb",
+      "answer_verdict": "unsupported",
+      "reviewer": "assistant-manual-review",
+      "reviewed_at": "2026-12-04",
+      "notes": "Утверждения о ToolRegistry и составе офлайн-тестов подтверждены цитатами, но ответ не описывает поведение get_task при 404 и 5xx/сетевой ошибке. Для заданного вопроса ответ не подтверждает требуемый смысл.",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "claim_sha256": "84298908696a41e7207998ebc92d90747ea4f7bfc6e4e52ff7d2f76da9d43cab",
+          "supporting_quote_ids": [
+            "Q1"
+          ],
+          "verdict": "supported",
+          "notes": "Q1 дословно подтверждает утверждение о ToolRegistry."
+        },
+        {
+          "claim_id": "C2",
+          "claim_sha256": "6cfb77e37c68232ed8909c95824383e3cbc6159d0474e6fdc5c82cb9b3a484eb",
+          "supporting_quote_ids": [
+            "Q2",
+            "Q3"
+          ],
+          "verdict": "supported",
+          "notes": "Q2 и Q3 дословно подтверждают перечисленные элементы тестового покрытия."
+        }
+      ]
+    },
+    {
+      "question_id": "q04_fetched_at",
+      "answer_sha256": "074c7c6b92748d14b2aa0bdec340fcdb2fc49321f561043994ce0bda39e12153",
+      "quotes_sha256": "ec2546bd3632e6b31b9bb1fcd9a918d9c3513aa157aa53eca59e2d0687d2ce5a",
+      "answer_verdict": "partially_supported",
+      "reviewer": "assistant-manual-review",
+      "reviewed_at": "2026-12-04",
+      "notes": "Ответ верно называет fetched_at и время получения данных, но не объясняет отличие от observed_at и почему это важно. Смысл ответа подтверждён лишь частично.",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "claim_sha256": "b5787d6b48aa0771b816846bfc195d8b0bd1b6e945262ebbed8d8ec3097271d7",
+          "supporting_quote_ids": [
+            "Q1",
+            "Q2",
+            "Q3"
+          ],
+          "verdict": "partially_supported",
+          "notes": "Q3 подтверждает утверждение о фильтрации по fetched_at; Q1/Q2 подтверждают только сигнатуры методов. Claim является составным и не объясняет причину выбора поля."
+        }
+      ]
+    },
+    {
+      "question_id": "q07_intent",
+      "answer_sha256": "e0d66e8b159b89e0f360d1a32dee159225d25d77f55b99cf2143bae04cafde7b",
+      "quotes_sha256": "d15d8c3a231c9c9a25edae66770dbd76aefe80021245372fed1e704e376fc442",
+      "answer_verdict": "unsupported",
+      "reviewer": "assistant-manual-review",
+      "reviewed_at": "2026-12-04",
+      "notes": "Ответ состоит из фрагментов кода @dataclass и сигнатур методов, а не из перечня полей Intent. Ответ не отвечает на вопрос.",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "claim_sha256": "7e1fa0364cd35238ea546d7746ac40fd494ed310ecabf66d251b208c8c29f6c5",
+          "supporting_quote_ids": [
+            "Q1",
+            "Q2",
+            "Q3"
+          ],
+          "verdict": "not_reviewable",
+          "notes": "Claim склеивает декоратор и сигнатуры методов; это не пропозиция о полях Intent, поэтому надёжно оценить её как утверждение нельзя."
+        }
+      ]
+    },
+    {
+      "question_id": "q08_content_text",
+      "answer_sha256": "1b96e93804744328fcceb3330d4b9f1c0397eeb076ba6d33e041b79aa15939fe",
+      "quotes_sha256": "8170fffe7afd4970cd51b758507e4400c2cbfeb063beb864f0ae24361cdbaf23",
+      "answer_verdict": "unsupported",
+      "reviewer": "assistant-manual-review",
+      "reviewed_at": "2026-12-04",
+      "notes": "Ответ показывает только сигнатуру _content_text и строку вызова; он не описывает обработку TextContent, model_dump, str(block) и join. Ответ не отвечает на вопрос.",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "claim_sha256": "fa553dedfe37dcc9a8e33eb489150d7f3da527e3177fbeadebccfeca3e0f4512",
+          "supporting_quote_ids": [
+            "Q1",
+            "Q2"
+          ],
+          "verdict": "not_reviewable",
+          "notes": "Claim является склейкой фрагментов кода без утверждения о логике сбора текста; как семантическое утверждение не выделяется."
+        }
+      ]
+    },
+    {
+      "question_id": "q10_model_payload",
+      "answer_sha256": "9e673c199927b45266c1d5241eb84ebb91739e278afa0d35aeca1ce1bf33a472",
+      "quotes_sha256": "02ade50e5596bb341e5fa40f2a5ff9cfd13b0549e72eb3f31358e14f874a854b",
+      "answer_verdict": "unsupported",
+      "reviewer": "assistant-manual-review",
+      "reviewed_at": "2026-12-04",
+      "notes": "Ответ показывает фрагменты конструирования MCPCallResult, но не описывает ветки to_model_payload при is_error=True и is_error=False. Ответ не отвечает на вопрос.",
+      "claims": [
+        {
+          "claim_id": "C1",
+          "claim_sha256": "8fdcab4e307063b861e8ec092ed96855e92ef9851d5362cee891c4f0c62c7537",
+          "supporting_quote_ids": [
+            "Q1",
+            "Q2",
+            "Q3"
+          ],
+          "verdict": "not_reviewable",
+          "notes": "Claim склеивает строки кода и декоратор; в нём нет однозначного утверждения о поведении to_model_payload."
+        }
+      ]
+    }
+  ]
+}

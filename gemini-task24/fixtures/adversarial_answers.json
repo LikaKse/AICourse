@@ -1,0 +1,40 @@
+{
+  "description": "Negative-control model outputs for verifier tests. Never used by main.py.",
+  "answers": {
+    "fabricated_quote": {
+      "answer": "Профиль D имеет length: кратко. [S1]",
+      "abstained": false,
+      "quotes": [
+        {
+          "text": "Профиль D имеет length: кратко, code: показывать, style: неформальный.",
+          "source_label": "S1"
+        }
+      ]
+    },
+    "wrong_label": {
+      "answer": "Настройки профиля A указаны в отчёте. [S1]",
+      "abstained": false,
+      "quotes": [
+        {
+          "text": "Профиль A\n\nПредпочтения: length: кратко, code: показывать, style: неформальный.",
+          "source_label": "S2"
+        }
+      ]
+    },
+    "no_quotes": {
+      "answer": "Ответ без цитат. [S1]",
+      "abstained": false,
+      "quotes": []
+    },
+    "abstained_with_quotes": {
+      "answer": "Не знаю. Уточните вопрос.",
+      "abstained": true,
+      "quotes": [
+        {
+          "text": "Профиль A\n\nПредпочтения: length: кратко, code: показывать, style: неформальный.",
+          "source_label": "S1"
+        }
+      ]
+    }
+  }
+}

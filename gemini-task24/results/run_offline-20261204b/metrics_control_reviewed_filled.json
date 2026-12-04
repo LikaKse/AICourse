@@ -1,0 +1,41 @@
+{
+  "questions": 10,
+  "source_coverage": 0.6,
+  "quote_coverage": 0.6,
+  "exact_quote_match_rate": 1.0,
+  "unsupported_quote_count": 0,
+  "quotes_emitted": 17,
+  "quotes_verified": 17,
+  "valid_answer_count": 6,
+  "control_abstention_count": 4,
+  "error_count": 0,
+  "claim_count": 8,
+  "automatic_proxy": {
+    "semantic_support_proxy_rate": 0.25,
+    "supported_claims": 2,
+    "partially_supported_claims": 0,
+    "unsupported_claims": 0,
+    "not_reviewable_claims": 6,
+    "claim_count": 8,
+    "note": "Automatic anchor proxy is not semantic support."
+  },
+  "semantic": {
+    "status": "complete",
+    "semantic_support_rate": 0.0,
+    "claim_support_rate": 0.5,
+    "reviewed_answers": 6,
+    "total_answers": 6,
+    "reviewed_claims": 8,
+    "supported_claims": 4,
+    "partially_supported_claims": 1,
+    "unsupported_claims": 0,
+    "not_reviewable_claims": 3,
+    "fully_supported_answers": 0,
+    "answer_verdict_counts": {
+      "supported": 0,
+      "partially_supported": 2,
+      "unsupported": 4,
+      "not_reviewable": 0
+    }
+  }
+}

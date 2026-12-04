@@ -1,0 +1,852 @@
+{
+  "schema_version": "day24-trap-audit-v1",
+  "generated_at": "2026-12-04T09:30:05+00:00",
+  "db_path": "../gemini-task21/data/indexes.db",
+  "db_sha256": "2e91857f8e24f8404f35f350b5fc10ec99e1d5b57155d7864129d37e9a60d656",
+  "family": "structural",
+  "index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+  "chunk_count": 249,
+  "document_count": 10,
+  "documents": [
+    {
+      "source": "gemini-task12/README.md",
+      "chunks": 94
+    },
+    {
+      "source": "gemini-task12/results/personalization/report.md",
+      "chunks": 64
+    },
+    {
+      "source": "gemini-task17/README.md",
+      "chunks": 17
+    },
+    {
+      "source": "gemini-task17/mcp_client.py",
+      "chunks": 17
+    },
+    {
+      "source": "gemini-task18/DEMO.md",
+      "chunks": 7
+    },
+    {
+      "source": "gemini-task18/storage.py",
+      "chunks": 10
+    },
+    {
+      "source": "gemini-task20/DEMO.md",
+      "chunks": 7
+    },
+    {
+      "source": "gemini-task20/README.md",
+      "chunks": 13
+    },
+    {
+      "source": "gemini-task20/flow_agent.py",
+      "chunks": 19
+    },
+    {
+      "source": "gemini-task20/workspace/context.txt",
+      "chunks": 1
+    }
+  ],
+  "traps": [
+    {
+      "id": "t01_http_429",
+      "question": "Как TaskApi Дня 17 обрабатывает HTTP 429?",
+      "status": "valid",
+      "scope": "all_active_structural_chunks_and_documents",
+      "absence_patterns": [
+        "429"
+      ],
+      "answer_matches": [],
+      "similar_evidence_patterns": [
+        "404",
+        "5xx",
+        "TaskApiError",
+        "TaskNotFound",
+        "ToolError"
+      ],
+      "near_misses": [
+        {
+          "chunk_id": "chk_3e32521ae2516aa1fcb2",
+          "source": "gemini-task17/README.md",
+          "section": "MCP-сервер",
+          "pattern": "404",
+          "snippet": "se` по умолчанию `https://jsonplaceholder.typicode.com`;\n- таймаут 10 секунд;\n- 404 → `tasknotfound` → mcp `toolerror`;\n- 5xx, сеть, таймаут, невалидный json → `taskapierror` → mcp `toolerror`.",
+          "match_start": 150,
+          "match_end": 153
+        },
+        {
+          "chunk_id": "chk_55406606ba3c324efa74",
+          "source": "gemini-task17/README.md",
+          "section": "Офлайн, без сети и Gemini",
+          "pattern": "404",
+          "snippet": "``\n\nпроверяется:\n\n- http-клиент jsonplaceholder на `httpx2.mocktransport`: 200, 404, 500,\n  таймаут, невалидный json, неверный `task_id`;\n- регистрация `get_task`, входная схема `task_id: integer`, outpu",
+          "match_start": 175,
+          "match_end": 178
+        },
+        {
+          "chunk_id": "chk_fccb25c8c7df2d23e0cd",
+          "source": "gemini-task17/README.md",
+          "section": "Интеграционный, с настоящим MCP-сервером",
+          "pattern": "404",
+          "snippet": "`server.py` через stdio. проверяются handshake, схема `get_task`, полный вызов,\n404 → mcp error. внешняя сеть и gemini не нужны.",
+          "match_start": 295,
+          "match_end": 298
+        },
+        {
+          "chunk_id": "chk_3e32521ae2516aa1fcb2",
+          "source": "gemini-task17/README.md",
+          "section": "MCP-сервер",
+          "pattern": "5xx",
+          "snippet": "typicode.com`;\n- таймаут 10 секунд;\n- 404 → `tasknotfound` → mcp `toolerror`;\n- 5xx, сеть, таймаут, невалидный json → `taskapierror` → mcp `toolerror`.",
+          "match_start": 192,
+          "match_end": 195
+        },
+        {
+          "chunk_id": "chk_a8804e6bb2c0939b49ff",
+          "source": "gemini-task17/README.md",
+          "section": "MCP-сервер",
+          "pattern": "TaskApiError",
+          "snippet": "cept tasknotfound as exc:\n        raise toolerror(str(exc)) from exc\n    except taskapierror as exc:\n        raise toolerror(str(exc)) from exc\n\nif __name__ == \"__main__\":\n    mcp.run(transport=\"stdio\")\n```\n\nвход",
+          "match_start": 464,
+          "match_end": 476
+        },
+        {
+          "chunk_id": "chk_3e32521ae2516aa1fcb2",
+          "source": "gemini-task17/README.md",
+          "section": "MCP-сервер",
+          "pattern": "TaskApiError",
+          "snippet": "04 → `tasknotfound` → mcp `toolerror`;\n- 5xx, сеть, таймаут, невалидный json → `taskapierror` → mcp `toolerror`.",
+          "match_start": 231,
+          "match_end": 243
+        },
+        {
+          "chunk_id": "chk_a8804e6bb2c0939b49ff",
+          "source": "gemini-task17/README.md",
+          "section": "MCP-сервер",
+          "pattern": "TaskNotFound",
+          "snippet": " int) -> task:\n    try:\n        return await api.fetch_task(task_id)\n    except tasknotfound as exc:\n        raise toolerror(str(exc)) from exc\n    except taskapierror as exc:\n        raise toolerror(str(exc)) fr",
+          "match_start": 389,
+          "match_end": 401
+        },
+        {
+          "chunk_id": "chk_3e32521ae2516aa1fcb2",
+          "source": "gemini-task17/README.md",
+          "section": "MCP-сервер",
+          "pattern": "TaskNotFound",
+          "snippet": "умолчанию `https://jsonplaceholder.typicode.com`;\n- таймаут 10 секунд;\n- 404 → `tasknotfound` → mcp `toolerror`;\n- 5xx, сеть, таймаут, невалидный json → `taskapierror` → mcp `toolerror`.",
+          "match_start": 157,
+          "match_end": 169
+        },
+        {
+          "chunk_id": "chk_a8804e6bb2c0939b49ff",
+          "source": "gemini-task17/README.md",
+          "section": "MCP-сервер",
+          "pattern": "ToolError",
+          "snippet": "urn await api.fetch_task(task_id)\n    except tasknotfound as exc:\n        raise toolerror(str(exc)) from exc\n    except taskapierror as exc:\n        raise toolerror(str(exc)) from exc\n\nif __name__ == \"__main__",
+          "match_start": 424,
+          "match_end": 433
+        },
+        {
+          "chunk_id": "chk_3e32521ae2516aa1fcb2",
+          "source": "gemini-task17/README.md",
+          "section": "MCP-сервер",
+          "pattern": "ToolError",
+          "snippet": "onplaceholder.typicode.com`;\n- таймаут 10 секунд;\n- 404 → `tasknotfound` → mcp `toolerror`;\n- 5xx, сеть, таймаут, невалидный json → `taskapierror` → mcp `toolerror`.",
+          "match_start": 178,
+          "match_end": 187
+        },
+        {
+          "chunk_id": "chk_55406606ba3c324efa74",
+          "source": "gemini-task17/README.md",
+          "section": "Офлайн, без сети и Gemini",
+          "pattern": "ToolError",
+          "snippet": "ема `task_id: integer`, output schema;\n- вызов через in-memory mcp `client`;\n- `toolerror` → mcp `is_error=true`;\n- lifecycle `taskmcpclient`: список инструментов, вызов, таймауты, ошибки,\n  закрытие сессии;\n-",
+          "match_start": 349,
+          "match_end": 358
+        },
+        {
+          "chunk_id": "chk_b64f280c7127d225eff4",
+          "source": "gemini-task17/mcp_client.py",
+          "section": "MCPToolError",
+          "pattern": "ToolError",
+          "snippet": "class mcptoolerror(mcperror):\n    \"\"\"ошибка конкретного mcp-инструмента.\"\"\"",
+          "match_start": 9,
+          "match_end": 18
+        },
+        {
+          "chunk_id": "chk_dfa59d44add2acd30b58",
+          "source": "gemini-task17/mcp_client.py",
+          "section": "TaskMCPClient",
+          "pattern": "ToolError",
+          "snippet": " name not in {tool.name for tool in self.exposed_tools()}:\n            raise mcptoolerror(f\"mcp-инструмент {name!r} не разрешён для модели.\")\n\n        args = dict(arguments or {})\n        logger.info(\"mcp вызо",
+          "match_start": 835,
+          "match_end": 844
+        },
+        {
+          "chunk_id": "chk_c8fb6c349a067980e789",
+          "source": "gemini-task17/mcp_client.py",
+          "section": "TaskMCPClient",
+          "pattern": "ToolError",
+          "snippet": "perror:\n            raise\n        except exception as exc:\n            raise mcptoolerror(f\"ошибка mcp-вызова {name}: {type(exc).__name__}: {exc}\") from exc\n\n        content = _content_text(raw)\n        struct",
+          "match_start": 294,
+          "match_end": 303
+        }
+      ],
+      "replacement_required": false
+    },
+    {
+      "id": "t02_profile_d",
+      "question": "Какие настройки у профиля D в отчёте персонализации Дня 12?",
+      "status": "valid",
+      "scope": "all_active_structural_chunks_and_documents",
+      "absence_patterns": [
+        "профил\\w*\\s+d\\b",
+        "profile\\s+d\\b"
+      ],
+      "answer_matches": [],
+      "similar_evidence_patterns": [
+        "Профиль A",
+        "Профиль B",
+        "Профиль C",
+        "length:",
+        "style:",
+        "code:"
+      ],
+      "near_misses": [
+        {
+          "chunk_id": "chk_db1bec269ef72d002dce",
+          "source": "gemini-task12/results/personalization/report.md",
+          "section": "Профиль A",
+          "pattern": "Профиль A",
+          "snippet": "## профиль a\n\nпредпочтения: length: кратко, code: показывать, style: неформальный.",
+          "match_start": 3,
+          "match_end": 12
+        },
+        {
+          "chunk_id": "chk_af4e4d94cec4000e2a9f",
+          "source": "gemini-task12/results/personalization/report.md",
+          "section": "Профиль B",
+          "pattern": "Профиль B",
+          "snippet": "## профиль b\n\nпредпочтения: length: подробно, code: не показывать, style: формальный.",
+          "match_start": 3,
+          "match_end": 12
+        },
+        {
+          "chunk_id": "chk_7168c19d301a52b6ae0c",
+          "source": "gemini-task12/results/personalization/report.md",
+          "section": "Профиль C",
+          "pattern": "Профиль C",
+          "snippet": "## профиль c\n\nпредпочтения: length: кратко, code: не показывать, style: формальный.",
+          "match_start": 3,
+          "match_end": 12
+        },
+        {
+          "chunk_id": "chk_6cff1551846c7633fce8",
+          "source": "gemini-task12/results/personalization/report.md",
+          "section": "День 12 — эксперимент персонализации",
+          "pattern": "length:",
+          "snippet": "| предпочтения | ответов | соблюдено | процент |\n|---|---|---:|---:|---:|\n| a | length: кратко, code: показывать, style: неформальный | 5/5 | 8/15 | 53.33% |\n| b | length: подробно, code: не показывать, styl",
+          "match_start": 642,
+          "match_end": 649
+        },
+        {
+          "chunk_id": "chk_db1bec269ef72d002dce",
+          "source": "gemini-task12/results/personalization/report.md",
+          "section": "Профиль A",
+          "pattern": "length:",
+          "snippet": "## профиль a\n\nпредпочтения: length: кратко, code: показывать, style: неформальный.",
+          "match_start": 28,
+          "match_end": 35
+        },
+        {
+          "chunk_id": "chk_af4e4d94cec4000e2a9f",
+          "source": "gemini-task12/results/personalization/report.md",
+          "section": "Профиль B",
+          "pattern": "length:",
+          "snippet": "## профиль b\n\nпредпочтения: length: подробно, code: не показывать, style: формальный.",
+          "match_start": 28,
+          "match_end": 35
+        },
+        {
+          "chunk_id": "chk_7168c19d301a52b6ae0c",
+          "source": "gemini-task12/results/personalization/report.md",
+          "section": "Профиль C",
+          "pattern": "length:",
+          "snippet": "## профиль c\n\nпредпочтения: length: кратко, code: не показывать, style: формальный.",
+          "match_start": 28,
+          "match_end": 35
+        },
+        {
+          "chunk_id": "chk_6cff1551846c7633fce8",
+          "source": "gemini-task12/results/personalization/report.md",
+          "section": "День 12 — эксперимент персонализации",
+          "pattern": "style:",
+          "snippet": "но | процент |\n|---|---|---:|---:|---:|\n| a | length: кратко, code: показывать, style: неформальный | 5/5 | 8/15 | 53.33% |\n| b | length: подробно, code: не показывать, style: формальный | 5/5 | 13/15 | 86.",
+          "match_start": 676,
+          "match_end": 682
+        },
+        {
+          "chunk_id": "chk_db1bec269ef72d002dce",
+          "source": "gemini-task12/results/personalization/report.md",
+          "section": "Профиль A",
+          "pattern": "style:",
+          "snippet": "## профиль a\n\nпредпочтения: length: кратко, code: показывать, style: неформальный.",
+          "match_start": 62,
+          "match_end": 68
+        },
+        {
+          "chunk_id": "chk_af4e4d94cec4000e2a9f",
+          "source": "gemini-task12/results/personalization/report.md",
+          "section": "Профиль B",
+          "pattern": "style:",
+          "snippet": "## профиль b\n\nпредпочтения: length: подробно, code: не показывать, style: формальный.",
+          "match_start": 67,
+          "match_end": 73
+        },
+        {
+          "chunk_id": "chk_7168c19d301a52b6ae0c",
+          "source": "gemini-task12/results/personalization/report.md",
+          "section": "Профиль C",
+          "pattern": "style:",
+          "snippet": "## профиль c\n\nпредпочтения: length: кратко, code: не показывать, style: формальный.",
+          "match_start": 65,
+          "match_end": 71
+        },
+        {
+          "chunk_id": "chk_6cff1551846c7633fce8",
+          "source": "gemini-task12/results/personalization/report.md",
+          "section": "День 12 — эксперимент персонализации",
+          "pattern": "code:",
+          "snippet": " ответов | соблюдено | процент |\n|---|---|---:|---:|---:|\n| a | length: кратко, code: показывать, style: неформальный | 5/5 | 8/15 | 53.33% |\n| b | length: подробно, code: не показывать, style: формальный ",
+          "match_start": 658,
+          "match_end": 663
+        },
+        {
+          "chunk_id": "chk_db1bec269ef72d002dce",
+          "source": "gemini-task12/results/personalization/report.md",
+          "section": "Профиль A",
+          "pattern": "code:",
+          "snippet": "## профиль a\n\nпредпочтения: length: кратко, code: показывать, style: неформальный.",
+          "match_start": 44,
+          "match_end": 49
+        },
+        {
+          "chunk_id": "chk_af4e4d94cec4000e2a9f",
+          "source": "gemini-task12/results/personalization/report.md",
+          "section": "Профиль B",
+          "pattern": "code:",
+          "snippet": "## профиль b\n\nпредпочтения: length: подробно, code: не показывать, style: формальный.",
+          "match_start": 46,
+          "match_end": 51
+        },
+        {
+          "chunk_id": "chk_7168c19d301a52b6ae0c",
+          "source": "gemini-task12/results/personalization/report.md",
+          "section": "Профиль C",
+          "pattern": "code:",
+          "snippet": "## профиль c\n\nпредпочтения: length: кратко, code: не показывать, style: формальный.",
+          "match_start": 44,
+          "match_end": 49
+        }
+      ],
+      "replacement_required": false
+    },
+    {
+      "id": "t03_episodic_memory",
+      "question": "Что хранит эпизодическая память в Дне 12?",
+      "status": "valid",
+      "scope": "all_active_structural_chunks_and_documents",
+      "absence_patterns": [
+        "эпизодическ\\w*\\s+памят",
+        "эпизодическ\\w*\\s+memor"
+      ],
+      "answer_matches": [],
+      "similar_evidence_patterns": [
+        "Краткосрочная память",
+        "Рабочая память",
+        "Долговременная память",
+        "Профиль пользователя"
+      ],
+      "near_misses": [
+        {
+          "chunk_id": "chk_96643ff02b7ec2c3d853",
+          "source": "gemini-task12/README.md",
+          "section": "Актуальная архитектура",
+          "pattern": "Краткосрочная память",
+          "snippet": "## актуальная архитектура\n\n- **краткосрочная память** — история текущего диалога, `state/short_term.json`.\n- **рабочая память** — контекст текущей задачи: цель, срок, бюдж",
+          "match_start": 31,
+          "match_end": 51
+        },
+        {
+          "chunk_id": "chk_d85d27397a0e65fe0228",
+          "source": "gemini-task12/README.md",
+          "section": "Архитектура",
+          "pattern": "Краткосрочная память",
+          "snippet": "t        ← ответ; usage_metadata — фактические токены\nrecord_exchange         ← краткосрочная память: только успешная пара\n```\n\nконтрольные вопросы (`remember=false`) память не меняют. тест проверяет, что файлы после воп",
+          "match_start": 476,
+          "match_end": 496
+        },
+        {
+          "chunk_id": "chk_f023f412fa01681ed2a0",
+          "source": "gemini-task12/README.md",
+          "section": "Результаты: офлайн (FakeClient)",
+          "pattern": "Краткосрочная память",
+          "snippet": "говременная память (с цитатами) | 190 | 57 % |\n| рабочая память | 73 | 22 % |\n| краткосрочная память (6 сообщений) | 61 | 18 % |\n| вопрос (в среднем) | 9.8 | 3 % |\n| **весь промпт** | **333.8** | 100 % |",
+          "match_start": 827,
+          "match_end": 847
+        },
+        {
+          "chunk_id": "chk_aa42cbe0b02783241bc1",
+          "source": "gemini-task12/README.md",
+          "section": "Результаты: Gemini (`gemini-3.5-flash-lite`)",
+          "pattern": "Краткосрочная память",
+          "snippet": "овременная память (с цитатами) | 327 | 59 % |\n| рабочая память | 134 | 24 % |\n| краткосрочная память (6 сообщений) | 85 | 15 % |\n| вопрос (в среднем) | 11.7 | 2 % |\n| **весь промпт** | **557.7** | 100 % |\n\n- сумма блоков",
+          "match_start": 133,
+          "match_end": 153
+        },
+        {
+          "chunk_id": "chk_96643ff02b7ec2c3d853",
+          "source": "gemini-task12/README.md",
+          "section": "Актуальная архитектура",
+          "pattern": "Рабочая память",
+          "snippet": "краткосрочная память** — история текущего диалога, `state/short_term.json`.\n- **рабочая память** — контекст текущей задачи: цель, срок, бюджет, ограничения, результаты, статус, `state/working_memory.json`.\n- **долг",
+          "match_start": 111,
+          "match_end": 125
+        },
+        {
+          "chunk_id": "chk_f023f412fa01681ed2a0",
+          "source": "gemini-task12/README.md",
+          "section": "Результаты: офлайн (FakeClient)",
+          "pattern": "Рабочая память",
+          "snippet": "я промпта |\n|---|---|---|\n| долговременная память (с цитатами) | 190 | 57 % |\n| рабочая память | 73 | 22 % |\n| краткосрочная память (6 сообщений) | 61 | 18 % |\n| вопрос (в среднем) | 9.8 | 3 % |\n| **весь промпт** |",
+          "match_start": 796,
+          "match_end": 810
+        },
+        {
+          "chunk_id": "chk_aa42cbe0b02783241bc1",
+          "source": "gemini-task12/README.md",
+          "section": "Результаты: Gemini (`gemini-3.5-flash-lite`)",
+          "pattern": "Рабочая память",
+          "snippet": "я промпта |\n|---|---|---|\n| долговременная память (с цитатами) | 327 | 59 % |\n| рабочая память | 134 | 24 % |\n| краткосрочная память (6 сообщений) | 85 | 15 % |\n| вопрос (в среднем) | 11.7 | 2 % |\n| **весь промпт**",
+          "match_start": 101,
+          "match_end": 115
+        },
+        {
+          "chunk_id": "chk_d296ccb5a8c5a0a7fdb4",
+          "source": "gemini-task12/README.md",
+          "section": "Выводы",
+          "pattern": "Рабочая память",
+          "snippet": " (59 % промпта на gemini, 57 % офлайн), в основном из-за цитат-источников.\n   - рабочая память компактна: одна задача без цитат.",
+          "match_start": 660,
+          "match_end": 674
+        },
+        {
+          "chunk_id": "chk_b463ab3a7ca2e42dfee4",
+          "source": "gemini-task12/README.md",
+          "section": "Выводы",
+          "pattern": "Рабочая память",
+          "snippet": " (59 % промпта на gemini, 57 % офлайн), в основном из-за цитат-источников.\n   - рабочая память компактна: одна задача без цитат.\n   - краткосрочная растёт линейно с окном.",
+          "match_start": 660,
+          "match_end": 674
+        },
+        {
+          "chunk_id": "chk_42438407b90a38816ada",
+          "source": "gemini-task12/README.md",
+          "section": "Выводы",
+          "pattern": "Рабочая память",
+          "snippet": " (59 % промпта на gemini, 57 % офлайн), в основном из-за цитат-источников.\n   - рабочая память компактна: одна задача без цитат.\n   - краткосрочная растёт линейно с окном.\n   - рычаги экономии: `render_evidence=fal",
+          "match_start": 660,
+          "match_end": 674
+        },
+        {
+          "chunk_id": "chk_52b63012fd1518ac2031",
+          "source": "gemini-task12/README.md",
+          "section": "Выводы",
+          "pattern": "Рабочая память",
+          "snippet": " (59 % промпта на gemini, 57 % офлайн), в основном из-за цитат-источников.\n   - рабочая память компактна: одна задача без цитат.\n   - краткосрочная растёт линейно с окном.\n   - рычаги экономии: `render_evidence=fal",
+          "match_start": 660,
+          "match_end": 674
+        },
+        {
+          "chunk_id": "chk_39d4471ee5e92ce0a4d5",
+          "source": "gemini-task12/README.md",
+          "section": "Выводы",
+          "pattern": "Рабочая память",
+          "snippet": " (59 % промпта на gemini, 57 % офлайн), в основном из-за цитат-источников.\n   - рабочая память компактна: одна задача без цитат.\n   - краткосрочная растёт линейно с окном.\n   - рычаги экономии: `render_evidence=fal",
+          "match_start": 660,
+          "match_end": 674
+        },
+        {
+          "chunk_id": "chk_6a15393190452476ae32",
+          "source": "gemini-task12/README.md",
+          "section": "Выводы",
+          "pattern": "Рабочая память",
+          "snippet": " (59 % промпта на gemini, 57 % офлайн), в основном из-за цитат-источников.\n   - рабочая память компактна: одна задача без цитат.\n   - краткосрочная растёт линейно с окном.\n   - рычаги экономии: `render_evidence=fal",
+          "match_start": 660,
+          "match_end": 674
+        },
+        {
+          "chunk_id": "chk_8e37ba3c96a70fa36519",
+          "source": "gemini-task12/README.md",
+          "section": "Выводы",
+          "pattern": "Рабочая память",
+          "snippet": " (59 % промпта на gemini, 57 % офлайн), в основном из-за цитат-источников.\n   - рабочая память компактна: одна задача без цитат.\n   - краткосрочная растёт линейно с окном.\n   - рычаги экономии: `render_evidence=fal",
+          "match_start": 660,
+          "match_end": 674
+        },
+        {
+          "chunk_id": "chk_96643ff02b7ec2c3d853",
+          "source": "gemini-task12/README.md",
+          "section": "Актуальная архитектура",
+          "pattern": "Долговременная память",
+          "snippet": "срок, бюджет, ограничения, результаты, статус, `state/working_memory.json`.\n- **долговременная память** — устойчивые факты, решения и знания, `state/long_term.json`. настройки ответа в lt не хранятся.\n- **профиль пользова",
+          "match_start": 241,
+          "match_end": 262
+        },
+        {
+          "chunk_id": "chk_f023f412fa01681ed2a0",
+          "source": "gemini-task12/README.md",
+          "section": "Результаты: офлайн (FakeClient)",
+          "pattern": "Долговременная память",
+          "snippet": "риант full, фейковые токены):\n\n| блок | токены | доля промпта |\n|---|---|---|\n| долговременная память (с цитатами) | 190 | 57 % |\n| рабочая память | 73 | 22 % |\n| краткосрочная память (6 сообщений) | 61 | 18 % |\n| вопрос ",
+          "match_start": 744,
+          "match_end": 765
+        },
+        {
+          "chunk_id": "chk_aa42cbe0b02783241bc1",
+          "source": "gemini-task12/README.md",
+          "section": "Результаты: Gemini (`gemini-3.5-flash-lite`)",
+          "pattern": "Долговременная память",
+          "snippet": "| блок | токены | доля промпта |\n|---|---|---|\n| долговременная память (с цитатами) | 327 | 59 % |\n| рабочая память | 134 | 24 % |\n| краткосрочная память (6 сообщений) | 85 | 15 % |\n| вопрос",
+          "match_start": 49,
+          "match_end": 70
+        },
+        {
+          "chunk_id": "chk_9be8b42ce9ac3d175781",
+          "source": "gemini-task12/README.md",
+          "section": "Результаты: Gemini v3 — исправление в коде (`normalize_proposal_evidence`)",
+          "pattern": "Долговременная память",
+          "snippet": "сообщении 21).\n- как и в v1/v2, описание проекта из сообщения 1 стало `goal`.\n- долговременная память выросла до 426 токенов: факт про launchd хранится с полной цитатой ассистента.\n- без нужного слоя модель честно сказала",
+          "match_start": 388,
+          "match_end": 409
+        },
+        {
+          "chunk_id": "chk_96643ff02b7ec2c3d853",
+          "source": "gemini-task12/README.md",
+          "section": "Актуальная архитектура",
+          "pattern": "Профиль пользователя",
+          "snippet": "ешения и знания, `state/long_term.json`. настройки ответа в lt не хранятся.\n- **профиль пользователя** — отдельное хранилище настроек ответа, `state/user_profile.json`: стиль, длина, показ кода, формат, дополнительные ог",
+          "match_start": 366,
+          "match_end": 386
+        },
+        {
+          "chunk_id": "chk_ae1519c7418ac63e3db5",
+          "source": "gemini-task12/README.md",
+          "section": "Правила чтения",
+          "pattern": "Профиль пользователя",
+          "snippet": "---|---|---|\n| 1 | профиль | есть хотя бы одна настройка | отдельный user-блок «профиль пользователя»; приоритет 2 после текущего сообщения |\n| 2 | long-term | есть хотя бы один факт | пара user/model; факты сгруппирован",
+          "match_start": 155,
+          "match_end": 175
+        }
+      ],
+      "replacement_required": false
+    },
+    {
+      "id": "t04_mcp_retry",
+      "question": "Сколько повторных попыток делает MCP-клиент Дня 17 при сетевой ошибке?",
+      "status": "valid",
+      "scope": "all_active_structural_chunks_and_documents",
+      "absence_patterns": [
+        "retry",
+        "повторн\\w*\\s+(попыт|запрос|вызов)",
+        "количеств\\w*\\s+повтор"
+      ],
+      "answer_matches": [],
+      "similar_evidence_patterns": [
+        "MCPTimeoutError",
+        "MCP_CONNECT_TIMEOUT",
+        "MCP_CALL_TIMEOUT",
+        "TaskApiError",
+        "таймаут"
+      ],
+      "near_misses": [
+        {
+          "chunk_id": "chk_6b5f995926d71c06c878",
+          "source": "gemini-task17/mcp_client.py",
+          "section": "MCPTimeoutError",
+          "pattern": "MCPTimeoutError",
+          "snippet": "class mcptimeouterror(mcperror):\n    \"\"\"истёк таймаут подключения или вызова.\"\"\"",
+          "match_start": 6,
+          "match_end": 21
+        },
+        {
+          "chunk_id": "chk_dfa59d44add2acd30b58",
+          "source": "gemini-task17/mcp_client.py",
+          "section": "TaskMCPClient",
+          "pattern": "MCPTimeoutError",
+          "snippet": "o.wait_for(coro, timeout)\n        except timeouterror as exc:\n            raise mcptimeouterror(f\"таймаут mcp ({label}): {timeout:g} с.\") from exc\n\n    def exposed_tools(self) -> list[mcptoolinfo]:\n        by_name =",
+          "match_start": 258,
+          "match_end": 273
+        },
+        {
+          "chunk_id": "chk_57e4c09ffaf61a1b13bb",
+          "source": "gemini-task17/mcp_client.py",
+          "section": "TaskMCPClient",
+          "pattern": "MCP_CONNECT_TIMEOUT",
+          "snippet": "_py = path(server_py or config.server_py)\n        self.connect_timeout = config.mcp_connect_timeout if connect_timeout is none else connect_timeout\n        self.call_timeout = config.mcp_call_timeout if call_timeout is ",
+          "match_start": 789,
+          "match_end": 808
+        },
+        {
+          "chunk_id": "chk_57e4c09ffaf61a1b13bb",
+          "source": "gemini-task17/mcp_client.py",
+          "section": "TaskMCPClient",
+          "pattern": "MCP_CALL_TIMEOUT",
+          "snippet": "connect_timeout is none else connect_timeout\n        self.call_timeout = config.mcp_call_timeout if call_timeout is none else call_timeout\n",
+          "match_start": 892,
+          "match_end": 908
+        },
+        {
+          "chunk_id": "chk_a8804e6bb2c0939b49ff",
+          "source": "gemini-task17/README.md",
+          "section": "MCP-сервер",
+          "pattern": "TaskApiError",
+          "snippet": "cept tasknotfound as exc:\n        raise toolerror(str(exc)) from exc\n    except taskapierror as exc:\n        raise toolerror(str(exc)) from exc\n\nif __name__ == \"__main__\":\n    mcp.run(transport=\"stdio\")\n```\n\nвход",
+          "match_start": 464,
+          "match_end": 476
+        },
+        {
+          "chunk_id": "chk_3e32521ae2516aa1fcb2",
+          "source": "gemini-task17/README.md",
+          "section": "MCP-сервер",
+          "pattern": "TaskApiError",
+          "snippet": "04 → `tasknotfound` → mcp `toolerror`;\n- 5xx, сеть, таймаут, невалидный json → `taskapierror` → mcp `toolerror`.",
+          "match_start": 231,
+          "match_end": 243
+        },
+        {
+          "chunk_id": "chk_633346217f4c90ae29ff",
+          "source": "gemini-task17/README.md",
+          "section": "Структура",
+          "pattern": "таймаут",
+          "snippet": "--dry-run, --demo-scripted, --demo\n├── config.py            # модель, api base, таймауты, пути\n├── agent.py             # async-цикл function calling\n├── local_tools.py       # локальные инструменты дня 6\n├─",
+          "match_start": 172,
+          "match_end": 179
+        },
+        {
+          "chunk_id": "chk_3e32521ae2516aa1fcb2",
+          "source": "gemini-task17/README.md",
+          "section": "MCP-сервер",
+          "pattern": "таймаут",
+          "snippet": "id}`;\n- `tasks_api_base` по умолчанию `https://jsonplaceholder.typicode.com`;\n- таймаут 10 секунд;\n- 404 → `tasknotfound` → mcp `toolerror`;\n- 5xx, сеть, таймаут, невалидный json → `taskapierror` → mcp `tool",
+          "match_start": 129,
+          "match_end": 136
+        },
+        {
+          "chunk_id": "chk_55406606ba3c324efa74",
+          "source": "gemini-task17/README.md",
+          "section": "Офлайн, без сети и Gemini",
+          "pattern": "таймаут",
+          "snippet": "тся:\n\n- http-клиент jsonplaceholder на `httpx2.mocktransport`: 200, 404, 500,\n  таймаут, невалидный json, неверный `task_id`;\n- регистрация `get_task`, входная схема `task_id: integer`, output schema;\n- вызо",
+          "match_start": 187,
+          "match_end": 194
+        },
+        {
+          "chunk_id": "chk_6b5f995926d71c06c878",
+          "source": "gemini-task17/mcp_client.py",
+          "section": "MCPTimeoutError",
+          "pattern": "таймаут",
+          "snippet": "class mcptimeouterror(mcperror):\n    \"\"\"истёк таймаут подключения или вызова.\"\"\"",
+          "match_start": 46,
+          "match_end": 53
+        },
+        {
+          "chunk_id": "chk_dfa59d44add2acd30b58",
+          "source": "gemini-task17/mcp_client.py",
+          "section": "TaskMCPClient",
+          "pattern": "таймаут",
+          "snippet": "imeout)\n        except timeouterror as exc:\n            raise mcptimeouterror(f\"таймаут mcp ({label}): {timeout:g} с.\") from exc\n\n    def exposed_tools(self) -> list[mcptoolinfo]:\n        by_name = {tool.nam",
+          "match_start": 276,
+          "match_end": 283
+        },
+        {
+          "chunk_id": "chk_c1245a86d896e1c27185",
+          "source": "gemini-task20/README.md",
+          "section": "MCP-ошибки и контракты",
+          "pattern": "таймаут",
+          "snippet": "вый ответ/текст ошибки;\n- `structured_content` — структурированный результат;\n- таймаут/соединение — отдельная ошибка менеджера.\n\nправила:\n\n- `catalog__search` / `notes__search`: `items=[]` — валидный резуль",
+          "match_start": 220,
+          "match_end": 227
+        }
+      ],
+      "replacement_required": false
+    },
+    {
+      "id": "t05_catalog_limit",
+      "question": "Какой limit или top_k по умолчанию использует catalog__search в Дне 20?",
+      "status": "valid",
+      "scope": "all_active_structural_chunks_and_documents",
+      "absence_patterns": [
+        "catalog__search[^\\n]{0,200}(limit|top_k|по умолчанию|default|количеств)",
+        "(limit|top_k)[^\\n]{0,120}catalog__search"
+      ],
+      "answer_matches": [],
+      "similar_evidence_patterns": [
+        "catalog__search",
+        "ToolRoute",
+        "items=\\[\\]",
+        "catalog_search"
+      ],
+      "near_misses": [
+        {
+          "chunk_id": "chk_afbeeaea2dcde7319eb9",
+          "source": "gemini-task20/DEMO.md",
+          "section": "1. Три сервера и объединённый каталог",
+          "pattern": "catalog__search",
+          "snippet": "зать:\n\n- доступные серверы `catalog`, `notes`, `filesystem`;\n- публичные имена `catalog__search` и `notes__search`;\n- одинаковое оригинальное имя `search` у двух серверов;\n- filesystem-инструменты;\n- отсутствие writ",
+          "match_start": 177,
+          "match_end": 192
+        },
+        {
+          "chunk_id": "chk_c7a9a9e203be6231d71d",
+          "source": "gemini-task20/DEMO.md",
+          "section": "4. Пояснение",
+          "pattern": "catalog__search",
+          "snippet": "инения.\n2. `toolroute` — точная таблица public name → server/original tool.\n3. `catalog__search` и `notes__search` неоднозначности не создают.\n4. `flowagent` — state machine: выбор зависит от запроса, доступности и\n",
+          "match_start": 159,
+          "match_end": 174
+        },
+        {
+          "chunk_id": "chk_638827a6c6a40d7f7857",
+          "source": "gemini-task20/README.md",
+          "section": "Архитектура",
+          "pattern": "catalog__search",
+          "snippet": "te map\n  │\n  ▼\nflowagent (state machine)\n  ├── filesystem__read_text_file\n  ├── catalog__search / catalog__get_item\n  └── notes__search / notes__get_note / notes__summarize\n```\n\nкаждый сервер имеет отдельное `asynce",
+          "match_start": 331,
+          "match_end": 346
+        },
+        {
+          "chunk_id": "chk_d6872f75ffe72f5377ab",
+          "source": "gemini-task20/README.md",
+          "section": "Публичные имена и маршрутизация",
+          "pattern": "catalog__search",
+          "snippet": "ия\n\nформат:\n\n```text\n<server_alias>__<original_tool_name>\n```\n\nпример:\n\n```text\ncatalog__search\ncatalog__get_item\nnotes__search\nnotes__get_note\nnotes__summarize\nfilesystem__read_text_file\n```\n\n`catalog__search` и `n",
+          "match_start": 112,
+          "match_end": 127
+        },
+        {
+          "chunk_id": "chk_c1245a86d896e1c27185",
+          "source": "gemini-task20/README.md",
+          "section": "MCP-ошибки и контракты",
+          "pattern": "catalog__search",
+          "snippet": "ный результат;\n- таймаут/соединение — отдельная ошибка менеджера.\n\nправила:\n\n- `catalog__search` / `notes__search`: `items=[]` — валидный результат, не ошибка;\n- `filesystem__read_text_file`: пустой файл — валидный ",
+          "match_start": 283,
+          "match_end": 298
+        },
+        {
+          "chunk_id": "chk_f2cf087caf1c8b21bc5e",
+          "source": "gemini-task20/README.md",
+          "section": "Офлайн",
+          "pattern": "catalog__search",
+          "snippet": "- подключение трёх серверов и объединение инструментов;\n- точная маршрутизация `catalog__search` / `notes__search`;\n- частичный отказ и закрытие соединений;\n- state-machine: полный флоу, только каталог, только замет",
+          "match_start": 174,
+          "match_end": 189
+        },
+        {
+          "chunk_id": "chk_992e2e88f0df8b660ac7",
+          "source": "gemini-task20/README.md",
+          "section": "Интеграционные, реальный stdio",
+          "pattern": "catalog__search",
+          "snippet": " флоу из шести вызовов;\n4. реальный `is_error` от `notes__get_note`;\n5. пустой `catalog__search` — валидный результат;\n6. недоступный `catalog` не мешает `notes/filesystem`;\n7. закрытие всех соединений.",
+          "match_start": 318,
+          "match_end": 333
+        },
+        {
+          "chunk_id": "chk_a8b0506feffe53a02461",
+          "source": "gemini-task20/flow_agent.py",
+          "section": "FlowAgent",
+          "pattern": "catalog__search",
+          "snippet": "one:\n            state.catalog_done = true\n            if not self._has(state, \"catalog__search\", \"catalog_search\"):\n                return self._choose_action(state, intent, term)\n",
+          "match_start": 851,
+          "match_end": 866
+        },
+        {
+          "chunk_id": "chk_447580f2d0c99c89e94e",
+          "source": "gemini-task20/flow_agent.py",
+          "section": "FlowAgent",
+          "pattern": "catalog__search",
+          "snippet": "            return action(\"catalog_search\", \"catalog__search\", {\"query\": term})\n\n        if state.catalog_items and not state.item_done:\n            state.item_done = true\n        ",
+          "match_start": 45,
+          "match_end": 60
+        },
+        {
+          "chunk_id": "chk_c7a9a9e203be6231d71d",
+          "source": "gemini-task20/DEMO.md",
+          "section": "4. Пояснение",
+          "pattern": "ToolRoute",
+          "snippet": "ение\n\nпроговорить:\n\n1. `multimcpmanager` держит три независимых соединения.\n2. `toolroute` — точная таблица public name → server/original tool.\n3. `catalog__search` и `notes__search` неоднозначности не создают",
+          "match_start": 91,
+          "match_end": 100
+        },
+        {
+          "chunk_id": "chk_638827a6c6a40d7f7857",
+          "source": "gemini-task20/README.md",
+          "section": "Архитектура",
+          "pattern": "ToolRoute",
+          "snippet": "tes\")\n  └── serverconnection(\"filesystem\")\n  │\n  ▼\nunified tool catalog + exact toolroute map\n  │\n  ▼\nflowagent (state machine)\n  ├── filesystem__read_text_file\n  ├── catalog__search / catalog__get_item\n  └── ",
+          "match_start": 244,
+          "match_end": 253
+        },
+        {
+          "chunk_id": "chk_d6872f75ffe72f5377ab",
+          "source": "gemini-task20/README.md",
+          "section": "Публичные имена и маршрутизация",
+          "pattern": "ToolRoute",
+          "snippet": "rch`.\nмаршрут хранится в точной таблице:\n\n```python\nroutes[\"catalog__search\"] = toolroute(\"catalog__search\", \"catalog\", \"search\")\nroutes[\"notes__search\"] = toolroute(\"notes__search\", \"notes\", \"search\")\n```\n\nво",
+          "match_start": 379,
+          "match_end": 388
+        },
+        {
+          "chunk_id": "chk_c1245a86d896e1c27185",
+          "source": "gemini-task20/README.md",
+          "section": "MCP-ошибки и контракты",
+          "pattern": "items=\\[\\]",
+          "snippet": " отдельная ошибка менеджера.\n\nправила:\n\n- `catalog__search` / `notes__search`: `items=[]` — валидный результат, не ошибка;\n- `filesystem__read_text_file`: пустой файл — валидный результат;\n- `catalog__get_ite",
+          "match_start": 320,
+          "match_end": 328
+        },
+        {
+          "chunk_id": "chk_a8b0506feffe53a02461",
+          "source": "gemini-task20/flow_agent.py",
+          "section": "FlowAgent",
+          "pattern": "catalog_search",
+          "snippet": "ate.catalog_done = true\n            if not self._has(state, \"catalog__search\", \"catalog_search\"):\n                return self._choose_action(state, intent, term)\n",
+          "match_start": 870,
+          "match_end": 884
+        },
+        {
+          "chunk_id": "chk_447580f2d0c99c89e94e",
+          "source": "gemini-task20/flow_agent.py",
+          "section": "FlowAgent",
+          "pattern": "catalog_search",
+          "snippet": "            return action(\"catalog_search\", \"catalog__search\", {\"query\": term})\n\n        if state.catalog_items and not state.item_done:\n            state.item_d",
+          "match_start": 27,
+          "match_end": 41
+        },
+        {
+          "chunk_id": "chk_0b5b3a3d1bac2a25f6ee",
+          "source": "gemini-task20/flow_agent.py",
+          "section": "FlowAgent",
+          "pattern": "catalog_search",
+          "snippet": "            elif action.key == \"catalog_search\":\n                model = catalogsearch.model_validate(payload)\n                state.catalog_items = model.items\n     ",
+          "match_start": 32,
+          "match_end": 46
+        }
+      ],
+      "replacement_required": false
+    }
+  ],
+  "all_valid": true
+}

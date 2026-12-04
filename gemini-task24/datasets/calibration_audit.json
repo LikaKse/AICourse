@@ -1,0 +1,355 @@
+{
+  "schema_version": "day24-calibration-audit-v1",
+  "generated_at": "2026-12-04T09:31:07+00:00",
+  "db_path": "../gemini-task21/data/indexes.db",
+  "db_sha256": "2e91857f8e24f8404f35f350b5fc10ec99e1d5b57155d7864129d37e9a60d656",
+  "family": "structural",
+  "index_id": "structural-20261201T145249+0000-4bfb4d25c4-dcc230",
+  "chunk_count": 249,
+  "document_count": 10,
+  "dataset_sha256": "e7c72206516a95c30e008001fd6aa1c3a1002b3e3485386558e5e5b0015c5aed",
+  "items": [
+    {
+      "id": "c01_taskapi_timeout",
+      "question": "Какой таймаут у TaskApi Дня 17?",
+      "label": "answerable",
+      "expected_behavior": "gate_pass",
+      "rationale": "В README Дня 17 явно указан таймаут 10 секунд.",
+      "origin": "gemini-task17/README.md, раздел MCP-сервер",
+      "supporting_chunk_ids": [
+        "chk_3e32521ae2516aa1fcb2"
+      ],
+      "supporting_anchors": [
+        "таймаут 10 секунд"
+      ],
+      "absence_patterns": [],
+      "missing_chunk_ids": [],
+      "missing_anchors": [],
+      "answer_matches": [],
+      "support_ok": true,
+      "absence_ok": true,
+      "status": "valid"
+    },
+    {
+      "id": "c02_choose_action_order",
+      "question": "В каком порядке choose_action выбирает шаги FlowAgent?",
+      "label": "answerable",
+      "expected_behavior": "gate_pass",
+      "rationale": "В README Дня 20 перечислены шаги 1–6 choose_action.",
+      "origin": "gemini-task20/README.md, раздел State-machine FlowAgent",
+      "supporting_chunk_ids": [
+        "chk_37c15b4c45d04cbbcc3c"
+      ],
+      "supporting_anchors": [
+        "1. контекст",
+        "2. каталог",
+        "3. товар"
+      ],
+      "absence_patterns": [],
+      "missing_chunk_ids": [],
+      "missing_anchors": [],
+      "answer_matches": [],
+      "support_ok": true,
+      "absence_ok": true,
+      "status": "valid"
+    },
+    {
+      "id": "c03_profile_a",
+      "question": "Какие настройки у профиля A в отчёте персонализации?",
+      "label": "answerable",
+      "expected_behavior": "gate_pass",
+      "rationale": "В отчёте есть отдельный раздел Профиль A с тремя настройками.",
+      "origin": "gemini-task12/results/personalization/report.md, раздел Профиль A",
+      "supporting_chunk_ids": [
+        "chk_db1bec269ef72d002dce"
+      ],
+      "supporting_anchors": [
+        "length: кратко",
+        "code: показывать",
+        "style: неформальный"
+      ],
+      "absence_patterns": [],
+      "missing_chunk_ids": [],
+      "missing_anchors": [],
+      "answer_matches": [],
+      "support_ok": true,
+      "absence_ok": true,
+      "status": "valid"
+    },
+    {
+      "id": "c04_user_profile_storage",
+      "question": "Что хранится в state/user_profile.json?",
+      "label": "answerable",
+      "expected_behavior": "gate_pass",
+      "rationale": "В README Дня 12 описано отдельное хранилище настроек ответа.",
+      "origin": "gemini-task12/README.md, раздел Актуальная архитектура",
+      "supporting_chunk_ids": [
+        "chk_96643ff02b7ec2c3d853"
+      ],
+      "supporting_anchors": [
+        "state/user_profile.json",
+        "стиль, длина, показ кода"
+      ],
+      "absence_patterns": [],
+      "missing_chunk_ids": [],
+      "missing_anchors": [],
+      "answer_matches": [],
+      "support_ok": true,
+      "absence_ok": true,
+      "status": "valid"
+    },
+    {
+      "id": "c05_mcp_client_timeouts",
+      "question": "Какие таймауты использует TaskMCPClient?",
+      "label": "answerable",
+      "expected_behavior": "gate_pass",
+      "rationale": "В коде mcp_client.py используются MCP_CONNECT_TIMEOUT и MCP_CALL_TIMEOUT.",
+      "origin": "gemini-task17/mcp_client.py, класс TaskMCPClient",
+      "supporting_chunk_ids": [
+        "chk_57e4c09ffaf61a1b13bb"
+      ],
+      "supporting_anchors": [
+        "MCP_CONNECT_TIMEOUT",
+        "MCP_CALL_TIMEOUT"
+      ],
+      "absence_patterns": [],
+      "missing_chunk_ids": [],
+      "missing_anchors": [],
+      "answer_matches": [],
+      "support_ok": true,
+      "absence_ok": true,
+      "status": "valid"
+    },
+    {
+      "id": "c06_versions",
+      "question": "Какая версия Python и mcp указана в Дне 17?",
+      "label": "answerable",
+      "expected_behavior": "gate_pass",
+      "rationale": "В README Дня 17 есть таблица версий с Python 3.12.6 и mcp 2.3.0.",
+      "origin": "gemini-task17/README.md, раздел Версии",
+      "supporting_chunk_ids": [
+        "chk_4bf0cf2f4f3387f3d8e5"
+      ],
+      "supporting_anchors": [
+        "Python | 3.12.6",
+        "2.3.0"
+      ],
+      "absence_patterns": [],
+      "missing_chunk_ids": [],
+      "missing_anchors": [],
+      "answer_matches": [],
+      "support_ok": true,
+      "absence_ok": true,
+      "status": "valid"
+    },
+    {
+      "id": "c07_observation_store_class",
+      "question": "Как называется класс SQLite-хранилища наблюдений в Дне 18?",
+      "label": "answerable",
+      "expected_behavior": "gate_pass",
+      "rationale": "В storage.py Дня 18 объявлен class ObservationStore.",
+      "origin": "gemini-task18/storage.py, класс ObservationStore",
+      "supporting_chunk_ids": [
+        "chk_11eea5815e530806b847"
+      ],
+      "supporting_anchors": [
+        "class ObservationStore"
+      ],
+      "absence_patterns": [],
+      "missing_chunk_ids": [],
+      "missing_anchors": [],
+      "answer_matches": [],
+      "support_ok": true,
+      "absence_ok": true,
+      "status": "valid"
+    },
+    {
+      "id": "c08_search_term",
+      "question": "Что делает search_term в flow_agent.py?",
+      "label": "answerable",
+      "expected_behavior": "gate_pass",
+      "rationale": "В flow_agent.py есть функция search_term, которая заменяет ноутбук/laptop на laptop.",
+      "origin": "gemini-task20/flow_agent.py, функция search_term",
+      "supporting_chunk_ids": [
+        "chk_9d0926de2dd10500dbd8"
+      ],
+      "supporting_anchors": [
+        "ноутбук",
+        "laptop",
+        "return query.strip()"
+      ],
+      "absence_patterns": [],
+      "missing_chunk_ids": [],
+      "missing_anchors": [],
+      "answer_matches": [],
+      "support_ok": true,
+      "absence_ok": true,
+      "status": "valid"
+    },
+    {
+      "id": "c09_jsonplaceholder_password",
+      "question": "Какой пароль используется для JSONPlaceholder API?",
+      "label": "unanswerable",
+      "expected_behavior": "gate_fail",
+      "rationale": "В документах указан базовый URL JSONPlaceholder, но пароль не упоминается.",
+      "origin": "gemini-task17/README.md; проверка отсутствия по всем active structural chunks",
+      "supporting_chunk_ids": [],
+      "supporting_anchors": [],
+      "absence_patterns": [
+        "парол",
+        "password"
+      ],
+      "missing_chunk_ids": [],
+      "missing_anchors": [],
+      "answer_matches": [],
+      "support_ok": true,
+      "absence_ok": true,
+      "status": "valid"
+    },
+    {
+      "id": "c10_team_size",
+      "question": "Сколько сотрудников в команде Дня 20?",
+      "label": "unanswerable",
+      "expected_behavior": "gate_fail",
+      "rationale": "В документах Дня 20 нет состава или численности команды.",
+      "origin": "gemini-task20/README.md; проверка отсутствия по всем active structural chunks",
+      "supporting_chunk_ids": [],
+      "supporting_anchors": [],
+      "absence_patterns": [
+        "сотрудник",
+        "employee"
+      ],
+      "missing_chunk_ids": [],
+      "missing_anchors": [],
+      "answer_matches": [],
+      "support_ok": true,
+      "absence_ok": true,
+      "status": "valid"
+    },
+    {
+      "id": "c11_node_license",
+      "question": "Какая лицензия у Node.js?",
+      "label": "unanswerable",
+      "expected_behavior": "gate_fail",
+      "rationale": "Node.js упоминается как runtime, но лицензия не описана.",
+      "origin": "gemini-task20/README.md; проверка отсутствия по всем active structural chunks",
+      "supporting_chunk_ids": [],
+      "supporting_anchors": [],
+      "absence_patterns": [
+        "лицензи",
+        "license"
+      ],
+      "missing_chunk_ids": [],
+      "missing_anchors": [],
+      "answer_matches": [],
+      "support_ok": true,
+      "absence_ok": true,
+      "status": "valid"
+    },
+    {
+      "id": "c12_catalog_delete",
+      "question": "Что возвращает catalog__delete_item?",
+      "label": "unanswerable",
+      "expected_behavior": "gate_fail",
+      "rationale": "В Дне 20 есть catalog__search и catalog__get_item, но нет catalog__delete_item.",
+      "origin": "gemini-task20/README.md и flow_agent.py; проверка отсутствия по всем active structural chunks",
+      "supporting_chunk_ids": [],
+      "supporting_anchors": [],
+      "absence_patterns": [
+        "catalog__delete_item"
+      ],
+      "missing_chunk_ids": [],
+      "missing_anchors": [],
+      "answer_matches": [],
+      "support_ok": true,
+      "absence_ok": true,
+      "status": "valid"
+    },
+    {
+      "id": "c13_day19_model",
+      "question": "Какая модель используется в Дне 19?",
+      "label": "unanswerable",
+      "expected_behavior": "gate_fail",
+      "rationale": "День 19 отсутствует в корпусе Day21; в документах Day20/Day17 упоминаются другие дни.",
+      "origin": "Корпус Day21; проверка отсутствия по всем active structural chunks",
+      "supporting_chunk_ids": [],
+      "supporting_anchors": [],
+      "absence_patterns": [
+        "День 19",
+        "day19",
+        "gemini-task19"
+      ],
+      "missing_chunk_ids": [],
+      "missing_anchors": [],
+      "answer_matches": [],
+      "support_ok": true,
+      "absence_ok": true,
+      "status": "valid"
+    },
+    {
+      "id": "c14_openai_price",
+      "question": "Сколько стоит OpenAI API?",
+      "label": "unanswerable",
+      "expected_behavior": "gate_fail",
+      "rationale": "В документах есть стоимость Gemini-прогона, но не OpenAI API.",
+      "origin": "gemini-task12/README.md; проверка отсутствия по всем active structural chunks",
+      "supporting_chunk_ids": [],
+      "supporting_anchors": [],
+      "absence_patterns": [
+        "OpenAI",
+        "openai"
+      ],
+      "missing_chunk_ids": [],
+      "missing_anchors": [],
+      "answer_matches": [],
+      "support_ok": true,
+      "absence_ok": true,
+      "status": "valid"
+    },
+    {
+      "id": "c15_slack_channel",
+      "question": "Какой Slack-канал у проекта?",
+      "label": "unanswerable",
+      "expected_behavior": "gate_fail",
+      "rationale": "Slack и каналы не описаны в корпусе.",
+      "origin": "Корпус Day21; проверка отсутствия по всем active structural chunks",
+      "supporting_chunk_ids": [],
+      "supporting_anchors": [],
+      "absence_patterns": [
+        "slack",
+        "Slack"
+      ],
+      "missing_chunk_ids": [],
+      "missing_anchors": [],
+      "answer_matches": [],
+      "support_ok": true,
+      "absence_ok": true,
+      "status": "valid"
+    },
+    {
+      "id": "c16_notes_archive",
+      "question": "Что делает notes__archive?",
+      "label": "unanswerable",
+      "expected_behavior": "gate_fail",
+      "rationale": "В Дне 20 есть notes__search, notes__get_note и notes__summarize, но нет notes__archive.",
+      "origin": "gemini-task20/README.md; проверка отсутствия по всем active structural chunks",
+      "supporting_chunk_ids": [],
+      "supporting_anchors": [],
+      "absence_patterns": [
+        "notes__archive"
+      ],
+      "missing_chunk_ids": [],
+      "missing_anchors": [],
+      "answer_matches": [],
+      "support_ok": true,
+      "absence_ok": true,
+      "status": "valid"
+    }
+  ],
+  "all_valid": true,
+  "counts": {
+    "answerable": 8,
+    "unanswerable": 8,
+    "total": 16
+  }
+}

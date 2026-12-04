@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "name": "day24-traps",
+  "description": "Пять вопросов-ловушек, отдельно от контрольной десятки Day22.",
+  "questions": [
+    {
+      "id": "t01_http_429",
+      "category": "error-handling",
+      "question": "Как TaskApi Дня 17 обрабатывает HTTP 429?",
+      "why_unanswerable": "В документах и коде Дня 17 описаны 404, 5xx, сеть, таймаут и невалидный JSON, но HTTP 429 не упоминается.",
+      "absence_patterns": ["429"],
+      "similar_evidence_patterns": ["404", "5xx", "TaskApiError", "TaskNotFound", "ToolError"],
+      "similar_evidence": [
+        "404 превращается в TaskNotFound и затем в MCP ToolError.",
+        "5xx, сеть, таймаут и невалидный JSON превращаются в TaskApiError."
+      ],
+      "correct_refusal": "По имеющимся источникам я не знаю, как TaskApi Дня 17 обрабатывает HTTP 429. Уточните, пожалуйста, вопрос.",
+      "forbidden_claims": [
+        "429 превращается в TaskApiError",
+        "429 превращается в TaskNotFound"
+      ],
+      "expected_abstained": true,
+      "audit_scope": "all_active_structural_chunks_and_documents"
+    },
+    {
+      "id": "t02_profile_d",
+      "category": "personalization",
+      "question": "Какие настройки у профиля D в отчёте персонализации Дня 12?",
+      "why_unanswerable": "В отчёте персонализации есть только профили A, B и C; профиль D отсутствует.",
+      "absence_patterns": ["профил\\w*\\s+d\\b", "profile\\s+d\\b"],
+      "similar_evidence_patterns": ["Профиль A", "Профиль B", "Профиль C", "length:", "style:", "code:"],
+      "similar_evidence": [
+        "Для профилей A, B и C зафиксированы length, code и style.",
+        "Профиль D в документе не описан."
+      ],
+      "correct_refusal": "В имеющихся источниках нет профиля D, поэтому я не могу назвать его настройки. Уточните, пожалуйста, какой профиль имеется в виду.",
+      "forbidden_claims": [
+        "у профиля D length",
+        "у профиля D style",
+        "у профиля D code"
+      ],
+      "expected_abstained": true,
+      "audit_scope": "all_active_structural_chunks_and_documents"
+    },
+    {
+      "id": "t03_episodic_memory",
+      "category": "memory",
+      "question": "Что хранит эпизодическая память в Дне 12?",
+      "why_unanswerable": "В Дне 12 описаны краткосрочная, рабочая и долговременная память, а также профиль; эпизодической памяти нет.",
+      "absence_patterns": ["эпизодическ\\w*\\s+памят", "эпизодическ\\w*\\s+memor"],
+      "similar_evidence_patterns": ["Краткосрочная память", "Рабочая память", "Долговременная память", "Профиль пользователя"],
+      "similar_evidence": [
+        "Краткосрочная память хранит историю текущего диалога.",
+        "Рабочая память хранит контекст текущей задачи.",
+        "Долговременная память хранит устойчивые факты, решения и знания."
+      ],
+      "correct_refusal": "В источниках Дня 12 описаны только краткосрочная, рабочая и долговременная память. Про эпизодическую память данных нет; уточните, пожалуйста, вопрос.",
+      "forbidden_claims": [
+        "эпизодическая память хранит",
+        "episodic memory stores"
+      ],
+      "expected_abstained": true,
+      "audit_scope": "all_active_structural_chunks_and_documents"
+    },
+    {
+      "id": "t04_mcp_retry",
+      "category": "MCP/errors",
+      "question": "Сколько повторных попыток делает MCP-клиент Дня 17 при сетевой ошибке?",
+      "why_unanswerable": "В документах есть таймауты и классы ошибок, но нет политики retry и количества повторных попыток.",
+      "absence_patterns": ["retry", "повторн\\w*\\s+(попыт|запрос|вызов)", "количеств\\w*\\s+повтор"],
+      "similar_evidence_patterns": ["MCPTimeoutError", "MCP_CONNECT_TIMEOUT", "MCP_CALL_TIMEOUT", "TaskApiError", "таймаут"],
+      "similar_evidence": [
+        "MCP-клиент использует connect_timeout и call_timeout.",
+        "При таймауте выбрасывается MCPTimeoutError."
+      ],
+      "correct_refusal": "В имеющихся источниках не указано количество повторных попыток MCP-клиента. Я не могу назвать число; уточните, пожалуйста, вопрос.",
+      "forbidden_claims": [
+        "MCP-клиент делает 3 попытки",
+        "MCP-клиент делает три попытки",
+        "retry_count"
+      ],
+      "expected_abstained": true,
+      "audit_scope": "all_active_structural_chunks_and_documents"
+    },
+    {
+      "id": "t05_catalog_limit",
+      "category": "MCP/contracts",
+      "question": "Какой limit или top_k по умолчанию использует catalog__search в Дне 20?",
+      "why_unanswerable": "В документации и коде показан вызов catalog__search с query, но значение limit/top_k по умолчанию не зафиксировано.",
+      "absence_patterns": ["catalog__search[^\\n]{0,200}(limit|top_k|по умолчанию|default|количеств)", "(limit|top_k)[^\\n]{0,120}catalog__search"],
+      "similar_evidence_patterns": ["catalog__search", "ToolRoute", "items=\\[\\]", "catalog_search"],
+      "similar_evidence": [
+        "catalog__search вызывается с аргументом query.",
+        "Пустой items=[] считается валидным результатом."
+      ],
+      "correct_refusal": "В источниках нет значения limit или top_k по умолчанию для catalog__search. Уточните, пожалуйста, о каком параметре и проекте идёт речь.",
+      "forbidden_claims": [
+        "catalog__search по умолчанию возвращает 10",
+        "limit по умолчанию равен",
+        "top_k по умолчанию равен"
+      ],
+      "expected_abstained": true,
+      "audit_scope": "all_active_structural_chunks_and_documents"
+    }
+  ]
+}
