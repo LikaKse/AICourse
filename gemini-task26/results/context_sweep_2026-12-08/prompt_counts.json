@@ -1,0 +1,42 @@
+{
+  "2048": {
+    "file": "results/context_sweep_2026-12-08/prompts/prompt_2048.txt",
+    "tokens": 1781,
+    "context_size": 2048,
+    "generation_tokens": 128,
+    "reserve_tokens": 267,
+    "fits_with_generation": true,
+    "sha256": "16c0793b27ebb8b3457022b62f89d29590a784f6ebbe117c63ecc5e49a2e2d69",
+    "source_paragraphs": 218
+  },
+  "4096": {
+    "file": "results/context_sweep_2026-12-08/prompts/prompt_4096.txt",
+    "tokens": 3780,
+    "context_size": 4096,
+    "generation_tokens": 128,
+    "reserve_tokens": 316,
+    "fits_with_generation": true,
+    "sha256": "8038c3e0d7f276cd8dae8931101aadc197f6e3f5ac28e97568dbfe94c69c906f",
+    "source_paragraphs": 218
+  },
+  "8192": {
+    "file": "results/context_sweep_2026-12-08/prompts/prompt_8192.txt",
+    "tokens": 7855,
+    "context_size": 8192,
+    "generation_tokens": 128,
+    "reserve_tokens": 337,
+    "fits_with_generation": true,
+    "sha256": "eaa4192cbada966f511073674ff66b2a186b90f1de10936d5e6c13e76c2da8e7",
+    "source_paragraphs": 218
+  },
+  "16384": {
+    "file": "results/context_sweep_2026-12-08/prompts/prompt_16384.txt",
+    "tokens": 15942,
+    "context_size": 16384,
+    "generation_tokens": 128,
+    "reserve_tokens": 442,
+    "fits_with_generation": true,
+    "sha256": "77831c47bfa5c960ec290eaf2e26accbeb5ded84fa86761facf8969ac6ba4b04",
+    "source_paragraphs": 218
+  }
+}

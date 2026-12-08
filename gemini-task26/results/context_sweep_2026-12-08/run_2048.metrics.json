@@ -1,0 +1,97 @@
+{
+  "context_size": 2048,
+  "prompt_tokens": 1781,
+  "prompt_sha256": "16c0793b27ebb8b3457022b62f89d29590a784f6ebbe117c63ecc5e49a2e2d69",
+  "output_tokens_limit": 128,
+  "command": [
+    "/usr/bin/time",
+    "-l",
+    "-o",
+    "run_2048.time.txt",
+    "/Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/llama-cli",
+    "-m",
+    "/Users/ksevskayanzela/work/AICourse/gemini-task26/quarantine/models/model_a/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "-f",
+    "prompts/prompt_2048.txt",
+    "-n",
+    "128",
+    "-c",
+    "2048",
+    "-t",
+    "4",
+    "-b",
+    "64",
+    "--seed",
+    "42",
+    "--temp",
+    "0.0",
+    "--top-p",
+    "1.0",
+    "--no-display-prompt",
+    "--single-turn",
+    "--perf",
+    "--show-timings",
+    "-ngl",
+    "0"
+  ],
+  "env": {
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "TZ": "UTC",
+    "HOME": "/Users/ksevskayanzela"
+  },
+  "exit_code": -9,
+  "timed_out": false,
+  "memory_stop": true,
+  "stop_reason": "low_free_pages",
+  "wall_s": 1.5780882349936292,
+  "time": {
+    "real_s": null,
+    "user_s": null,
+    "sys_s": null,
+    "max_rss_bytes": null
+  },
+  "timings": {
+    "prompt_tps": null,
+    "generation_tps": null
+  },
+  "generated_tokens_proxy": null,
+  "generated_tokens_exact": null,
+  "generated_tokens_source": "re-tokenized visible answer (proxy); llama-cli does not print a count",
+  "swap_before": {
+    "raw": "vm.swapusage: total = 13312,00M  used = 11924,25M  free = 1387,75M  (encrypted)",
+    "used_mb": 11924.25,
+    "free_mb": 1387.75
+  },
+  "swap_after": {
+    "raw": "vm.swapusage: total = 13312,00M  used = 11924,25M  free = 1387,75M  (encrypted)",
+    "used_mb": 11924.25,
+    "free_mb": 1387.75
+  },
+  "swap_peak_sampled_mb": 11924.25,
+  "swap_growth_mb": 0.0,
+  "vm_before": {
+    "page_size": 4096,
+    "free_pages": 86820,
+    "active_pages": 1538398,
+    "inactive_pages": 1531436,
+    "wired_pages": 929798
+  },
+  "vm_after": {
+    "page_size": 4096,
+    "free_pages": 3997,
+    "active_pages": 1576760,
+    "inactive_pages": 1574198,
+    "wired_pages": 935639
+  },
+  "min_free_pages": 3892,
+  "max_pressure_level": 1,
+  "pressure_level_before": 1,
+  "pressure_level_after": 1,
+  "memory_pressure_before_tail": "The system has 17179869184 (4194304 pages with a page size of 4096).\n\nStats: \nPages free: 86950 \nPages purgeable: 55948 \nPages purged: 18897055 \n\nSwap I/O:\nSwapins: 298057719 \nSwapouts: 304728802 \n\nPage Q counts:\nPages active: 1538383 \nPages inactive: 1531434 \nPages speculative: 7027 \nPages throttled: 0 \nPages wired down: 929795 \n\nCompressor Stats:\nPages used by compressor: 100260 \nPages decompressed: 208342783 \nPages compressed: 248729782 \n\nFile I/O:\nPageins: 80989652 \nPageouts: 798233 \n\nSystem-wide memory free percentage: 75%\n",
+  "memory_pressure_after_tail": "The system has 17179869184 (4194304 pages with a page size of 4096).\n\nStats: \nPages free: 3884 \nPages purgeable: 53479 \nPages purged: 18897090 \n\nSwap I/O:\nSwapins: 298058805 \nSwapouts: 304728802 \n\nPage Q counts:\nPages active: 1576784 \nPages inactive: 1574182 \nPages speculative: 2000 \nPages throttled: 0 \nPages wired down: 935639 \n\nCompressor Stats:\nPages used by compressor: 101328 \nPages decompressed: 208342860 \nPages compressed: 248729782 \n\nFile I/O:\nPageins: 80991360 \nPageouts: 798349 \n\nSystem-wide memory free percentage: 75%\n",
+  "samples": 3,
+  "cli_sha256": "66c7f7e380e4c197664512812544ef645255550fe0d053cb568acaadf990f9cc",
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+}

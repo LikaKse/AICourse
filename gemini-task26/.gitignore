@@ -1,0 +1,31 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# External runtime and models
+llama.cpp/
+llama-b*/
+runtime/
+tokenizer/
+*.gguf
+*.tar.gz
+*.zip
+
+# Logs and runtime artifacts
+*.log
+*.csv
+*.jsonl
+results/**/raw/*
+results/**/runs.csv
+results/**/hardware.json
+results/**/baselines.json
+results/**/NOT_RUN.json
+state/
+tmp/
+
+.DS_Store

@@ -1,0 +1,122 @@
+{
+  "schema_version": "day26-manual-7b-boundary-v1",
+  "date": "2026-12-08",
+  "status": "7B MEMORY BOUNDARY EXCEEDED — NOT SAFELY LOADED",
+  "model": {
+    "path_part1": "quarantine/models/model_b/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+    "path_part2": "quarantine/models/model_b/qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+    "part1_sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db",
+    "part2_sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a",
+    "part1_size": 3993201344,
+    "part2_size": 689872288,
+    "total_size": 4683073632,
+    "split_count": 2,
+    "split_no_part1": 0,
+    "split_no_part2": 1,
+    "total_tensors": 339
+  },
+  "runtime": {
+    "path": "runtime/llama-b13044-bin-macos-x64/llama-cli",
+    "sha256": "66c7f7e380e4c197664512812544ef645255550fe0d053cb568acaadf990f9cc",
+    "arch": "x86_64"
+  },
+  "settings": {
+    "context_size": 1024,
+    "max_output_tokens": 64,
+    "threads": 4,
+    "batch_size": 64,
+    "seed": 42,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "timeout_s": 300,
+    "gpu_layers": 0,
+    "single_turn": true
+  },
+  "result": {
+    "loaded": false,
+    "answer": null,
+    "exit_code": -9,
+    "timed_out": false,
+    "memory_stop": true,
+    "stop_reason": "swap_growth",
+    "wall_s": 3.147,
+    "peak_rss_bytes": null,
+    "peak_rss_note": "unavailable: /usr/bin/time did not write output before SIGKILL",
+    "prompt_tokens": null,
+    "generated_tokens": null,
+    "prompt_tps": null,
+    "generation_tps": null,
+    "prompt_tokens_note": "N/A: generation never started"
+  },
+  "memory": {
+    "swap_before": {
+      "raw": "vm.swapusage: total = 14336,00M  used = 12634,75M  free = 1701,25M  (encrypted)",
+      "used_mb": 12634.75,
+      "free_mb": 1701.25
+    },
+    "swap_after": {
+      "raw": "vm.swapusage: total = 14336,00M  used = 13270,50M  free = 1065,50M  (encrypted)",
+      "used_mb": 13270.5,
+      "free_mb": 1065.5
+    },
+    "swap_peak_sampled_mb": 13270.5,
+    "swap_growth_mb": 635.75,
+    "pressure_level_before": 1,
+    "pressure_level_after": 1,
+    "vm_before": {
+      "page_size": 4096,
+      "free_pages": 201465,
+      "active_pages": 1305136,
+      "inactive_pages": 1507273,
+      "wired_pages": 955657,
+      "compressor_pages": null
+    },
+    "vm_after": {
+      "page_size": 4096,
+      "free_pages": 101627,
+      "active_pages": 1562585,
+      "inactive_pages": 1516403,
+      "wired_pages": 958783,
+      "compressor_pages": null
+    },
+    "samples": 6,
+    "safety_thresholds": {
+      "max_swap_growth_mb": 512.0,
+      "min_swap_free_mb": 128.0,
+      "critical_pressure_level": 4
+    }
+  },
+  "comparison_1_5b": {
+    "model_size_ratio": 4.19,
+    "1_5b": {
+      "loaded": true,
+      "peak_rss_gib": 1.8,
+      "generation_tps_range": [
+        27.3,
+        30.3
+      ],
+      "prompt_tps_range": [
+        77.3,
+        93.8
+      ],
+      "wall_s_range": [
+        5.53,
+        14.31
+      ]
+    },
+    "7b": {
+      "loaded": false,
+      "peak_rss_gib": null,
+      "generation_tps_range": null,
+      "prompt_tps_range": null,
+      "wall_s_to_abort": 3.147
+    }
+  },
+  "notes": [
+    "One attempt only; no retry with relaxed limits.",
+    "The pre-run SHA-256 verification read 4.6 GB and contributed to the tight memory state.",
+    "macOS expanded swap from 11 GB to 14 GB before the model started.",
+    "Kernel pressure level stayed 1; the controller stopped on 635.75 MB swap growth.",
+    "Production runner remains BLOCKED and was not used."
+  ]
+}

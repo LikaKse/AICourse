@@ -1,0 +1,136 @@
+{
+  "schema_version": "day26-context-sweep-v1",
+  "date": "2026-12-08",
+  "status": "CONTEXT BOUNDARY REACHED — SAFE STOP",
+  "model": {
+    "model_id": "qwen2.5-1.5b-q4_k_m",
+    "path": "quarantine/models/model_a/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "size_bytes": 1117320736
+  },
+  "runtime": {
+    "path": "runtime/llama-b13044-bin-macos-x64/llama-cli",
+    "sha256": "66c7f7e380e4c197664512812544ef645255550fe0d053cb568acaadf990f9cc",
+    "arch": "x86_64"
+  },
+  "settings": {
+    "threads": 4,
+    "batch_size": 64,
+    "gpu_layers": 0,
+    "output_tokens_limit": 128,
+    "seed": 42,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "timeout_s": 180
+  },
+  "planned_contexts": [
+    2048,
+    4096,
+    8192,
+    16384
+  ],
+  "completed_contexts": [],
+  "stopped_at_context": 2048,
+  "runs": {
+    "2048": {
+      "context_size": 2048,
+      "prompt_file": "prompts/prompt_2048.txt",
+      "prompt_tokens": 1781,
+      "prompt_sha256": "16c0793b27ebb8b3457022b62f89d29590a784f6ebbe117c63ecc5e49a2e2d69",
+      "reserve_tokens": 267,
+      "fits_with_generation": true,
+      "result": "STOPPED_BY_MEMORY_GUARD",
+      "stop_reason": "low_free_pages",
+      "exit_code": -9,
+      "timed_out": false,
+      "memory_stop": true,
+      "wall_s": 1.578,
+      "peak_rss_bytes": null,
+      "peak_rss_note": "unavailable: /usr/bin/time did not write output before SIGKILL",
+      "prompt_tps": null,
+      "generation_tps": null,
+      "generated_tokens": null,
+      "generated_tokens_note": "N/A: model load did not complete; no answer",
+      "swap_before": {
+        "raw": "vm.swapusage: total = 13312,00M  used = 11924,25M  free = 1387,75M  (encrypted)",
+        "used_mb": 11924.25,
+        "free_mb": 1387.75
+      },
+      "swap_after": {
+        "raw": "vm.swapusage: total = 13312,00M  used = 11924,25M  free = 1387,75M  (encrypted)",
+        "used_mb": 11924.25,
+        "free_mb": 1387.75
+      },
+      "swap_growth_mb": 0.0,
+      "swap_peak_sampled_mb": 11924.25,
+      "vm_before": {
+        "page_size": 4096,
+        "free_pages": 86820,
+        "active_pages": 1538398,
+        "inactive_pages": 1531436,
+        "wired_pages": 929798
+      },
+      "vm_after": {
+        "page_size": 4096,
+        "free_pages": 3997,
+        "active_pages": 1576760,
+        "inactive_pages": 1574198,
+        "wired_pages": 935639
+      },
+      "min_free_pages": 3892,
+      "max_pressure_level": 1
+    }
+  },
+  "prompts": {
+    "2048": {
+      "file": "results/context_sweep_2026-12-08/prompts/prompt_2048.txt",
+      "tokens": 1781,
+      "sha256": "16c0793b27ebb8b3457022b62f89d29590a784f6ebbe117c63ecc5e49a2e2d69",
+      "reserve_tokens": 267,
+      "fits_with_generation": true
+    },
+    "4096": {
+      "file": "results/context_sweep_2026-12-08/prompts/prompt_4096.txt",
+      "tokens": 3780,
+      "sha256": "8038c3e0d7f276cd8dae8931101aadc197f6e3f5ac28e97568dbfe94c69c906f",
+      "reserve_tokens": 316,
+      "fits_with_generation": true
+    },
+    "8192": {
+      "file": "results/context_sweep_2026-12-08/prompts/prompt_8192.txt",
+      "tokens": 7855,
+      "sha256": "eaa4192cbada966f511073674ff66b2a186b90f1de10936d5e6c13e76c2da8e7",
+      "reserve_tokens": 337,
+      "fits_with_generation": true
+    },
+    "16384": {
+      "file": "results/context_sweep_2026-12-08/prompts/prompt_16384.txt",
+      "tokens": 15942,
+      "sha256": "77831c47bfa5c960ec290eaf2e26accbeb5ded84fa86761facf8969ac6ba4b04",
+      "reserve_tokens": 442,
+      "fits_with_generation": true
+    }
+  },
+  "memory_guard": {
+    "max_swap_growth_mb": 512.0,
+    "min_swap_free_mb": 128.0,
+    "min_free_pages": 8192,
+    "critical_pressure_level": 2
+  },
+  "prior_1_5b_reference": {
+    "context_size": 2048,
+    "prompt_tokens": 39,
+    "prompt_tokens_note": "short manual prompt, different from the sweep prompt",
+    "peak_rss_gib": 1.797,
+    "generation_tps": 30.3,
+    "prompt_tps": 83.9,
+    "wall_s": 5.529,
+    "result": "success"
+  },
+  "interpretation": {
+    "max_completed_context_this_sweep": null,
+    "max_context_verified_prior": 2048,
+    "max_practically_recommended": 2048,
+    "note": "The 2048 sweep attempt was stopped during model load by the free-page guard. This is an environmental memory-pressure stop, not evidence that 2048 context is unusable. The prior manual 1.5B run at -c 2048 succeeded with a short prompt."
+  }
+}

@@ -1,0 +1,1 @@
+Explain the difference between RAM and VRAM when running a local language model. Give three practical examples.

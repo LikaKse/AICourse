@@ -1,0 +1,55 @@
+{
+  "schema_version": "day26-models-v1",
+  "verified_locally": false,
+  "runtime": {
+    "primary": "llama.cpp",
+    "version": "b13044",
+    "build": "llama-b13044-bin-macos-x64",
+    "commit": "d9fdc03b8f4b7848a272fe196297f2e7c38ff630",
+    "asset": "llama-b13044-bin-macos-x64.tar.gz",
+    "asset_url": "https://github.com/ggml-org/llama.cpp/releases/download/b13044/llama-b13044-bin-macos-x64.tar.gz",
+    "asset_size_bytes": 12806044,
+    "asset_sha256": "bef794b46fae583bc03850846665adabe8a7befb453497bfa077f4688c1b0dce",
+    "binary_sha256": null,
+    "binary_sha256_status": "must_be_verified_after_download",
+    "fallback": "Ollama",
+    "fallback_policy": "only_with_separate_approval"
+  },
+  "models": [
+    {
+      "model_id": "qwen2.5-1.5b-q4_k_m",
+      "role": "A",
+      "repository": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+      "revision": "dd26da440ef0330c47919d1ecae0966d24022222",
+      "quantization": "Q4_K_M",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "name": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+          "size_bytes": 1117320736,
+          "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+        }
+      ]
+    },
+    {
+      "model_id": "qwen2.5-7b-q4_k_m",
+      "role": "B",
+      "repository": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "revision": "293ca9a10157b0e5fc5cb32af8b636a88bede891",
+      "quantization": "Q4_K_M",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "name": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+          "size_bytes": 3993201344,
+          "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db"
+        },
+        {
+          "name": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+          "size_bytes": 689872288,
+          "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+        }
+      ]
+    }
+  ]
+}

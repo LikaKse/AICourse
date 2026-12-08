@@ -1,0 +1,33 @@
+
+
+Loading model... |-\|/-\|/-\|/-\|/- 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : ../../quarantine/models/model_a/qwen2.5-1.5b-instruct-q4_k_m.gguf
+ftype      : Q4_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> What is a local language model? Explain briefly.
+A local language model is a type of language model that is trained on a specific language or dialect. It is a type of unsupervised learning model that is trained on a large corpus of text in a particular language or dialect. The model learns the patterns and structures of the language and can be used to generate text in that language. Local language models are often used in natural language processing tasks such as machine translation, speech recognition, and text generation.
+
+[ Prompt: 83.9 t/s | Generation: 30.3 t/s ]
+
+
+Exiting...

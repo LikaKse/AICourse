@@ -1,0 +1,110 @@
+You are reviewing the following local AI project documentation. Read the material carefully and answer the question at the end.
+
+===== FILE: README.md =====
+
+# День 26. Локальная LLM и бюджет железа
+
+Проект содержит **инфраструктуру** для будущих offline-экспериментов с
+llama.cpp на Intel Mac: конфигурацию моделей, строгую схему результатов,
+safety gates, guarded runner, fail-closed state, operational monitoring,
+tokenizer binding и offline-тесты.
+
+## Важно
+
+- Runtime archive и модели находятся в `quarantine/`; runtime статически
+  распакован в `llama-b13044/`, ожидаемый production path подготовлен копией в
+  `runtime/llama-b13044-bin-macos-x64/` (см. `RUNTIME_VERIFICATION.md`).
+- `llama-tokenize` реально запущен на Qwen2.5-1.5B и проверен (tokenizer anchor
+  закреплён). `llama-cli` реально запущен вручную на Qwen2.5-1.5B для трёх
+  тестовых prompt; результаты: `results/manual_qwen2.5-1.5b_2026-12-08/`.
+- Qwen2.5-7B проверена только на границу памяти: единственная попытка
+  остановлена после 3.15 s из-за роста swap; модель не загрузилась.
+  Результаты: `results/manual_qwen2.5-7b_2026-12-08/`.
+- `llama-server`, `llama-bench` и context sweep не запускались.
+- Ollama и LM Studio не устанавливались.
+- Тесты, demo и проверки не запускают LLM и не обращаются к сети.
+- `scripts/run_experiment.py` реализован, но **не запускался с реальным runtime**:
+  production wrapper остаётся fail-closed из-за незаполненных anchors и
+  отсутствующего `runtime/bin/python3`, а его флаг `-no-cnv` не принимается
+  `llama-cli` b13044.
+- Проект **пока не готов к реальному запуску** до нового независимого
+  read-only аудита.
+- Реальный запуск требует `--allow-model-run`, инициализированного state,
+  одобренного SHA-256 runtime-бинарника, tokenizer manifest и всех preflight
+  проверок.
+
+## Запуск guarded entry point
+
+`run_llama.sh` не использует caller PATH. Абсолютный путь скрипта сначала
+превращается в physical absolute path, `CDPATH` нейтрализуется до любых `cd`,
+а каталог проекта вычисляется только из этого пути. Wrapper отказывается
+запускаться через symlink, отвергает symlink для `runtime`, `runtime/bin`,
+`runtime/bin/python3` и runner, требует regular file, ownership текущего
+пользователя и executable bit. Дополнительно wrapper содержит single-user
+pins `TRUSTED_PYTHON_SHA256` и `TRUSTED_RUNNER_SHA256`: fake runner или fake
+interpreter с правильным owner больше не принимается. Runner передаётся
+интерпретатору через stdin; интерпретатор хеширует именно прочитанные байты и
+только затем компилирует/исполняет их, поэтому замена runner после открытия
+файла не меняет исполняемые байты. `TRUSTED_PYTHON_SHA256` остаётся пустым:
+TOCTOU между hash-проверкой самого interpreter и `exec` на macOS в текущей
+архитектуре не устранён, поэтому production execution fail-closed до появления
+доверенного launcher. Pins защищают от случайной/частичной подмены, но не от
+владельца машины, который может изменить сам wrapper. Затем runner запускается
+через `/usr/bin/env -i` с фиксированным окружением.
+
+Перед первым реальным запуском нужно явно подготовить доверенный интерпретатор:
+
+```text
+<bootstrap>/runtime/bin/python3
+```
+
+Этот путь не скачивается проектом автоматически. Если файл отсутствует или не
+исполняем, wrapper завершается fail-closed. Нельзя подменить интерпретатор
+через PATH, `PYTHONPATH`, `PYTHONHOME` или переменные окружения: wrapper
+использует `-E -s` и очищенное окружение.
+
+## Trust model
+
+Python не даёт криптографической защиты от произвольного кода в том же
+процессе. Защита строится на другом:
+
+- CLI runner не принимает `--config`, `--llama-cli`, `--monitor-script` или
+  `--time-bin`; используются фиксированные пути;
+- `GateResult` — только отчёт. `gate_b` и `gate_b8192` **не принимают**
+  GateResult как доказательство, а пересчитывают prerequisites из raw rows;
+- Gate A/A8192/B/B8192 привязаны к boot, model/revision/hash, run IDs,
+  snapshot fingerprint и prerequisite fingerprint;
+- каждый run резервируется в `run_registry.jsonl`, а завершённый результат
+  запечатывается записью `seal` с fingerprint строки; predecessor без
+  reserve+seal для того же boot/identity не принимается;
+- `gate_a`, `gate_a8192`, `gate_b`, `gate_b8192` и `summarize_results`
+  не принимают registry rows от вызывающего кода; registry загружается только
+  из фиксированного production state, а completed/aborted success требует
+  reserve+seal+publish и проверки опубликованных `result.json`/`runs.jsonl`.
+- tokenizer имеет отдельный `TRUSTED_TOKENIZER_BINARY_SHA256`; manifest не
+  создаёт доверие сам по себе;
+- при отсутствии, повреждении или неоднозначности state запуск отклоняется.
+
+`run_experiment.py` больше не имеет `allow_test_paths` в production
+`RunDependencies`. Production API всегда вызывает `verify_production_dependencies`;
+тестовые сценарии используют явный mock тестового seam, а не аргумент
+включения test mode. Прямой CLI `python3 scripts/run_experiment.py
+--allow-model-run` fail-closed: production execution разрешён только через
+контролируемый `run_llama.sh`, который вызывает private launcher entry.
+
+Локальный владелец машины всё равно может изменить код, state или бинарники.
+Это ограничение документировано честно; chmod/HMAC не являются абсолютной
+защитой от владельца.
+
+## Фиксированные safety-пути
+
+```text
+config:        gemini-task26/config/models.json
+runtime:       gemini-task26/runtime/llama-b13044-bin-macos-x64/llama-cli
+prepared:      gemini-task26/llama-b13044/ (static verification only)
+monitor:       gemini-task26/scripts/monitor_macos.sh
+time:          /usr/bin/time
+state:         gemini-task26/results/state/
+```
+
+Question: Based on the project documentation above, summarize the main safety, verification, and memory constraints, and list the unresolved risks. Answer concisely in at most 128 tokens.

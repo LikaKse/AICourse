@@ -1,0 +1,5 @@
+<|im_start|>system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
+<|im_start|>user
+You are a QA engineer. Design a concise test strategy for a REST API that creates invoices. Include positive tests, negative tests, boundary cases, and data integrity checks. Explain why each category matters.<|im_end|>
+<|im_start|>assistant

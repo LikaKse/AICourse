@@ -1,0 +1,26 @@
+{
+  "1": {
+    "prompt_tokens_no_trailing_nl": 39,
+    "prompt_tokens_with_trailing_nl": 39,
+    "answer_proxy_tokens": 90,
+    "rendered_prompt_sha256_no_nl": "fd06f4bd78f69c29090339f3f5a66b7c42cf2f02de1e2a5c88b58b9e71e68461",
+    "rendered_prompt_sha256_with_nl": "96b7b01f64f272ae23f9a6baf9339ecb4530028bd95f023387e7b2c9b3b8c2a2",
+    "answer_sha256": "873303b5839d88f32ba52bfdfc88dd2e49bd311e9124231346b081eb555bbeb6"
+  },
+  "2": {
+    "prompt_tokens_no_trailing_nl": 50,
+    "prompt_tokens_with_trailing_nl": 50,
+    "answer_proxy_tokens": 321,
+    "rendered_prompt_sha256_no_nl": "a1dcd14b8ac303a01750442156892505a0e4151d5aa24198ceae85a51be1b090",
+    "rendered_prompt_sha256_with_nl": "bab9a2b54b1e7359b5553f875570457a50d5ca958c155818299532b62743c3f3",
+    "answer_sha256": "d96a5dc05db71fe8fe3f0785e474e9bb6c2785071b7dec8b820f34d4b7b29431"
+  },
+  "3": {
+    "prompt_tokens_no_trailing_nl": 69,
+    "prompt_tokens_with_trailing_nl": 69,
+    "answer_proxy_tokens": 320,
+    "rendered_prompt_sha256_no_nl": "803dc6b89970dcf6d814936b9f9d46fc5b6daf3a4d4ebdf4b0e191ea42a6f721",
+    "rendered_prompt_sha256_with_nl": "5d039b33a3d09dd5ed5dbe2666434b62de522bec2a0564094b2bf973a5b87fc2",
+    "answer_sha256": "957791cb3fd9bb8f570b37537be8cc2745d261493e4490fef3fabfca0a6ebeb9"
+  }
+}

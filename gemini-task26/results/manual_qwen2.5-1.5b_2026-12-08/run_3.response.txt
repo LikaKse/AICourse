@@ -1,0 +1,57 @@
+
+
+Loading model... |-\|/-\|/-\|/-\| 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : ../../quarantine/models/model_a/qwen2.5-1.5b-instruct-q4_k_m.gguf
+ftype      : Q4_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> You are a QA engineer. Design a concise test strategy for a REST API that creates invoices. Include positive tests, negative tests, boundary cases, and data integrity checks. Explain why each category matters.
+### Test Strategy for a REST API that Creates Invoices
+
+#### 1. **Positive Tests**
+Positive tests are designed to validate the functionality of the API when it operates correctly. They cover the expected outcomes of the API's operations.
+
+- **Create Invoice**: This test will ensure that the API successfully creates an invoice with the correct data.
+  - **Input**: A valid invoice data object.
+  - **Expected Output**: A successful response with the invoice ID and details.
+  - **Verification**: The response should include the invoice ID and details as expected.
+
+- **Update Invoice**: This test will ensure that the API successfully updates an existing invoice with the correct data.
+  - **Input**: A valid invoice data object with an existing invoice ID.
+  - **Expected Output**: A successful response with the updated invoice ID and details.
+  - **Verification**: The response should include the updated invoice ID and details as expected.
+
+- **Delete Invoice**: This test will ensure that the API successfully deletes an invoice with the correct data.
+  - **Input**: A valid invoice ID.
+  - **Expected Output**: A successful response indicating the deletion of the invoice.
+  - **Verification**: The response should indicate the successful deletion of the invoice.
+
+#### 2. **Negative Tests**
+Negative tests are designed to validate the API's behavior when it encounters unexpected or incorrect data. They help identify potential issues before they become production problems.
+
+- **Invalid Invoice Data**: This test will ensure that the API fails when it receives invalid invoice data.
+  - **Input**: An invalid invoice data object (e.g.,
+
+[ Prompt: 77.3 t/s | Generation: 28.2 t/s ]
+
+
+Exiting...

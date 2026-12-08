@@ -1,0 +1,973 @@
+You are reviewing the following local AI project documentation. Read the material carefully and answer the question at the end.
+
+===== FILE: README.md =====
+
+# День 26. Локальная LLM и бюджет железа
+
+Проект содержит **инфраструктуру** для будущих offline-экспериментов с
+llama.cpp на Intel Mac: конфигурацию моделей, строгую схему результатов,
+safety gates, guarded runner, fail-closed state, operational monitoring,
+tokenizer binding и offline-тесты.
+
+## Важно
+
+- Runtime archive и модели находятся в `quarantine/`; runtime статически
+  распакован в `llama-b13044/`, ожидаемый production path подготовлен копией в
+  `runtime/llama-b13044-bin-macos-x64/` (см. `RUNTIME_VERIFICATION.md`).
+- `llama-tokenize` реально запущен на Qwen2.5-1.5B и проверен (tokenizer anchor
+  закреплён). `llama-cli` реально запущен вручную на Qwen2.5-1.5B для трёх
+  тестовых prompt; результаты: `results/manual_qwen2.5-1.5b_2026-12-08/`.
+- Qwen2.5-7B проверена только на границу памяти: единственная попытка
+  остановлена после 3.15 s из-за роста swap; модель не загрузилась.
+  Результаты: `results/manual_qwen2.5-7b_2026-12-08/`.
+- `llama-server`, `llama-bench` и context sweep не запускались.
+- Ollama и LM Studio не устанавливались.
+- Тесты, demo и проверки не запускают LLM и не обращаются к сети.
+- `scripts/run_experiment.py` реализован, но **не запускался с реальным runtime**:
+  production wrapper остаётся fail-closed из-за незаполненных anchors и
+  отсутствующего `runtime/bin/python3`, а его флаг `-no-cnv` не принимается
+  `llama-cli` b13044.
+- Проект **пока не готов к реальному запуску** до нового независимого
+  read-only аудита.
+- Реальный запуск требует `--allow-model-run`, инициализированного state,
+  одобренного SHA-256 runtime-бинарника, tokenizer manifest и всех preflight
+  проверок.
+
+## Запуск guarded entry point
+
+`run_llama.sh` не использует caller PATH. Абсолютный путь скрипта сначала
+превращается в physical absolute path, `CDPATH` нейтрализуется до любых `cd`,
+а каталог проекта вычисляется только из этого пути. Wrapper отказывается
+запускаться через symlink, отвергает symlink для `runtime`, `runtime/bin`,
+`runtime/bin/python3` и runner, требует regular file, ownership текущего
+пользователя и executable bit. Дополнительно wrapper содержит single-user
+pins `TRUSTED_PYTHON_SHA256` и `TRUSTED_RUNNER_SHA256`: fake runner или fake
+interpreter с правильным owner больше не принимается. Runner передаётся
+интерпретатору через stdin; интерпретатор хеширует именно прочитанные байты и
+только затем компилирует/исполняет их, поэтому замена runner после открытия
+файла не меняет исполняемые байты. `TRUSTED_PYTHON_SHA256` остаётся пустым:
+TOCTOU между hash-проверкой самого interpreter и `exec` на macOS в текущей
+архитектуре не устранён, поэтому production execution fail-closed до появления
+доверенного launcher. Pins защищают от случайной/частичной подмены, но не от
+владельца машины, который может изменить сам wrapper. Затем runner запускается
+через `/usr/bin/env -i` с фиксированным окружением.
+
+Перед первым реальным запуском нужно явно подготовить доверенный интерпретатор:
+
+```text
+<bootstrap>/runtime/bin/python3
+```
+
+Этот путь не скачивается проектом автоматически. Если файл отсутствует или не
+исполняем, wrapper завершается fail-closed. Нельзя подменить интерпретатор
+через PATH, `PYTHONPATH`, `PYTHONHOME` или переменные окружения: wrapper
+использует `-E -s` и очищенное окружение.
+
+## Trust model
+
+Python не даёт криптографической защиты от произвольного кода в том же
+процессе. Защита строится на другом:
+
+- CLI runner не принимает `--config`, `--llama-cli`, `--monitor-script` или
+  `--time-bin`; используются фиксированные пути;
+- `GateResult` — только отчёт. `gate_b` и `gate_b8192` **не принимают**
+  GateResult как доказательство, а пересчитывают prerequisites из raw rows;
+- Gate A/A8192/B/B8192 привязаны к boot, model/revision/hash, run IDs,
+  snapshot fingerprint и prerequisite fingerprint;
+- каждый run резервируется в `run_registry.jsonl`, а завершённый результат
+  запечатывается записью `seal` с fingerprint строки; predecessor без
+  reserve+seal для того же boot/identity не принимается;
+- `gate_a`, `gate_a8192`, `gate_b`, `gate_b8192` и `summarize_results`
+  не принимают registry rows от вызывающего кода; registry загружается только
+  из фиксированного production state, а completed/aborted success требует
+  reserve+seal+publish и проверки опубликованных `result.json`/`runs.jsonl`.
+- tokenizer имеет отдельный `TRUSTED_TOKENIZER_BINARY_SHA256`; manifest не
+  создаёт доверие сам по себе;
+- при отсутствии, повреждении или неоднозначности state запуск отклоняется.
+
+`run_experiment.py` больше не имеет `allow_test_paths` в production
+`RunDependencies`. Production API всегда вызывает `verify_production_dependencies`;
+тестовые сценарии используют явный mock тестового seam, а не аргумент
+включения test mode. Прямой CLI `python3 scripts/run_experiment.py
+--allow-model-run` fail-closed: production execution разрешён только через
+контролируемый `run_llama.sh`, который вызывает private launcher entry.
+
+Локальный владелец машины всё равно может изменить код, state или бинарники.
+Это ограничение документировано честно; chmod/HMAC не являются абсолютной
+защитой от владельца.
+
+## Фиксированные safety-пути
+
+```text
+config:        gemini-task26/config/models.json
+runtime:       gemini-task26/runtime/llama-b13044-bin-macos-x64/llama-cli
+prepared:      gemini-task26/llama-b13044/ (static verification only)
+monitor:       gemini-task26/scripts/monitor_macos.sh
+time:          /usr/bin/time
+state:         gemini-task26/results/state/
+```
+
+CLI не позволяет заменить эти пути. `--model-dir`, `--tokenizer` и
+`--tokenizer-manifest` задаются отдельно; tokenizer manifest привязан к модели,
+revision и SHA-256 файлов.
+
+В `config/models.json` поле `runtime.binary_sha256` сейчас `null` и **не
+является trust anchor**. Production runner использует константы
+`TRUSTED_RUNTIME_BINARY_SHA256`, `TRUSTED_MONITOR_SCRIPT_SHA256` и
+`TRUSTED_TOKENIZER_BINARY_SHA256`. Runtime и monitor anchors пока `null`;
+`TRUSTED_TOKENIZER_BINARY_SHA256` закреплён после реального запуска
+`llama-tokenize` на model A. Пока хотя бы один обязательный anchor не
+закреплён, production CLI отказывается запускаться. Порядок независимого
+закрепления описан в `TRUST_ANCHORS.md`. Значения нельзя подставлять; anchor
+остаётся `None`, если артефакт не проверен.
+
+## Аппаратные предположения
+
+- MacBookPro16,2, 13″, 2020;
+- Intel Core i5-1038NG7, 4 physical / 8 logical;
+- 16 GiB RAM;
+- x86_64, macOS 15.4.1;
+- CPU-only, без Metal;
+- AVX2 и AVX512 присутствуют, но фактический backend llama.cpp нужно проверить.
+
+Старые значения swap не являются baseline. Перед экспериментами требуется
+reboot и новые B0/B1.
+
+## Архитектура
+
+```text
+check_hardware.sh       → hardware.json (read-only, без serial/UUID)
+day26_hardware.py       → allowlist scan GGUF без symlink escape
+monitor_macos.sh PID    → operational RSS/swap/pressure CSV
+run_llama.sh            → guarded entry point
+run_experiment.py       → fixed-path preflight, lock, monitor, cleanup, result
+recover_publish.py      → explicit publish recovery после seal/result сбоя
+measure_ttft.py         → localhost TTFT с prompt hash и deadline
+context_sweep.py        → tokenizer-based context plan с provenance
+summarize_results.py    → offline-сводка со строгой safety-валидацией
+day26_core.py           → метрики, gates, JSON Schema, append-only
+day26_tokenizer.py      → tokenizer manifest и фактический token count
+day26_state.py          → fail-closed state, block history и run lock
+```
+
+## Модели
+
+Model A:
+
+```text
+Qwen/Qwen2.5-1.5B-Instruct-GGUF
+qwen2.5-1.5b-instruct-q4_k_m.gguf
+1 117 320 736 bytes
+sha256 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
+```
+
+Model B:
+
+```text
+Qwen/Qwen2.5-7B-Instruct-GGUF
+qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf
+qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf
+total 4 683 073 632 bytes
+```
+
+`run_experiment.py` принимает только фиксированный `config/models.json` и
+проверяет точные model IDs, revisions, quantizations, имена, размеры и SHA-256
+всех файлов.
+
+## State и блокировка
+
+Перед первым запуском state нужно явно инициализировать:
+
+```bash
+cd ~/work/AICourse/gemini-task26
+python3 -B scripts/init_state.py
+```
+
+State состоит из:
+
+- `state.json` — marker, `state_id`, generation и identity state-директории;
+- `block_history.jsonl` — hash-chain истории block events;
+- `blocked_until_reboot.json` — текущий block;
+- `run_registry.jsonl` — reserve/seal/publish записи run IDs;
+- `generation.log` — hash-chain поколений и хэши state-файлов;
+- `run_in_progress.json` — маркер незавершённого запуска;
+- `run.lock` — диагностический файл; сам lock берётся на inode state-директории;
+- `EMERGENCY_BLOCK` — аварийный маркер, если state/block нельзя записать.
+
+Проверяются generation, хэши всех state-файлов, checksum chain, permissions,
+symlinks и identity state-директории. Повреждение, удаление или откат
+отдельных файлов обнаруживаются. Полный откат **всех** state-файлов, включая
+`generation.log`, к старой внутренне согласованной копии без внешнего
+доверенного монотонного хранилища неотличим от нормального состояния. Это
+явное ограничение, а не заявляемая гарантия.
+
+Run ID регистрируется глобально до B2. Повторное использование того же run ID
+в другом out-dir отклоняется. Если запуск сорвался после регистрации, run ID
+остаётся израсходованным — это fail-closed.
+
+`run_in_progress.json` пишется до старта llama-cli и обновляется после Popen.
+При SIGKILL supervisor маркер остаётся; следующий запуск получает
+`unfinished_run_detected` и не стартует. Это не убивает уже осиротевший
+llama-cli, но не позволяет молча продолжить эксперименты. Очистка маркера
+происходит только после подтверждённого cleanup и успешной записи результата.
+
+Маркер хранит boot_id. Для маркера предыдущей загрузки следующий запуск
+получает `stale_run_in_progress` и также не стартует. Явное восстановление
+выполняется только через `scripts/recover_state.py` с `--current-boot-id`,
+`--confirm-no-processes` и отдельным действием; current-boot marker очистить
+нельзя. Аналогично `EMERGENCY_BLOCK` требует явного recovery и не снимается
+автоматически только из-за смены boot_id.
+
+Если результат содержит `next_runs_blocked_reason` (включая thermal/metrics
+cases), runner теперь пишет текущий state block и выставляет
+`requires_reboot=true`, а не оставляет поле информационным. Следующий запуск
+с другим out-dir также блокируется до reboot.
+
+Явное восстановление stale-состояния:
+
+```bash
+python3 -B scripts/recover_state.py \
+  --current-boot-id boot-... \
+  --clear-stale-progress \
+  --confirm-no-processes
+```
+
+Скрипт отказывается очищать marker текущего boot, marker без известного
+boot_id и состояние при живых PID. `EMERGENCY_BLOCK` восстанавливается
+отдельным `--clear-stale-emergency` с тем же подтверждением.
+
+Запуск отклоняется (`NOT RUN`), если marker/history отсутствуют, повреждены,
+имеют слишком открытые permissions, если block отсутствует при наличии history
+для текущего boot, или если checksum/boot/JSON не сходятся. После обычного
+reboot валидный block старого boot игнорируется, но history сохраняется.
+
+Lock берётся через `flock` на inode state-директории, а не на удаляемый
+`run.lock`. Поэтому удаление `run.lock` не позволяет второму runner-у получить
+параллельный execution path. `run.lock` остаётся диагностическим файлом.
+Замена самой state-директории/full-disk restore — остаточное ограничение
+локального владельца.
+
+## Tokenizer requirement
+
+Ручной `--prompt-tokens` не является доказательством длины prompt.
+`run_experiment.py` и `context_sweep.py` требуют:
+
+- `--tokenizer PATH`;
+- `--tokenizer-manifest PATH`.
+
+Manifest проверяет:
+
+- `schema_version`;
+- `model_id` и `model_revision`;
+- SHA-256 всех файлов модели;
+- `tokenizer_binary_sha256`;
+- `tokenizer_name` и `tokenizer_version`.
+
+`manifest.tokenizer_binary_sha256` — только декларация. Независимый anchor
+находится в `day26_tokenizer.TRUSTED_TOKENIZER_BINARY_SHA256` и закреплён за
+`llama-b13044/llama-tokenize` после повторной проверки SHA-256 и реального
+запуска на model A; он относится к самому `llama-tokenize`, не к runtime
+archive. Production token counting остаётся fail-closed для self-signed
+manifest, изменённого tokenizer и symlink. Anchor не устраняет TOCTOU между
+проверкой hash и exec (TOK-02). Тестовые fixture anchors передаются явно
+только в тестах.
+
+Native tokenizer contract:
+
+```text
+<llama-tokenize> -m <model.gguf> -f <prompt> --ids
+```
+
+Ожидается ровно один bracket-list ID в stdout; количество токенов равно длине
+списка. Пустой список, пустой stdout, лишние строки, некорректный формат,
+timeout и ненулевой exit code являются ошибкой. Модель проверяется по
+`expected_model_sha256` (model A); vocabulary Qwen2.5-1.5B берётся из самого
+GGUF. Совместимость tokenizer проверена реальным запуском `llama-tokenize` на
+Qwen2.5-1.5B Q4_K_M (английский и русский prompt, UTF-8). Qwen2.5-7B ещё не
+проверялась. При отсутствии/несовместимости tokenizer запуск запрещён:
+
+```text
+status = NOT RUN
+experiment_status = not_run
+stop_reason = tokenizer_...
+context_overflow_risk = true
+B2/B3 не создаются
+```
+
+`context_sweep.py` сохраняет фактический tokenizer name/version/hash, manifest
+SHA-256, model ID/revision и hashes файлов.
+
+Tokenizer subprocess запускается с отдельным allowlist environment
+(`PATH=/usr/bin:/bin:/usr/sbin:/sbin`, `LANG/LC_ALL=C`, `TZ=UTC`), без shell.
+stdout/stderr читаются отдельными bounded reader threads, каждый ограничен
+8 MiB; при превышении процесс немедленно завершается. Invalid UTF-8 stdout —
+ошибка, stderr декодируется с заменой для диагностики. Timeout сохраняется;
+stdout и stderr не смешиваются.
+`DYLD_*`, `LLAMA_*`, `GGML_*` и caller PATH не передаются.
+
+## Run identity
+
+Каждый допустимый `run_id` имеет фиксированную семантику в `RUN_SPECS`
+(`day26_core.py`): role, model, revision, quantization, `run_kind`,
+`context_size`, `prompt_id`, `prompt_sha256`, runtime provenance и model files.
+Эти значения являются trust constants, а не данными из result row.
+
+```text
+a_cold_short / a_warm_short : run-kind=short  prompt-id=short  context=4096
+a_medium                    : run-kind=medium prompt-id=medium context=4096
+a_long                      : run-kind=long   prompt-id=long   context=4096
+a_ctx_512..4096, a_ctx_8192 : run-kind=context prompt-id=context_sweep
+b_ctx_2048..8192            : run-kind=context prompt-id=context_sweep
+```
+
+Prompt SHA-256 закреплены в коде для bundled prompt files. Для context-run
+используется `benchmarks/prompts/medium.txt`. Несовпадение prompt file с
+закреплённым hash блокирует запуск до subprocess. `run_kind`, `context_size` и
+`prompt_id` проверяются на preflight, а затем повторно в validator/Gate/summary.
+
+## Context prerequisites
+
+Обязательная последовательность определяется **role, run_id и context size**.
+`--prompt-id` и `--run-kind` обязаны соответствовать `RUN_SPECS`; это
+проверяется на preflight до создания subprocess. Predecessor должен иметь
+reserve+seal в state registry и успешный terminal status.
+
+```text
+A: a_ctx_512 → a_ctx_1024 → a_ctx_2048 → a_ctx_4096 → a_ctx_8192
+B: b_ctx_2048 → b_ctx_4096 → b_ctx_8192
+```
+
+`--prompt-id manual --context-size 8192` не обходит проверку. Для 8192 нужен
+именно соответствующий run ID и успешный predecessor в том же boot, с той же
+моделью/revision, RSS ниже лимита, swap delta ≤512 MB и B3 restored. Повторный
+run ID отклоняется.
+
+## Environment and artifact identity
+
+llama-cli и monitor получают отдельные минимальные окружения с фиксированным
+`PATH`; `DYLD_*`, `LLAMA_*`, `GGML_*` и остальные переменные caller-а не
+передаются.
+
+Runner запоминает `device/inode/size/mtime` для model files, runtime, tokenizer,
+manifest, monitor script, prompt и B1. Перед стартом и после завершения
+проверяется, что артефакты не изменились; изменение переводит run в aborted и
+блокирует следующие запуски. Это обнаруживает замену, но не устраняет
+фундаментальный TOCTOU между проверкой и открытием файла самим llama.cpp.
+Полная защита потребовала бы immutable staging или передачи уже проверенных
+file descriptors; для split GGUF и внешнего runtime это отдельное ограничение.
+
+## Operational monitoring
+
+`run_experiment.py` запускает `monitor_macos.sh` с фиксированным окружением:
+
+```text
+PATH=/usr/bin:/bin:/usr/sbin:/sbin
+LANG=C
+LC_ALL=C
+TZ=UTC
+```
+
+Monitor использует абсолютные системные пути (`/bin/ps`, `/usr/sbin/sysctl`,
+`/bin/date`, `/usr/bin/sed`, `/usr/bin/tr`, `/bin/sleep`, `/usr/bin/dirname`).
+Fake `ps`/`sysctl` в PATH не влияет на production monitor. Runner передаёт
+ожидаемую identity процесса (`lstart`, owner, pgid), и monitor завершает работу
+с ошибкой при PID reuse/identity mismatch.
+
+Controller проверяет:
+
+- grace period для временно недоступной метрики;
+- freshness последней sample и timestamp;
+- RSS/swap/pressure thresholds;
+- отсутствие keepalive-зависания;
+- финальный drain всех samples после завершения llama-cli;
+- exit code monitor.
+
+Monitor failure, отсутствие последней валидной sample или violation перед
+завершением процесса всегда исключают success.
+
+## Cleanup и B3
+
+После остановки проверяются:
+
+- `stop_outcome["exited"]`;
+- остаток процессов группы llama-cli;
+- завершение monitor process group;
+- отсутствие дочерних процессов.
+
+B3 создаётся только при подтверждённом cleanup. При unconfirmed cleanup:
+
+```text
+status = aborted
+experiment_status = failed_aborted
+requires_reboot = true
+B3 не имитирует нормальный snapshot
+block state / emergency marker обязательны
+```
+
+Остановка: SIGINT → SIGTERM → SIGKILL с ожиданием.
+
+## Метрики и safety limits
+
+- A RSS < 4 GB;
+- B RSS < 9 GB;
+- B 8192: B4096 RSS < 8 GB;
+- B2 vs B1 swap delta ≤ 512 MB;
+- swap growth during run > 512 MB → stop;
+- free swap < 512 MB → stop;
+- B3 absolute swap delta ≤ 256 MB;
+- post-stop swap growth ≤ 64 MB / 5 s;
+- CLI prefill / server TTFT ≤ 30 s;
+- no response > 120 s;
+- `rss_peak_bytes` — `/usr/bin/time -l` для CLI;
+- `rss_peak_source="time -l"`, `rss_scope="cli_process"`;
+- raw swap B1/B2/B3 должны быть конечными и неотрицательными;
+- derived swap пересчитывается из raw.
+
+Пороги не ослаблены.
+
+## JSON Schema и результаты
+
+`config/measurement_schema.json` — полноценная JSON Schema:
+
+- `additionalProperties=false`;
+- все 74 поля в `required`;
+- type/nullable/enum/minimum/maximum;
+- nested `model_files` structure;
+- `allOf` cross-field условия для run_id ↔ model/revision/context/prompt/
+  experiment_type/model_files/model_file_sha256.
+
+Все Gate-функции (`gate_a`, `gate_a8192`, `gate_b`, `gate_b8192`) вызывают
+полный `validate_result_row` для каждой входной строки. Публичные Gate-функции
+не принимают synthetic registry: registry загружается из fixed state, а
+`passed=true` требует reserve+seal+publish и проверки result.json/runs.jsonl.
+Gate не может вернуть `passed=true`, если Python validator отвергает строку
+или публикация неполна. Дополнительные run IDs не принимаются как
+доказательство.
+
+`validate_result_row` дополнительно проверяет safety-инварианты:
+
+- completed/aborted run_id принадлежит фиксированному A/B набору;
+- model_id/revision/SHA-256 соответствуют роли;
+- context_size и prompt_id соответствуют стадии;
+- `model_files` точно совпадает с ожидаемыми именами/размерами/SHA-256,
+  а `model_file_sha256` совпадает с их объединением;
+- b2_id и b3_id различны, а все B2/B3 snapshot IDs уникальны в наборе;
+- completed success требует B3 restored;
+- CLI success не содержит server TTFT;
+- server/bench timing не смешивается с CLI;
+- raw swap неотрицателен, derived совпадает;
+- `comparison_valid` и `comparison_reason` согласованы;
+- timestamps парсятся как timezone-aware datetime и упорядочены;
+- `stop_reason`, `requires_reboot`, `experiment_status` согласованы.
+
+`append_jsonl` использует flock, fsync, отклоняет duplicate run_id, duplicate
+B2/B3 snapshot IDs (включая повторное использование ID между B2 и B3),
+b2_id==b3_id, partial и contradictory rows. `result.json` создаётся до append
+JSONL; успешная публикация дополнительно фиксируется registry-записью
+`publish`.
+
+Порядок публикации: результат формируется, затем создаётся registry seal с
+`row_fingerprint(result)`, затем `result.json`, затем строка `runs.jsonl`, и
+только после успешной проверки обоих файлов добавляется registry-запись
+`publish` с hashes. Gate/summary требуют `publish`; `recover_publish.py`
+позволяет явно завершить публикацию sealed-результата после сбоя, проверяя
+result.json/JSONL и не удаляя seal. `result.json` и `runs.jsonl` остаются двумя
+файлами; multi-file atomicity не заявлена.
+
+`summarize_results.py` использует тот же строгий validator. Extra run IDs,
+safety-invalid success, duplicate run IDs и противоречивые rows не входят в
+success count. B/B8192 rows не считаются success без успешных A/A8192
+prerequisites; incomplete A dataset инвалидирует зависимые B rows.
+
+## TTFT
+
+`measure_ttft.py`:
+
+- считает SHA-256 фактически отправленного prompt и сверяет с
+  `--prompt-sha256` до запроса;
+- разрешает только localhost;
+- имеет общий `--deadline-seconds`; SSE читается worker-потоком через очередь,
+  а consumer ждёт не дольше общего deadline. Один медленный recv/байт не
+  сбрасывает бюджет; watchdog дополнительно закрывает соединение. Slow-trickle
+  сервер с одним байтом каждые 0.4 s при deadline 1.0 s завершается около 1 s;
+- ограничивает размер одной SSE-строки (1 MiB) и общий объём потока (16 MiB);
+- не считает токеном пустой chunk/service event/`[DONE]`/malformed JSON;
+- timeout до первого токена, timeout после первого токена, stream limit и
+  connection failure имеют разные причины;
+- не выставляет success при потере обязательной части результата.
+
+## Запуск offline-проверок
+
+```bash
+cd ~/work/AICourse/gemini-task26
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -t . -v
+./demo.sh
+```
+
+`demo.sh` не запускает LLM. Он показывает context overflow, tokenizer NOT RUN,
+B2/B3, Gate A и comparison_valid.
+
+## Ограничения
+
+- Runtime и модели скачаны в `quarantine/`; `llama-tokenize` и ручной
+  `llama-cli` на Qwen2.5-1.5B проверены. Production runner с реальным runtime
+  ещё не запускался.
+- Qwen2.5-7B на этой машине (16 GB, высокий исходный swap) не загрузилась:
+  попытка остановлена из-за роста swap. Для 7B практически нужна машина с
+  большим объёмом RAM или меньшая квантизация.
+- `TRUSTED_RUNTIME_BINARY_SHA256` и `TRUSTED_MONITOR_SCRIPT_SHA256` в коде
+  пока `null`, production runner fail-closed.
+- `TRUSTED_TOKENIZER_BINARY_SHA256` закреплён за проверенным
+  `llama-b13044/llama-tokenize`; TOCTOU между проверкой hash и exec (TOK-02)
+  остаётся нерешённым.
+- `TRUSTED_PYTHON_SHA256` в wrapper пуст; production wrapper fail-closed до
+  подготовки проверенного интерпретатора.
+- `run_registry` защищает от ручной подмены JSONL в обычном workflow, но не
+  является криптографическим доказательством против владельца машины: он может
+  переписать registry и state вместе.
+- Полный rollback state (F-01), path replacement (F-02), orphan после SIGKILL
+  (F-03) и TOCTOU (F-08) остаются остаточными ограничениями. Для учебного
+  single-user запуска их нужно принять и документировать; после аварийного
+  завершения — reboot, ручная проверка процессов, `scripts/recover_state.py`
+  только для stale previous-boot markers.
+- Tokenizer manifest должен быть подготовлен и проверен отдельно.
+- State нужно инициализировать явно.
+- Полный откат всех state-файлов к старой согласованной копии неотличим без
+  внешнего доверенного монотонного хранилища.
+- SIGKILL supervisor оставляет `run_in_progress` и блокирует следующий запуск,
+  но не гарантирует уничтожение уже осиротевшего llama-cli.
+- TOCTOU между проверкой артефакта и его открытием runtime полностью не
+  устранён; identity-проверки лишь обнаруживают замену и переводят run в abort.
+- Локальный владелец машины может изменить код/state/trust anchor; абсолютной
+  tamper protection нет.
+- Intel CPU-only; 7B может быть медленной.
+- b13044 — prerelease.
+- Split GGUF B требует обе части.
+- Реальные результаты появятся только после отдельного разрешения, загрузки и
+  нового независимого аудита.
+
+===== FILE: RUNTIME_VERIFICATION.md =====
+
+# Runtime verification — llama.cpp b13044 (static)
+
+Status: **RUNTIME EXTRACTED — STATICALLY VERIFIED**
+
+Date: 2026-12-08. No runtime binary was executed.
+
+## Archive
+
+- Expected path in task text: `quarantine/llama-b13044-bin-macos-x64.tar.gz`
+- Actual acquired path: `quarantine/runtime/llama-b13044-bin-macos-x64.tar.gz`
+  (quarantine was not moved or modified)
+- Size: `12806044` bytes
+- SHA-256: `bef794b46fae583bc03850846665adabe8a7befb453497bfa077f4688c1b0dce`
+- Official release tag: `b13044`
+- Target commit: `d9fdc03b8f4b7848a272fe196297f2e7c38ff630`
+- Extraction root: `llama-b13044/`
+
+## Archive safety checks
+
+- Members: 57 total
+  - regular files: 40
+  - internal relative symlinks: 16
+  - directory: 1
+- All member paths are under `llama-b13044/`; no absolute paths, no `..`.
+- No hardlinks.
+- No FIFO/device/special members.
+- All 16 symlinks are relative targets within the same runtime directory; no
+  absolute or `..` targets; all targets exist.
+- All extracted regular-file bytes were compared with archive member bytes:
+  mismatch count `0`.
+- No pre-existing `llama-b13044/` was overwritten; extraction was into a new
+  directory.
+
+## Binaries
+
+| File | Size | Mode | Architecture | SHA-256 |
+|---|---:|---|---|---|
+| `llama-b13044/llama-tokenize` | 40704 | `-rwxr-xr-x` | Mach-O 64-bit executable x86_64 | `1df3bd475272f1bb7395ff103616f989fb66346f4a33c1bf39ff32d94799c9ea` |
+| `llama-b13044/llama-cli` | 20744 | `-rwxr-xr-x` | Mach-O 64-bit executable x86_64 | `66c7f7e380e4c197664512812544ef645255550fe0d053cb568acaadf990f9cc` |
+
+Mach headers:
+
+- `MH_MAGIC_64`, `X86_64`, `EXECUTE`, `PIE`;
+- `llama-tokenize` flags include `NOUNDEFS DYLDLINK TWOLEVEL BINDS_TO_WEAK PIE`;
+- `llama-cli` flags include `NOUNDEFS DYLDLINK TWOLEVEL PIE`.
+
+## Dependencies
+
+`llama-tokenize` and `llama-cli` use `@rpath` dependencies and
+`LC_RPATH @loader_path`. All `@rpath` dependencies were found in the extracted
+runtime directory:
+
+```text
+libllama-common.1.dylib
+libllama.1.dylib
+libggml.1.dylib
+libggml-cpu.1.dylib
+libggml-blas.1.dylib
+libggml-rpc.1.dylib
+libggml-base.1.dylib
+libllama-cli-impl.dylib
+libllama-server-impl.dylib
+libmtmd.1.dylib
+```
+
+System dependencies are `/usr/lib` and `/System/Library` frameworks. No missing
+`@rpath` dependency and no unexpected non-system dependency was found.
+All checked dynamic libraries are x86_64.
+
+## Models (quarantine unchanged)
+
+| File | Size | SHA-256 |
+|---|---:|---|
+| `quarantine/models/model_a/qwen2.5-1.5b-instruct-q4_k_m.gguf` | 1117320736 | `6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e` |
+| `quarantine/models/model_b/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf` | 3993201344 | `dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db` |
+| `quarantine/models/model_b/qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf` | 689872288 | `539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a` |
+
+The GGUF files were not loaded or executed during this static stage. A later,
+separately approved `llama-tokenize` run (no generation) confirmed tokenization
+of Qwen2.5-1.5B Q4_K_M for English and Russian UTF-8 prompts. Qwen2.5-7B remains
+runtime-unverified.
+
+## Trusted anchors
+
+At the time of the static extraction none were filled. A later, separately
+approved run pinned only the tokenizer anchor after a fresh on-disk SHA-256
+check and a real `llama-tokenize` run on model A:
+
+```text
+TRUSTED_RUNTIME_BINARY_SHA256   = None
+TRUSTED_MONITOR_SCRIPT_SHA256   = None
+TRUSTED_TOKENIZER_BINARY_SHA256 = 1df3bd475272f1bb7395ff103616f989fb66346f4a33c1bf39ff32d94799c9ea
+TRUSTED_PYTHON_SHA256           = ""
+```
+
+The archive SHA is not a substitute for the `llama-cli` or `llama-tokenize`
+binary SHA. The tokenizer was not declared trusted merely because it came from
+the verified archive; it was pinned only after a fresh hash check and a real
+run. The hash-check -> exec TOCTOU (TOK-02) remains open.
+
+## Limitations
+
+- A later stage staged the verified files by copy at
+  `runtime/llama-b13044-bin-macos-x64/`; `quarantine/` was not modified.
+- A later, separately approved stage ran `llama-tokenize` and a manual
+  `llama-cli` on Qwen2.5-1.5B. Results are in
+  `results/manual_qwen2.5-1.5b_2026-12-08/`.
+- Static dependency checks do not execute dynamic loading.
+- Production execution remains blocked: `TRUSTED_RUNTIME_BINARY_SHA256` and
+  `TRUSTED_MONITOR_SCRIPT_SHA256` are null, `TRUSTED_PYTHON_SHA256` is empty,
+  `runtime/bin/python3` is absent, and the production runner's `-no-cnv` flag
+  is rejected by this build's `llama-cli`.
+
+## Full SHA-256 list (regular files)
+
+```text
+13d9d54bd51e375047becd0cf496e621b935245d02b4328631b6f073c85f0171  llama-b13044/llama-batched-bench
+1df3bd475272f1bb7395ff103616f989fb66346f4a33c1bf39ff32d94799c9ea  llama-b13044/llama-tokenize
+1f97db2b4c2f37abd81af7dc72bf29546d964370dc8dec5cec6908c492cf453e  llama-b13044/llama-completion
+221d42bb44606b16e6f21c9b127846c9dbc17682bea59d900408c141778fdfe8  llama-b13044/llama-minicpmv-cli
+2d39ca027e68fa01379a993e25c913bfd450d6c5a1d744023351f292aa383d25  llama-b13044/llama-imatrix
+2dd59919ffb8e31342a3405a30944ff86b752733074bb7670b9f3366c8e93e19  llama-b13044/libllama-server-impl.dylib
+36c29ee2c24a825a4bd67da60fc31affc332000afc45877e2a58076855d1237a  llama-b13044/llama-fit-params
+3c5de3ca2b05fe0b9e9aab94e20755f6fc29b36f35eaa070a3eeffd6bf9517e8  llama-b13044/libllama-batched-bench-impl.dylib
+4ef4052377cbc71c25e4a2f660b5cf008e67920adce208b1ec2cd4a2db0320f2  llama-b13044/ggml-rpc-server
+51f33a3d2ad029658b99421984c0e79ea92cbdde17075a7a4441602a140ed103  llama-b13044/llama-mtmd-debug
+5b5c09434080a67cffa8e609635b4c96476719807ae4a696ce3651ff3e18eee8  llama-b13044/llama-bench
+5cd99b4fd8b97a375d7dae8848de0f7b31e15fafcfcfa3ff5a8940fa82c5e8db  llama-b13044/libllama-fit-params-impl.dylib
+66c7f7e380e4c197664512812544ef645255550fe0d053cb568acaadf990f9cc  llama-b13044/llama-cli
+6c9d2c234c8694e7c58ae09ee3cb4052ec31d6b94747e420f0ed1cf4930e3da2  llama-b13044/llama-quantize
+71e2f6f30fe00e13d62d2fb8a2983c2c9b16ab6b03512cf30a92cfd4e1b56cce  llama-b13044/libllama-perplexity-impl.dylib
+773fdb39c0b17df67cfd683d5c40527226e5b3a9809719e831887608d7ad2d74  llama-b13044/libllama-completion-impl.dylib
+83e211eeb61dc75f459b0e0f1b95af286ecf7eca054471201a71f341a6fd618c  llama-b13044/llama-server
+853ee4f15ffa017a30be2f32b9ddf52458b0e808884676df48cfb73efbd3f6ff  llama-b13044/llama-mtmd-cli
+876532c0ba9aeebee09aadfe09be6834241129ef38d38dc5a99ed59be64793b2  llama-b13044/llama-results
+8c8ea70c99e952bee3a87859da66989ac2c7f21a89813e34e08c68cb27c37756  llama-b13044/llama-perplexity
+8d1316d7f3e952e00eed1d2f78a68d7466d4b71523532732bb44e916152ba4b5  llama-b13044/libggml-rpc.1.2.0.dylib
+9244d222c8b8b9507a51290795db3344e3abfb24f80f943db3d50e076f5c44d2  llama-b13044/libmtmd.1.1.1.dylib
+94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d  llama-b13044/LICENSE
+971d620c6aa3a313f03fc6cc1ee1a13d001bc2f782a8d4683a7a94c00512575e  llama-b13044/llama-gguf-split
+a6388d28a255b03884c9c42faf886089e7243a0158949a4f5da2893ebb25574c  llama-b13044/llama-export-lora
+aca81e9a9432b9efbd746c424de72195a1e4b724d64610ca1f28901e61671f83  llama-b13044/llama-llava-cli
+ad848a0156845fd0b50e7817d2000f57c2af5faa7a1256706bf0abd39e22a9af  llama-b13044/libggml-cpu.1.2.0.dylib
+bc7ce4bacc60dbc323a651063d2aa6062aca53d9e950199b7a5b1ce7f61652e4  llama-b13044/libllama.1.1.1.dylib
+c2ab5c3afa3fb560a73f49327bef08bf13337fba1ab6c78d8a4df6ce3c819576  llama-b13044/libllama-cli-impl.dylib
+c403c492f6dcb4eaf03578e571c55890edefa4b6ff346b7704e334d722254d3a  llama-b13044/libllama-common.1.1.1.dylib
+c564ea8502588391b72970b3cb76c38c34a02afc1ec1303a8692e8db77e66e50  llama-b13044/libggml-blas.1.2.0.dylib
+c6cdcd5a9de9b5beb1753381c90f8ef864cc9eb7c3400d1de150888ebfc38f74  llama-b13044/libggml.1.2.0.dylib
+d77a0df925b43ad150cb76eb70621c81ac8a411c96a48a3b4b19b122e093c093  llama-b13044/libggml-base.1.2.0.dylib
+d9f350436671784bf529a4bc942fedca97dc0c968dd770bb515acc896298a3cc  llama-b13044/llama
+dd8f52fd05d8a13029e8b89ded439cf70ac1b66f36983c80b3947bcb5d33f593  llama-b13044/llama-cvector-generator
+e5db7699c8512bb54b5c90c575a0be382423bf90c320427d962ca0387abec4ea  llama-b13044/libllama-quantize-impl.dylib
+f0056e4e1a9e127c3a99cff00e96dcff7770a3914981069568a18a815c24c4f7  llama-b13044/llama-qwen2vl-cli
+f2bd215b83aa27cd73c1ed64d10b424d570fe27b252ee254fe271c728ccbe3ca  llama-b13044/llama-tts
+f3d77ac337aa944a5fc32e548c292bbeac39a63b8a77dfe9a876958284b014a9  llama-b13044/libllama-bench-impl.dylib
+fe7d3f4472ea84bbbb95672633576af07df0ea6f9b37a8b92c4e698a4df534ae  llama-b13044/llama-gemma3-cli
+```
+
+===== FILE: report.md =====
+
+# Manual Qwen2.5-1.5B run — 2026-12-08
+
+Status of the manual direct run: **LOCAL LLM RUN VERIFIED — QWEN2.5-1.5B**
+
+Production wrapper (`scripts/run_llama.sh` / `scripts/run_experiment.py`):
+**BLOCKED and not used**. It requires `TRUSTED_PYTHON_SHA256`, a trusted
+`runtime/bin/python3`, and non-null runtime/monitor anchors. None were filled or
+bypassed.
+
+## Preflight
+
+- `runtime/llama-b13044-bin-macos-x64/llama-cli`:
+  - SHA-256 `66c7f7e380e4c197664512812544ef645255550fe0d053cb568acaadf990f9cc`
+  - size `20 744` B, regular file, not a symlink
+  - Mach-O 64-bit executable x86_64
+  - `@rpath` dependencies all present in the staged runtime
+- Model A:
+  - `quarantine/models/model_a/qwen2.5-1.5b-instruct-q4_k_m.gguf`
+  - SHA-256 `6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e`
+  - size `1 117 320 736` B, regular file, not a symlink
+- Tokenizer anchor unchanged:
+  `1df3bd475272f1bb7395ff103616f989fb66346f4a33c1bf39ff32d94799c9ea`
+- `results/state` absent before the run.
+- Runtime was staged by copying the already verified `llama-b13044/` directory
+  to `runtime/llama-b13044-bin-macos-x64/`; quarantine was not modified.
+- CPU-only: build has no GPU backend, `-ngl 0` passed explicitly.
+- Safe settings: `-c 2048`, `-n 320`, `-t 4`, `-b 128`, `--temp 0`,
+  `--top-p 1.0`, `--seed 42`, 300 s wall-clock timeout.
+
+## Runtime command
+
+```text
+/usr/bin/time -l -o run_N.time.txt \
+  runtime/llama-b13044-bin-macos-x64/llama-cli \
+  -m quarantine/models/model_a/qwen2.5-1.5b-instruct-q4_k_m.gguf \
+  -f prompt_N.txt \
+  -n 320 -c 2048 -t 4 -b 128 \
+  --seed 42 --temp 0.0 --top-p 1.0 \
+  --no-display-prompt --single-turn --perf --show-timings -ngl 0
+```
+
+`-no-cnv` is rejected by this `llama-cli` build (`error: invalid argument:
+-no-cnv`); it belongs to `llama-completion`. `--single-turn` was used instead.
+The first attempt with `-no-cnv` is preserved under `attempts/`.
+
+## Prompts and answers
+
+### Run 1 — simple
+
+Prompt: `What is a local language model? Explain briefly.`
+
+Answer (`answer_1.txt`):
+
+> A local language model is a type of language model that is trained on a
+> specific language or dialect. It is a type of unsupervised learning model that
+> is trained on a large corpus of text in a particular language or dialect. The
+> model learns the patterns and structures of the language and can be used to
+> generate text in that language. Local language models are often used in natural
+> language processing tasks such as machine translation, speech recognition, and
+> text generation.
+
+Quality: factually weak. It confuses "local" with "language/dialect-specific".
+
+### Run 2 — technical
+
+Prompt: `Explain the difference between RAM and VRAM when running a local language model. Give three practical examples.`
+
+Answer (`answer_2.txt`) is in the file. It is coherent but contains a factual
+error: VRAM is called non-volatile. It also stops mid-sentence because it hit
+the 320-token limit.
+
+### Run 3 — more complex
+
+Prompt: `You are a QA engineer. Design a concise test strategy for a REST API that creates invoices. Include positive tests, negative tests, boundary cases, and data integrity checks. Explain why each category matters.`
+
+Answer (`answer_3.txt`) starts a structured test strategy with positive and
+negative tests, but is cut off mid-sentence at the 320-token limit before
+boundary cases and data-integrity checks.
+
+## Measurements
+
+| Run | Prompt tokens | Generated tokens | Prompt t/s | Gen t/s | Load time (derived) | Gen time (derived) | Wall time | Peak RSS | Exit |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 39 | ≈90 (proxy) | 83.9 | 30.3 | 2.09 s | 2.97 s | 5.53 s | 1.797 GiB | 0 |
+| 2 | 50 | 320 (hit `-n`) | 93.8 | 27.3 | 2.05 s | 11.72 s | 14.31 s | 1.798 GiB | 0 |
+| 3 | 69 | 320 (hit `-n`) | 77.3 | 28.2 | 1.84 s | 11.35 s | 14.08 s | 1.800 GiB | 0 |
+
+- Prompt tokens are exact for the ChatML prompt rendered from the GGUF chat
+  template and counted with the pinned `llama-tokenize`.
+- Runs 2 and 3 generated exactly 320 tokens because they hit `-n 320`.
+- Run 1 stopped before the limit. Its generated count is a re-tokenized proxy
+  (≈90); this `llama-cli` conversation mode does not print token counts.
+- Load time and generation time are derived from wall time and the t/s values
+  printed by `llama-cli`; they are not directly printed by this build.
+- Peak RSS is from `/usr/bin/time -l` (`maximum resident set size`), per
+  `llama-cli` process.
+- All final runs had empty stderr.
+
+## First run vs subsequent runs
+
+The first successful model load was the pilot run (same prompt 1, before
+`--perf/--show-timings`): wall `5.54 s`, peak RSS `1.928 GB`, generation
+`30.6 t/s`. The measured run 1 after it: wall `5.53 s`, peak RSS `1.929 GB`,
+generation `30.3 t/s`. There is no meaningful difference; the model file was
+already read by hashing/tokenizer checks, so a true cold-cache load was not
+measured.
+
+## RAM and system state
+
+- Peak `llama-cli` RSS: about `1.93 GB` (1.80 GiB), stable across runs.
+- Swap before/after was roughly `10.7–10.8 GB` used and did **not** grow during
+  the runs.
+- Existing system swap was already high before the experiment; no instability,
+  hang, or new pressure was observed. System-wide free memory was 62–73% by
+  `memory_pressure`.
+- No parallel model instances were run.
+
+## Warnings and errors
+
+- Final three runs: exit code 0, empty stderr.
+- `llama-cli` prints its banner and echoes the user message to stdout even with
+  `--no-display-prompt`; this is cosmetic.
+- `-no-cnv` is invalid for this `llama-cli` build.
+- `scripts/run_experiment.py` passes `-no-cnv` to `llama-cli`; it would be
+  rejected by this build. This is a production-runner incompatibility and was
+  not fixed here.
+- Detailed per-run token counts and load time are not printed by this
+  `llama-cli` conversation mode.
+
+## Tests
+
+```text
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -t .
+Ran 220 tests in 17.534s
+OK
+```
+
+`git diff --check` exit `0`.
+
+## Git, quarantine, anchors
+
+- `git status --short`: `?? gemini-task26/` only; no changes outside it.
+- Quarantine hashes unchanged; model A size still `1 117 320 736` B.
+- No `results/state`; no registry publication.
+- Anchors:
+  - `TRUSTED_TOKENIZER_BINARY_SHA256` unchanged and pinned;
+  - `TRUSTED_RUNTIME_BINARY_SHA256 = None`;
+  - `TRUSTED_MONITOR_SCRIPT_SHA256 = None`;
+  - `TRUSTED_PYTHON_SHA256 = ""`.
+- No commit or push.
+
+## Comfort assessment
+
+Qwen2.5-1.5B-Instruct Q4_K_M is usable on this Intel Mac with 4 threads:
+about 27–31 generated tokens/s, 77–94 prompt tokens/s, ~1.93 GB peak RSS, and
+no swap growth. Short answers take ~5.5 s including load; a full 320-token
+answer takes ~14 s. This is comfortable for interactive local use and small
+experiments, but the answer quality is limited: factual errors appear and
+structured answers need more than 320 tokens.
+
+## Limitations / readiness
+
+- Manual direct run only; not a production experiment and not published.
+- Production runner remains blocked by missing anchors, missing
+  `runtime/bin/python3`, and the `-no-cnv` incompatibility.
+- No Qwen2.5-7B run and no context sweep.
+- TOK-02/TOK-03, A-01/A-03, F-03/F-08 and other findings remain open.
+- Next step (7B or context-boundary experiments) needs separate approval.
+
+===== FILE: report.md =====
+
+# Qwen2.5-7B memory-boundary check — 2026-12-08
+
+Status: **7B MEMORY BOUNDARY EXCEEDED — NOT SAFELY LOADED**
+
+The model was **not** successfully loaded. The single approved attempt was
+stopped by the safety controller after 3.15 s because swap was actively growing.
+No retry was made and no protective limit was relaxed.
+
+## Preflight
+
+- `runtime/llama-b13044-bin-macos-x64/llama-cli`
+  - SHA-256 `66c7f7e380e4c197664512812544ef645255550fe0d053cb568acaadf990f9cc`
+  - regular file, not a symlink, Mach-O 64-bit x86_64
+- Model B part 1:
+  - `quarantine/models/model_b/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf`
+  - SHA-256 `dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db`
+  - size `3 993 201 344` B
+- Model B part 2:
+  - `quarantine/models/model_b/qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf`
+  - SHA-256 `539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a`
+  - size `689 872 288` B
+- Total model size: `4 683 073 632` B.
+- Split GGUF metadata:
+  - part 1: `split.count = 2`, `split.no = 0`, `split.tensors.count = 339`
+  - part 2: `split.count = 2`, `split.no = 1`, `split.tensors.count = 339`
+  - tensor counts: 280 + 59 = 339; split structure is consistent.
+- Runtime and both model parts are regular files; no symlinks.
+- No other `llama-cli`/`llama-server`/`llama-tokenize` process was running.
+- Production runner was not used and remains BLOCKED.
+
+## Memory state before the run
+
+Preflight state (before reading the 4.6 GB model for hashing):
+
+```text
+swap total = 11 264 MB, used = 10 245 MB, free = 1 019 MB
+pressure level = 1 (normal)
+system-wide free = 56%
+```
+
+Immediately before `llama-cli` started, after the two model parts had been read
+for SHA-256 verification:
+
+```text
+swap total = 14 336 MB, used = 12 634.75 MB, free = 1 701.25 MB
+pressure level = 1
+free pages = 201 465 (~787 MB)
+active pages = 1 305 136 (~4.98 GB)
+inactive pages = 1 507 273 (~5.75 GB)
+wired pages = 955 657 (~3.65 GB)
+```
+
+The system had already expanded swap from 11 GB to 14 GB before the model
+started. Reading the 4.6 GB of model data for hashing was enough to push the
+machine into a tighter memory state. This means the run did **not** start from a
+clean/cold memory state, and the existing swap was not treated as free memory.
+
+## Run settings
+
+```text
+-m part1 (llama.cpp auto-loads part2)
+-f prompt_1.txt
+-n 64
+-c 1024
+-t 4
+-b 64
+--seed 42 --temp 0.0 --top-p 1.0
+--no-display-prompt --single-turn --perf --show-timings
+-ngl 0
+timeout 300 s
+```
+
+`-no-cnv` was not passed; it is rejected by this `llama-cli` build.
+
+## Result
+
+- stdout: only `Loading model...` spinner; no model answer.
+- stderr: empty.
+- exit code: `-9` (SIGKILL by the safety controller).
+- wall time before abort: `3.15 s`.
+- stop reason: `swap_growth`.
+- swap before: `12 634.75 MB` used, `1 701.25 MB` free.
+- swap at abort: `13 270.50 MB` used, `1 065.50 MB` free.
+- swap growth during the attempt: **+635.75 MB**.
+- peak RSS: **not measured**; `/usr/bin/time -l` was killed before writing its
+  output, so no maximum RSS value is available.
+- model load: **not completed**.
+- prompt/generated tokens and tokens/sec: **N/A** — generation never started.
+
+## Memory timeline during the attempt
+
+Question: Based on the project documentation above, summarize the main safety, verification, and memory constraints, and list the unresolved risks. Answer concisely in at most 128 tokens.

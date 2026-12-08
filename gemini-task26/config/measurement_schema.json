@@ -1,0 +1,1638 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "day26-measurement-v4",
+  "title": "Day26 result row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "experiment_type",
+    "run_kind",
+    "status",
+    "experiment_status",
+    "stop_reason",
+    "requires_reboot",
+    "next_runs_blocked_reason",
+    "model_id",
+    "model_revision",
+    "model_file_sha256",
+    "model_files",
+    "model_quantization",
+    "runtime_name",
+    "runtime_version",
+    "runtime_build",
+    "runtime_commit",
+    "prompt_id",
+    "prompt_sha256",
+    "context_size",
+    "prompt_tokens_actual",
+    "output_tokens_target",
+    "output_tokens_actual",
+    "reserve_tokens",
+    "context_overflow_risk",
+    "threads",
+    "batch_size",
+    "seed",
+    "temperature",
+    "top_p",
+    "load_time_s",
+    "cli_prompt_eval_ms",
+    "server_ttft_ms",
+    "prompt_eval_time_s",
+    "prompt_tokens_per_sec",
+    "generation_time_s",
+    "generation_tokens_per_sec",
+    "total_time_s",
+    "rss_peak_bytes",
+    "rss_peak_source",
+    "rss_scope",
+    "server_rss_operational_bytes",
+    "server_process_rss_peak_bytes",
+    "operational_rss_limit_exceeded",
+    "limit_exceeded",
+    "b1_boot_id",
+    "b2_boot_id",
+    "b3_boot_id",
+    "b1_id",
+    "b2_id",
+    "b3_id",
+    "b2_run_id",
+    "b3_run_id",
+    "b1_timestamp",
+    "b2_timestamp",
+    "run_started_at",
+    "run_finished_at",
+    "b3_timestamp",
+    "b1_swap_used_mb",
+    "b2_swap_used_mb",
+    "b3_swap_used_mb",
+    "b2_swap_delta_mb",
+    "b3_swap_delta_mb",
+    "b3_swap_abs_delta_mb",
+    "swap_free_mb",
+    "memory_pressure",
+    "thermal_state",
+    "thermal_throttled",
+    "b3_status",
+    "b3_restored",
+    "llm_processes_remaining",
+    "comparison_valid",
+    "comparison_reason",
+    "notes"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "experiment_type": {
+      "type": "string",
+      "enum": [
+        "cli",
+        "bench",
+        "server",
+        "server_lifecycle"
+      ]
+    },
+    "run_kind": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "aborted",
+        "NOT RUN"
+      ]
+    },
+    "experiment_status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "failed_limit_exceeded",
+        "failed_aborted",
+        "failed_rss_unconfirmed",
+        "not_run"
+      ]
+    },
+    "stop_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "requires_reboot": {
+      "type": "boolean"
+    },
+    "next_runs_blocked_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_file_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model_files": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "size_bytes",
+          "sha256"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "model_quantization": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runtime_name": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runtime_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runtime_build": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "runtime_commit": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prompt_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prompt_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "context_size": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "prompt_tokens_actual": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "output_tokens_target": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "output_tokens_actual": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "reserve_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "context_overflow_risk": {
+      "type": "boolean"
+    },
+    "threads": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "batch_size": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "seed": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "temperature": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "top_p": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "load_time_s": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "cli_prompt_eval_ms": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "server_ttft_ms": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "prompt_eval_time_s": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "prompt_tokens_per_sec": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "generation_time_s": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "generation_tokens_per_sec": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "total_time_s": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "rss_peak_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "rss_peak_source": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "time -l",
+        null
+      ]
+    },
+    "rss_scope": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "cli_process",
+        "server_operational",
+        "server_single_request_lifecycle",
+        "not_applicable",
+        null
+      ]
+    },
+    "server_rss_operational_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "server_process_rss_peak_bytes": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "operational_rss_limit_exceeded": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "limit_exceeded": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "b1_boot_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "b2_boot_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "b3_boot_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "b1_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^b1_[A-Za-z0-9_.:-]+$"
+    },
+    "b2_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "b3_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "b2_run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "b3_run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "b1_timestamp": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "b2_timestamp": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "run_started_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "run_finished_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "b3_timestamp": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "b1_swap_used_mb": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "b2_swap_used_mb": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "b3_swap_used_mb": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "b2_swap_delta_mb": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "b3_swap_delta_mb": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "b3_swap_abs_delta_mb": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "swap_free_mb": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "memory_pressure": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "normal",
+        "warning",
+        "critical",
+        "ok",
+        "green",
+        "fair",
+        "unavailable",
+        null
+      ]
+    },
+    "thermal_state": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "normal",
+        "throttled",
+        "unavailable",
+        null
+      ]
+    },
+    "thermal_throttled": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "b3_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "restored",
+        "not_restored",
+        "unavailable",
+        null
+      ]
+    },
+    "b3_restored": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "llm_processes_remaining": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "comparison_valid": {
+      "type": "boolean"
+    },
+    "comparison_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "completed",
+              "aborted"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "run_id": {
+            "enum": [
+              "a_cold_short",
+              "a_warm_short",
+              "a_medium",
+              "a_long",
+              "a_ctx_512",
+              "a_ctx_1024",
+              "a_ctx_2048",
+              "a_ctx_4096",
+              "a_ctx_8192",
+              "b_ctx_2048",
+              "b_ctx_4096",
+              "b_ctx_8192"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "run_id": {
+                "const": "a_cold_short"
+              }
+            },
+            "required": [
+              "run_id"
+            ]
+          },
+          {
+            "properties": {
+              "status": {
+                "enum": [
+                  "completed",
+                  "aborted"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "model_id": {
+            "const": "qwen2.5-1.5b-q4_k_m"
+          },
+          "model_revision": {
+            "const": "dd26da440ef0330c47919d1ecae0966d24022222"
+          },
+          "model_file_sha256": {
+            "const": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+          },
+          "model_files": {
+            "const": [
+              {
+                "name": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+                "size_bytes": 1117320736,
+                "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+              }
+            ]
+          },
+          "model_quantization": {
+            "const": "Q4_K_M"
+          },
+          "experiment_type": {
+            "const": "cli"
+          },
+          "run_kind": {
+            "const": "short"
+          },
+          "context_size": {
+            "const": 4096
+          },
+          "prompt_id": {
+            "const": "short"
+          },
+          "prompt_sha256": {
+            "const": "cd7957a4c6478160a3a35e9962d1aa692d8eaae2d55741be7d9754a0d83d3364"
+          },
+          "runtime_name": {
+            "const": "llama.cpp"
+          },
+          "runtime_version": {
+            "const": "b13044"
+          },
+          "runtime_build": {
+            "const": "llama-b13044-bin-macos-x64"
+          },
+          "runtime_commit": {
+            "const": "d9fdc03b8f4b7848a272fe196297f2e7c38ff630"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "run_id": {
+                "const": "a_warm_short"
+              }
+            },
+            "required": [
+              "run_id"
+            ]
+          },
+          {
+            "properties": {
+              "status": {
+                "enum": [
+                  "completed",
+                  "aborted"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "model_id": {
+            "const": "qwen2.5-1.5b-q4_k_m"
+          },
+          "model_revision": {
+            "const": "dd26da440ef0330c47919d1ecae0966d24022222"
+          },
+          "model_file_sha256": {
+            "const": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+          },
+          "model_files": {
+            "const": [
+              {
+                "name": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+                "size_bytes": 1117320736,
+                "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+              }
+            ]
+          },
+          "model_quantization": {
+            "const": "Q4_K_M"
+          },
+          "experiment_type": {
+            "const": "cli"
+          },
+          "run_kind": {
+            "const": "short"
+          },
+          "context_size": {
+            "const": 4096
+          },
+          "prompt_id": {
+            "const": "short"
+          },
+          "prompt_sha256": {
+            "const": "cd7957a4c6478160a3a35e9962d1aa692d8eaae2d55741be7d9754a0d83d3364"
+          },
+          "runtime_name": {
+            "const": "llama.cpp"
+          },
+          "runtime_version": {
+            "const": "b13044"
+          },
+          "runtime_build": {
+            "const": "llama-b13044-bin-macos-x64"
+          },
+          "runtime_commit": {
+            "const": "d9fdc03b8f4b7848a272fe196297f2e7c38ff630"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "run_id": {
+                "const": "a_medium"
+              }
+            },
+            "required": [
+              "run_id"
+            ]
+          },
+          {
+            "properties": {
+              "status": {
+                "enum": [
+                  "completed",
+                  "aborted"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "model_id": {
+            "const": "qwen2.5-1.5b-q4_k_m"
+          },
+          "model_revision": {
+            "const": "dd26da440ef0330c47919d1ecae0966d24022222"
+          },
+          "model_file_sha256": {
+            "const": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+          },
+          "model_files": {
+            "const": [
+              {
+                "name": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+                "size_bytes": 1117320736,
+                "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+              }
+            ]
+          },
+          "model_quantization": {
+            "const": "Q4_K_M"
+          },
+          "experiment_type": {
+            "const": "cli"
+          },
+          "run_kind": {
+            "const": "medium"
+          },
+          "context_size": {
+            "const": 4096
+          },
+          "prompt_id": {
+            "const": "medium"
+          },
+          "prompt_sha256": {
+            "const": "624e5cbf2f4472c79c66de898a56260200780c72561625c57635bcc771335dcc"
+          },
+          "runtime_name": {
+            "const": "llama.cpp"
+          },
+          "runtime_version": {
+            "const": "b13044"
+          },
+          "runtime_build": {
+            "const": "llama-b13044-bin-macos-x64"
+          },
+          "runtime_commit": {
+            "const": "d9fdc03b8f4b7848a272fe196297f2e7c38ff630"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "run_id": {
+                "const": "a_long"
+              }
+            },
+            "required": [
+              "run_id"
+            ]
+          },
+          {
+            "properties": {
+              "status": {
+                "enum": [
+                  "completed",
+                  "aborted"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "model_id": {
+            "const": "qwen2.5-1.5b-q4_k_m"
+          },
+          "model_revision": {
+            "const": "dd26da440ef0330c47919d1ecae0966d24022222"
+          },
+          "model_file_sha256": {
+            "const": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+          },
+          "model_files": {
+            "const": [
+              {
+                "name": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+                "size_bytes": 1117320736,
+                "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+              }
+            ]
+          },
+          "model_quantization": {
+            "const": "Q4_K_M"
+          },
+          "experiment_type": {
+            "const": "cli"
+          },
+          "run_kind": {
+            "const": "long"
+          },
+          "context_size": {
+            "const": 4096
+          },
+          "prompt_id": {
+            "const": "long"
+          },
+          "prompt_sha256": {
+            "const": "8d6f9b82ec86d6b9530e129ce9f6c2c488ec0e50dc064dfc2048d5bdd580fba8"
+          },
+          "runtime_name": {
+            "const": "llama.cpp"
+          },
+          "runtime_version": {
+            "const": "b13044"
+          },
+          "runtime_build": {
+            "const": "llama-b13044-bin-macos-x64"
+          },
+          "runtime_commit": {
+            "const": "d9fdc03b8f4b7848a272fe196297f2e7c38ff630"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "run_id": {
+                "const": "a_ctx_512"
+              }
+            },
+            "required": [
+              "run_id"
+            ]
+          },
+          {
+            "properties": {
+              "status": {
+                "enum": [
+                  "completed",
+                  "aborted"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "model_id": {
+            "const": "qwen2.5-1.5b-q4_k_m"
+          },
+          "model_revision": {
+            "const": "dd26da440ef0330c47919d1ecae0966d24022222"
+          },
+          "model_file_sha256": {
+            "const": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+          },
+          "model_files": {
+            "const": [
+              {
+                "name": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+                "size_bytes": 1117320736,
+                "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+              }
+            ]
+          },
+          "model_quantization": {
+            "const": "Q4_K_M"
+          },
+          "experiment_type": {
+            "const": "cli"
+          },
+          "run_kind": {
+            "const": "context"
+          },
+          "context_size": {
+            "const": 512
+          },
+          "prompt_id": {
+            "const": "context_sweep"
+          },
+          "prompt_sha256": {
+            "const": "624e5cbf2f4472c79c66de898a56260200780c72561625c57635bcc771335dcc"
+          },
+          "runtime_name": {
+            "const": "llama.cpp"
+          },
+          "runtime_version": {
+            "const": "b13044"
+          },
+          "runtime_build": {
+            "const": "llama-b13044-bin-macos-x64"
+          },
+          "runtime_commit": {
+            "const": "d9fdc03b8f4b7848a272fe196297f2e7c38ff630"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "run_id": {
+                "const": "a_ctx_1024"
+              }
+            },
+            "required": [
+              "run_id"
+            ]
+          },
+          {
+            "properties": {
+              "status": {
+                "enum": [
+                  "completed",
+                  "aborted"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "model_id": {
+            "const": "qwen2.5-1.5b-q4_k_m"
+          },
+          "model_revision": {
+            "const": "dd26da440ef0330c47919d1ecae0966d24022222"
+          },
+          "model_file_sha256": {
+            "const": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+          },
+          "model_files": {
+            "const": [
+              {
+                "name": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+                "size_bytes": 1117320736,
+                "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+              }
+            ]
+          },
+          "model_quantization": {
+            "const": "Q4_K_M"
+          },
+          "experiment_type": {
+            "const": "cli"
+          },
+          "run_kind": {
+            "const": "context"
+          },
+          "context_size": {
+            "const": 1024
+          },
+          "prompt_id": {
+            "const": "context_sweep"
+          },
+          "prompt_sha256": {
+            "const": "624e5cbf2f4472c79c66de898a56260200780c72561625c57635bcc771335dcc"
+          },
+          "runtime_name": {
+            "const": "llama.cpp"
+          },
+          "runtime_version": {
+            "const": "b13044"
+          },
+          "runtime_build": {
+            "const": "llama-b13044-bin-macos-x64"
+          },
+          "runtime_commit": {
+            "const": "d9fdc03b8f4b7848a272fe196297f2e7c38ff630"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "run_id": {
+                "const": "a_ctx_2048"
+              }
+            },
+            "required": [
+              "run_id"
+            ]
+          },
+          {
+            "properties": {
+              "status": {
+                "enum": [
+                  "completed",
+                  "aborted"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "model_id": {
+            "const": "qwen2.5-1.5b-q4_k_m"
+          },
+          "model_revision": {
+            "const": "dd26da440ef0330c47919d1ecae0966d24022222"
+          },
+          "model_file_sha256": {
+            "const": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+          },
+          "model_files": {
+            "const": [
+              {
+                "name": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+                "size_bytes": 1117320736,
+                "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+              }
+            ]
+          },
+          "model_quantization": {
+            "const": "Q4_K_M"
+          },
+          "experiment_type": {
+            "const": "cli"
+          },
+          "run_kind": {
+            "const": "context"
+          },
+          "context_size": {
+            "const": 2048
+          },
+          "prompt_id": {
+            "const": "context_sweep"
+          },
+          "prompt_sha256": {
+            "const": "624e5cbf2f4472c79c66de898a56260200780c72561625c57635bcc771335dcc"
+          },
+          "runtime_name": {
+            "const": "llama.cpp"
+          },
+          "runtime_version": {
+            "const": "b13044"
+          },
+          "runtime_build": {
+            "const": "llama-b13044-bin-macos-x64"
+          },
+          "runtime_commit": {
+            "const": "d9fdc03b8f4b7848a272fe196297f2e7c38ff630"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "run_id": {
+                "const": "a_ctx_4096"
+              }
+            },
+            "required": [
+              "run_id"
+            ]
+          },
+          {
+            "properties": {
+              "status": {
+                "enum": [
+                  "completed",
+                  "aborted"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "model_id": {
+            "const": "qwen2.5-1.5b-q4_k_m"
+          },
+          "model_revision": {
+            "const": "dd26da440ef0330c47919d1ecae0966d24022222"
+          },
+          "model_file_sha256": {
+            "const": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+          },
+          "model_files": {
+            "const": [
+              {
+                "name": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+                "size_bytes": 1117320736,
+                "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+              }
+            ]
+          },
+          "model_quantization": {
+            "const": "Q4_K_M"
+          },
+          "experiment_type": {
+            "const": "cli"
+          },
+          "run_kind": {
+            "const": "context"
+          },
+          "context_size": {
+            "const": 4096
+          },
+          "prompt_id": {
+            "const": "context_sweep"
+          },
+          "prompt_sha256": {
+            "const": "624e5cbf2f4472c79c66de898a56260200780c72561625c57635bcc771335dcc"
+          },
+          "runtime_name": {
+            "const": "llama.cpp"
+          },
+          "runtime_version": {
+            "const": "b13044"
+          },
+          "runtime_build": {
+            "const": "llama-b13044-bin-macos-x64"
+          },
+          "runtime_commit": {
+            "const": "d9fdc03b8f4b7848a272fe196297f2e7c38ff630"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "run_id": {
+                "const": "a_ctx_8192"
+              }
+            },
+            "required": [
+              "run_id"
+            ]
+          },
+          {
+            "properties": {
+              "status": {
+                "enum": [
+                  "completed",
+                  "aborted"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "model_id": {
+            "const": "qwen2.5-1.5b-q4_k_m"
+          },
+          "model_revision": {
+            "const": "dd26da440ef0330c47919d1ecae0966d24022222"
+          },
+          "model_file_sha256": {
+            "const": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+          },
+          "model_files": {
+            "const": [
+              {
+                "name": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+                "size_bytes": 1117320736,
+                "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+              }
+            ]
+          },
+          "model_quantization": {
+            "const": "Q4_K_M"
+          },
+          "experiment_type": {
+            "const": "cli"
+          },
+          "run_kind": {
+            "const": "context"
+          },
+          "context_size": {
+            "const": 8192
+          },
+          "prompt_id": {
+            "const": "context_sweep"
+          },
+          "prompt_sha256": {
+            "const": "624e5cbf2f4472c79c66de898a56260200780c72561625c57635bcc771335dcc"
+          },
+          "runtime_name": {
+            "const": "llama.cpp"
+          },
+          "runtime_version": {
+            "const": "b13044"
+          },
+          "runtime_build": {
+            "const": "llama-b13044-bin-macos-x64"
+          },
+          "runtime_commit": {
+            "const": "d9fdc03b8f4b7848a272fe196297f2e7c38ff630"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "run_id": {
+                "const": "b_ctx_2048"
+              }
+            },
+            "required": [
+              "run_id"
+            ]
+          },
+          {
+            "properties": {
+              "status": {
+                "enum": [
+                  "completed",
+                  "aborted"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "model_id": {
+            "const": "qwen2.5-7b-q4_k_m"
+          },
+          "model_revision": {
+            "const": "293ca9a10157b0e5fc5cb32af8b636a88bede891"
+          },
+          "model_file_sha256": {
+            "const": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db;539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+          },
+          "model_files": {
+            "const": [
+              {
+                "name": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+                "size_bytes": 3993201344,
+                "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db"
+              },
+              {
+                "name": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+                "size_bytes": 689872288,
+                "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+              }
+            ]
+          },
+          "model_quantization": {
+            "const": "Q4_K_M"
+          },
+          "experiment_type": {
+            "const": "cli"
+          },
+          "run_kind": {
+            "const": "context"
+          },
+          "context_size": {
+            "const": 2048
+          },
+          "prompt_id": {
+            "const": "context_sweep"
+          },
+          "prompt_sha256": {
+            "const": "624e5cbf2f4472c79c66de898a56260200780c72561625c57635bcc771335dcc"
+          },
+          "runtime_name": {
+            "const": "llama.cpp"
+          },
+          "runtime_version": {
+            "const": "b13044"
+          },
+          "runtime_build": {
+            "const": "llama-b13044-bin-macos-x64"
+          },
+          "runtime_commit": {
+            "const": "d9fdc03b8f4b7848a272fe196297f2e7c38ff630"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "run_id": {
+                "const": "b_ctx_4096"
+              }
+            },
+            "required": [
+              "run_id"
+            ]
+          },
+          {
+            "properties": {
+              "status": {
+                "enum": [
+                  "completed",
+                  "aborted"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "model_id": {
+            "const": "qwen2.5-7b-q4_k_m"
+          },
+          "model_revision": {
+            "const": "293ca9a10157b0e5fc5cb32af8b636a88bede891"
+          },
+          "model_file_sha256": {
+            "const": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db;539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+          },
+          "model_files": {
+            "const": [
+              {
+                "name": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+                "size_bytes": 3993201344,
+                "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db"
+              },
+              {
+                "name": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+                "size_bytes": 689872288,
+                "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+              }
+            ]
+          },
+          "model_quantization": {
+            "const": "Q4_K_M"
+          },
+          "experiment_type": {
+            "const": "cli"
+          },
+          "run_kind": {
+            "const": "context"
+          },
+          "context_size": {
+            "const": 4096
+          },
+          "prompt_id": {
+            "const": "context_sweep"
+          },
+          "prompt_sha256": {
+            "const": "624e5cbf2f4472c79c66de898a56260200780c72561625c57635bcc771335dcc"
+          },
+          "runtime_name": {
+            "const": "llama.cpp"
+          },
+          "runtime_version": {
+            "const": "b13044"
+          },
+          "runtime_build": {
+            "const": "llama-b13044-bin-macos-x64"
+          },
+          "runtime_commit": {
+            "const": "d9fdc03b8f4b7848a272fe196297f2e7c38ff630"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "run_id": {
+                "const": "b_ctx_8192"
+              }
+            },
+            "required": [
+              "run_id"
+            ]
+          },
+          {
+            "properties": {
+              "status": {
+                "enum": [
+                  "completed",
+                  "aborted"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "model_id": {
+            "const": "qwen2.5-7b-q4_k_m"
+          },
+          "model_revision": {
+            "const": "293ca9a10157b0e5fc5cb32af8b636a88bede891"
+          },
+          "model_file_sha256": {
+            "const": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db;539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+          },
+          "model_files": {
+            "const": [
+              {
+                "name": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+                "size_bytes": 3993201344,
+                "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db"
+              },
+              {
+                "name": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+                "size_bytes": 689872288,
+                "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+              }
+            ]
+          },
+          "model_quantization": {
+            "const": "Q4_K_M"
+          },
+          "experiment_type": {
+            "const": "cli"
+          },
+          "run_kind": {
+            "const": "context"
+          },
+          "context_size": {
+            "const": 8192
+          },
+          "prompt_id": {
+            "const": "context_sweep"
+          },
+          "prompt_sha256": {
+            "const": "624e5cbf2f4472c79c66de898a56260200780c72561625c57635bcc771335dcc"
+          },
+          "runtime_name": {
+            "const": "llama.cpp"
+          },
+          "runtime_version": {
+            "const": "b13044"
+          },
+          "runtime_build": {
+            "const": "llama-b13044-bin-macos-x64"
+          },
+          "runtime_commit": {
+            "const": "d9fdc03b8f4b7848a272fe196297f2e7c38ff630"
+          }
+        }
+      }
+    }
+  ],
+  "x-day26-null-policy": "missing and not-applicable values are null, never zero",
+  "x-day26-cross-field-note": "JSON Schema covers run_id, model identity, quantization, runtime provenance, context, prompt, run_kind and model_files. Python validate_result_row additionally checks status consistency, B3, comparison fields, timestamps, snapshot relationships, snapshot uniqueness, derived metrics and registry-independent run identity. Gate and summary apply the same Python validator plus cross-row Gate checks. JSON Schema alone does not enforce those additional invariants."
+}

@@ -1,0 +1,266 @@
+You are reviewing the following local AI project documentation. Read the material carefully and answer the question at the end.
+
+===== FILE: README.md =====
+
+# День 26. Локальная LLM и бюджет железа
+
+Проект содержит **инфраструктуру** для будущих offline-экспериментов с
+llama.cpp на Intel Mac: конфигурацию моделей, строгую схему результатов,
+safety gates, guarded runner, fail-closed state, operational monitoring,
+tokenizer binding и offline-тесты.
+
+## Важно
+
+- Runtime archive и модели находятся в `quarantine/`; runtime статически
+  распакован в `llama-b13044/`, ожидаемый production path подготовлен копией в
+  `runtime/llama-b13044-bin-macos-x64/` (см. `RUNTIME_VERIFICATION.md`).
+- `llama-tokenize` реально запущен на Qwen2.5-1.5B и проверен (tokenizer anchor
+  закреплён). `llama-cli` реально запущен вручную на Qwen2.5-1.5B для трёх
+  тестовых prompt; результаты: `results/manual_qwen2.5-1.5b_2026-12-08/`.
+- Qwen2.5-7B проверена только на границу памяти: единственная попытка
+  остановлена после 3.15 s из-за роста swap; модель не загрузилась.
+  Результаты: `results/manual_qwen2.5-7b_2026-12-08/`.
+- `llama-server`, `llama-bench` и context sweep не запускались.
+- Ollama и LM Studio не устанавливались.
+- Тесты, demo и проверки не запускают LLM и не обращаются к сети.
+- `scripts/run_experiment.py` реализован, но **не запускался с реальным runtime**:
+  production wrapper остаётся fail-closed из-за незаполненных anchors и
+  отсутствующего `runtime/bin/python3`, а его флаг `-no-cnv` не принимается
+  `llama-cli` b13044.
+- Проект **пока не готов к реальному запуску** до нового независимого
+  read-only аудита.
+- Реальный запуск требует `--allow-model-run`, инициализированного state,
+  одобренного SHA-256 runtime-бинарника, tokenizer manifest и всех preflight
+  проверок.
+
+## Запуск guarded entry point
+
+`run_llama.sh` не использует caller PATH. Абсолютный путь скрипта сначала
+превращается в physical absolute path, `CDPATH` нейтрализуется до любых `cd`,
+а каталог проекта вычисляется только из этого пути. Wrapper отказывается
+запускаться через symlink, отвергает symlink для `runtime`, `runtime/bin`,
+`runtime/bin/python3` и runner, требует regular file, ownership текущего
+пользователя и executable bit. Дополнительно wrapper содержит single-user
+pins `TRUSTED_PYTHON_SHA256` и `TRUSTED_RUNNER_SHA256`: fake runner или fake
+interpreter с правильным owner больше не принимается. Runner передаётся
+интерпретатору через stdin; интерпретатор хеширует именно прочитанные байты и
+только затем компилирует/исполняет их, поэтому замена runner после открытия
+файла не меняет исполняемые байты. `TRUSTED_PYTHON_SHA256` остаётся пустым:
+TOCTOU между hash-проверкой самого interpreter и `exec` на macOS в текущей
+архитектуре не устранён, поэтому production execution fail-closed до появления
+доверенного launcher. Pins защищают от случайной/частичной подмены, но не от
+владельца машины, который может изменить сам wrapper. Затем runner запускается
+через `/usr/bin/env -i` с фиксированным окружением.
+
+Перед первым реальным запуском нужно явно подготовить доверенный интерпретатор:
+
+```text
+<bootstrap>/runtime/bin/python3
+```
+
+Этот путь не скачивается проектом автоматически. Если файл отсутствует или не
+исполняем, wrapper завершается fail-closed. Нельзя подменить интерпретатор
+через PATH, `PYTHONPATH`, `PYTHONHOME` или переменные окружения: wrapper
+использует `-E -s` и очищенное окружение.
+
+## Trust model
+
+Python не даёт криптографической защиты от произвольного кода в том же
+процессе. Защита строится на другом:
+
+- CLI runner не принимает `--config`, `--llama-cli`, `--monitor-script` или
+  `--time-bin`; используются фиксированные пути;
+- `GateResult` — только отчёт. `gate_b` и `gate_b8192` **не принимают**
+  GateResult как доказательство, а пересчитывают prerequisites из raw rows;
+- Gate A/A8192/B/B8192 привязаны к boot, model/revision/hash, run IDs,
+  snapshot fingerprint и prerequisite fingerprint;
+- каждый run резервируется в `run_registry.jsonl`, а завершённый результат
+  запечатывается записью `seal` с fingerprint строки; predecessor без
+  reserve+seal для того же boot/identity не принимается;
+- `gate_a`, `gate_a8192`, `gate_b`, `gate_b8192` и `summarize_results`
+  не принимают registry rows от вызывающего кода; registry загружается только
+  из фиксированного production state, а completed/aborted success требует
+  reserve+seal+publish и проверки опубликованных `result.json`/`runs.jsonl`.
+- tokenizer имеет отдельный `TRUSTED_TOKENIZER_BINARY_SHA256`; manifest не
+  создаёт доверие сам по себе;
+- при отсутствии, повреждении или неоднозначности state запуск отклоняется.
+
+`run_experiment.py` больше не имеет `allow_test_paths` в production
+`RunDependencies`. Production API всегда вызывает `verify_production_dependencies`;
+тестовые сценарии используют явный mock тестового seam, а не аргумент
+включения test mode. Прямой CLI `python3 scripts/run_experiment.py
+--allow-model-run` fail-closed: production execution разрешён только через
+контролируемый `run_llama.sh`, который вызывает private launcher entry.
+
+Локальный владелец машины всё равно может изменить код, state или бинарники.
+Это ограничение документировано честно; chmod/HMAC не являются абсолютной
+защитой от владельца.
+
+## Фиксированные safety-пути
+
+```text
+config:        gemini-task26/config/models.json
+runtime:       gemini-task26/runtime/llama-b13044-bin-macos-x64/llama-cli
+prepared:      gemini-task26/llama-b13044/ (static verification only)
+monitor:       gemini-task26/scripts/monitor_macos.sh
+time:          /usr/bin/time
+state:         gemini-task26/results/state/
+```
+
+CLI не позволяет заменить эти пути. `--model-dir`, `--tokenizer` и
+`--tokenizer-manifest` задаются отдельно; tokenizer manifest привязан к модели,
+revision и SHA-256 файлов.
+
+В `config/models.json` поле `runtime.binary_sha256` сейчас `null` и **не
+является trust anchor**. Production runner использует константы
+`TRUSTED_RUNTIME_BINARY_SHA256`, `TRUSTED_MONITOR_SCRIPT_SHA256` и
+`TRUSTED_TOKENIZER_BINARY_SHA256`. Runtime и monitor anchors пока `null`;
+`TRUSTED_TOKENIZER_BINARY_SHA256` закреплён после реального запуска
+`llama-tokenize` на model A. Пока хотя бы один обязательный anchor не
+закреплён, production CLI отказывается запускаться. Порядок независимого
+закрепления описан в `TRUST_ANCHORS.md`. Значения нельзя подставлять; anchor
+остаётся `None`, если артефакт не проверен.
+
+## Аппаратные предположения
+
+- MacBookPro16,2, 13″, 2020;
+- Intel Core i5-1038NG7, 4 physical / 8 logical;
+- 16 GiB RAM;
+- x86_64, macOS 15.4.1;
+- CPU-only, без Metal;
+- AVX2 и AVX512 присутствуют, но фактический backend llama.cpp нужно проверить.
+
+Старые значения swap не являются baseline. Перед экспериментами требуется
+reboot и новые B0/B1.
+
+## Архитектура
+
+```text
+check_hardware.sh       → hardware.json (read-only, без serial/UUID)
+day26_hardware.py       → allowlist scan GGUF без symlink escape
+monitor_macos.sh PID    → operational RSS/swap/pressure CSV
+run_llama.sh            → guarded entry point
+run_experiment.py       → fixed-path preflight, lock, monitor, cleanup, result
+recover_publish.py      → explicit publish recovery после seal/result сбоя
+measure_ttft.py         → localhost TTFT с prompt hash и deadline
+context_sweep.py        → tokenizer-based context plan с provenance
+summarize_results.py    → offline-сводка со строгой safety-валидацией
+day26_core.py           → метрики, gates, JSON Schema, append-only
+day26_tokenizer.py      → tokenizer manifest и фактический token count
+day26_state.py          → fail-closed state, block history и run lock
+```
+
+## Модели
+
+Model A:
+
+```text
+Qwen/Qwen2.5-1.5B-Instruct-GGUF
+qwen2.5-1.5b-instruct-q4_k_m.gguf
+1 117 320 736 bytes
+sha256 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e
+```
+
+Model B:
+
+```text
+Qwen/Qwen2.5-7B-Instruct-GGUF
+qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf
+qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf
+total 4 683 073 632 bytes
+```
+
+`run_experiment.py` принимает только фиксированный `config/models.json` и
+проверяет точные model IDs, revisions, quantizations, имена, размеры и SHA-256
+всех файлов.
+
+## State и блокировка
+
+Перед первым запуском state нужно явно инициализировать:
+
+```bash
+cd ~/work/AICourse/gemini-task26
+python3 -B scripts/init_state.py
+```
+
+State состоит из:
+
+- `state.json` — marker, `state_id`, generation и identity state-директории;
+- `block_history.jsonl` — hash-chain истории block events;
+- `blocked_until_reboot.json` — текущий block;
+- `run_registry.jsonl` — reserve/seal/publish записи run IDs;
+- `generation.log` — hash-chain поколений и хэши state-файлов;
+- `run_in_progress.json` — маркер незавершённого запуска;
+- `run.lock` — диагностический файл; сам lock берётся на inode state-директории;
+- `EMERGENCY_BLOCK` — аварийный маркер, если state/block нельзя записать.
+
+Проверяются generation, хэши всех state-файлов, checksum chain, permissions,
+symlinks и identity state-директории. Повреждение, удаление или откат
+отдельных файлов обнаруживаются. Полный откат **всех** state-файлов, включая
+`generation.log`, к старой внутренне согласованной копии без внешнего
+доверенного монотонного хранилища неотличим от нормального состояния. Это
+явное ограничение, а не заявляемая гарантия.
+
+Run ID регистрируется глобально до B2. Повторное использование того же run ID
+в другом out-dir отклоняется. Если запуск сорвался после регистрации, run ID
+остаётся израсходованным — это fail-closed.
+
+`run_in_progress.json` пишется до старта llama-cli и обновляется после Popen.
+При SIGKILL supervisor маркер остаётся; следующий запуск получает
+`unfinished_run_detected` и не стартует. Это не убивает уже осиротевший
+llama-cli, но не позволяет молча продолжить эксперименты. Очистка маркера
+происходит только после подтверждённого cleanup и успешной записи результата.
+
+Маркер хранит boot_id. Для маркера предыдущей загрузки следующий запуск
+получает `stale_run_in_progress` и также не стартует. Явное восстановление
+выполняется только через `scripts/recover_state.py` с `--current-boot-id`,
+`--confirm-no-processes` и отдельным действием; current-boot marker очистить
+нельзя. Аналогично `EMERGENCY_BLOCK` требует явного recovery и не снимается
+автоматически только из-за смены boot_id.
+
+Если результат содержит `next_runs_blocked_reason` (включая thermal/metrics
+cases), runner теперь пишет текущий state block и выставляет
+`requires_reboot=true`, а не оставляет поле информационным. Следующий запуск
+с другим out-dir также блокируется до reboot.
+
+Явное восстановление stale-состояния:
+
+```bash
+python3 -B scripts/recover_state.py \
+  --current-boot-id boot-... \
+  --clear-stale-progress \
+  --confirm-no-processes
+```
+
+Скрипт отказывается очищать marker текущего boot, marker без известного
+boot_id и состояние при живых PID. `EMERGENCY_BLOCK` восстанавливается
+отдельным `--clear-stale-emergency` с тем же подтверждением.
+
+Запуск отклоняется (`NOT RUN`), если marker/history отсутствуют, повреждены,
+имеют слишком открытые permissions, если block отсутствует при наличии history
+для текущего boot, или если checksum/boot/JSON не сходятся. После обычного
+reboot валидный block старого boot игнорируется, но history сохраняется.
+
+Lock берётся через `flock` на inode state-директории, а не на удаляемый
+`run.lock`. Поэтому удаление `run.lock` не позволяет второму runner-у получить
+параллельный execution path. `run.lock` остаётся диагностическим файлом.
+Замена самой state-директории/full-disk restore — остаточное ограничение
+локального владельца.
+
+## Tokenizer requirement
+
+Ручной `--prompt-tokens` не является доказательством длины prompt.
+`run_experiment.py` и `context_sweep.py` требуют:
+
+- `--tokenizer PATH`;
+- `--tokenizer-manifest PATH`.
+
+Manifest проверяет:
+
+- `schema_version`;
+- `model_id` и `model_revision`;
+- SHA-256 всех файлов модели;
+- `tokenizer_binary_sha256`;
+- `tokenizer_name` и `tokenizer_version`.
+
+Question: Based on the project documentation above, summarize the main safety, verification, and memory constraints, and list the unresolved risks. Answer concisely in at most 128 tokens.

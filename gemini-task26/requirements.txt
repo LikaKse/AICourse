@@ -1,0 +1,3 @@
+# Day26 uses Python standard library only.
+# No Python packages are required for infrastructure, schema, safety checks or tests.
+# llama.cpp and GGUF models are external assets and are not installed by this project.

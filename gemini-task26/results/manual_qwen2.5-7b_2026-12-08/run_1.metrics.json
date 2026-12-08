@@ -1,0 +1,94 @@
+{
+  "command": [
+    "/usr/bin/time",
+    "-l",
+    "-o",
+    "run_1.time.txt",
+    "../../runtime/llama-b13044-bin-macos-x64/llama-cli",
+    "-m",
+    "../../quarantine/models/model_b/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+    "-f",
+    "prompt_1.txt",
+    "-n",
+    "64",
+    "-c",
+    "1024",
+    "-t",
+    "4",
+    "-b",
+    "64",
+    "--seed",
+    "42",
+    "--temp",
+    "0.0",
+    "--top-p",
+    "1.0",
+    "--no-display-prompt",
+    "--single-turn",
+    "--perf",
+    "--show-timings",
+    "-ngl",
+    "0"
+  ],
+  "env": {
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "TZ": "UTC",
+    "HOME": "/Users/ksevskayanzela"
+  },
+  "exit_code": -9,
+  "timed_out": false,
+  "memory_stop": true,
+  "stop_reason": "swap_growth",
+  "wall_s": 3.146746799000539,
+  "time": {
+    "real_s": null,
+    "user_s": null,
+    "sys_s": null,
+    "max_rss_bytes": null
+  },
+  "timings": {
+    "prompt_tps": null,
+    "generation_tps": null
+  },
+  "swap_before": {
+    "raw": "vm.swapusage: total = 14336,00M  used = 12634,75M  free = 1701,25M  (encrypted)",
+    "used_mb": 12634.75,
+    "free_mb": 1701.25
+  },
+  "swap_after": {
+    "raw": "vm.swapusage: total = 14336,00M  used = 13270,50M  free = 1065,50M  (encrypted)",
+    "used_mb": 13270.5,
+    "free_mb": 1065.5
+  },
+  "swap_peak_sampled_mb": 13270.5,
+  "swap_growth_mb": 635.75,
+  "vm_before": {
+    "page_size": 4096,
+    "free_pages": 201465,
+    "active_pages": 1305136,
+    "inactive_pages": 1507273,
+    "wired_pages": 955657,
+    "compressor_pages": null
+  },
+  "vm_after": {
+    "page_size": 4096,
+    "free_pages": 101627,
+    "active_pages": 1562585,
+    "inactive_pages": 1516403,
+    "wired_pages": 958783,
+    "compressor_pages": null
+  },
+  "pressure_level_before": 1,
+  "pressure_level_after": 1,
+  "memory_pressure_before_tail": "The system has 17179869184 (4194304 pages with a page size of 4096).\n\nStats: \nPages free: 201091 \nPages purgeable: 44561 \nPages purged: 18838245 \n\nSwap I/O:\nSwapins: 296810845 \nSwapouts: 303620493 \n\nPage Q counts:\nPages active: 1305150 \nPages inactive: 1507251 \nPages speculative: 22306 \nPages throttled: 0 \nPages wired down: 955662 \n\nCompressor Stats:\nPages used by compressor: 202184 \nPages decompressed: 207882945 \nPages compressed: 248718305 \n\nFile I/O:\nPageins: 79851837 \nPageouts: 795575 \n\nSystem-wide memory free percentage: 72%\n",
+  "memory_pressure_after_tail": "The system has 17179869184 (4194304 pages with a page size of 4096).\n\nStats: \nPages free: 101730 \nPages purgeable: 44645 \nPages purged: 18838250 \n\nSwap I/O:\nSwapins: 296812437 \nSwapouts: 303782812 \n\nPage Q counts:\nPages active: 1561920 \nPages inactive: 1517115 \nPages speculative: 25919 \nPages throttled: 0 \nPages wired down: 958785 \n\nCompressor Stats:\nPages used by compressor: 28316 \nPages decompressed: 207883407 \nPages compressed: 248718305 \n\nFile I/O:\nPageins: 79856263 \nPageouts: 795575 \n\nSystem-wide memory free percentage: 76%\n",
+  "samples": 6,
+  "prompt_sha256": "e4f54b9ea46fd53a487bb56577a4e9ad4b1a1d200771ddb5a4358d3ff6afe61a",
+  "cli_sha256": "66c7f7e380e4c197664512812544ef645255550fe0d053cb568acaadf990f9cc",
+  "part1_sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db",
+  "part2_sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a",
+  "part1_size": 3993201344,
+  "part2_size": 689872288
+}

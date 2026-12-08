@@ -1,0 +1,43 @@
+
+
+Loading model... |-\|/-\|/-\|/-\|/- 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : ../../quarantine/models/model_a/qwen2.5-1.5b-instruct-q4_k_m.gguf
+ftype      : Q4_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Explain the difference between RAM and VRAM when running a local language model. Give three practical examples.
+RAM (Random Access Memory) and VRAM (Video RAM) are both types of memory used in computers, but they serve different purposes and have different capacities.
+
+RAM is used to store data that is currently being used by the computer's CPU (Central Processing Unit). It is volatile, meaning that it loses its data when the computer is turned off. RAM is typically used to store the operating system, applications, and data that the CPU is currently using.
+
+VRAM, on the other hand, is used to store data that is being used by the graphics card (GPU) to render images and videos. It is non-volatile, meaning that it retains its data even when the computer is turned off. VRAM is typically used to store the images and videos that the GPU is rendering.
+
+Here are three practical examples of how RAM and VRAM are used in a local language model:
+
+1. RAM: In a local language model, the CPU is constantly accessing and processing data from RAM. This is because the language model is constantly generating and processing language data, such as words and phrases, that are being used in the conversation. The more RAM available, the more data the CPU can access and process at once, which can improve the performance of the language model.
+
+2. VRAM: In a local language model, the GPU is constantly accessing and processing data from VRAM. This is because the language model is constantly generating and processing language data, such as words and phrases, that are being used in the conversation. The more VRAM available, the more data the GPU can access and process at
+
+[ Prompt: 93.8 t/s | Generation: 27.3 t/s ]
+
+
+Exiting...

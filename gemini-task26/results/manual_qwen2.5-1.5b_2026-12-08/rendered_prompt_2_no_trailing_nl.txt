@@ -1,0 +1,5 @@
+<|im_start|>system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
+<|im_start|>user
+Explain the difference between RAM and VRAM when running a local language model. Give three practical examples.<|im_end|>
+<|im_start|>assistant
