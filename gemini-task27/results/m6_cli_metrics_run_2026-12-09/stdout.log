@@ -1,0 +1,9 @@
+[preflight] model: OK (/Users/ksevskayanzela/work/AICourse/gemini-task27/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q4_k_m.gguf)
+[preflight] llama-cli: OK (/Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/llama-cli)
+[preflight] llama-tokenize: OK (/Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/llama-tokenize)
+[model] Loading model...
+[model] Streaming output...
+Локальная языковая модель - это специализированный алгоритм или модель, которая обучается на данных конкретного языка, чтобы предсказывать или обрабатывать текстовые сообщения в
+
+
+[done] wall=2.58s exit=0

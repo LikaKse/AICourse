@@ -1,0 +1,69 @@
+{
+  "date_utc": "2026-12-09T10:18:56Z",
+  "command": [
+    "-B",
+    "/Users/ksevskayanzela/work/AICourse/gemini-task27/main.py",
+    "--allow-model-run",
+    "--backend",
+    "cli",
+    "--context-size",
+    "1024",
+    "--threads",
+    "2",
+    "--batch-size",
+    "64",
+    "--max-tokens",
+    "48",
+    "--timeout",
+    "30"
+  ],
+  "prompts": [
+    "Что такое локальная языковая модель? Ответь одним предложением.",
+    "Назови два преимущества локальных языковых моделей. Ответь кратко.",
+    "Расскажи, что такое машинное обучение."
+  ],
+  "swap_before_mb": 623.75,
+  "memory_free_percent_before": 72,
+  "turns": [
+    {
+      "turn": 1,
+      "prompt": "Что такое локальная языковая модель? Ответь одним предложением.",
+      "sent_at_s": 0.717,
+      "streaming_marker_at_s": 0.786,
+      "first_answer_text_at_s": 3.24,
+      "done_at_s": 3.33,
+      "streaming_visible_before_done_s": 0.09,
+      "answer": "Локальная языковая модель - это специализированный алгоритм или модель, которая обучается на данных конкретного языка, чтобы предсказывать или обрабатывать текстовые сообщения в",
+      "metrics": "[metrics] prompt_tokens=49 generated_tokens=48 prompt=128.2 t/s generation=37.5 t/s"
+    },
+    {
+      "turn": 2,
+      "prompt": "Назови два преимущества локальных языковых моделей. Ответь кратко.",
+      "sent_at_s": 3.332,
+      "streaming_marker_at_s": 3.423,
+      "first_answer_text_at_s": 5.019,
+      "done_at_s": 5.885,
+      "streaming_visible_before_done_s": 0.866,
+      "answer": "Локальные языковые моделлы имеют следующие преимущества:\n\n1. Простота обучения: Они могут обучаться быстро и эффективно, что делает их более доступными для использования.\n\n2. Отсут",
+      "metrics": "[metrics] prompt_tokens=54 generated_tokens=48 prompt=144.5 t/s generation=39.1 t/s"
+    }
+  ],
+  "cancel": {
+    "prompt": "Расскажи, что такое машинное обучение.",
+    "started_at_s": 5.886,
+    "cancelled_at_s": 6.698,
+    "prompt_returned_at_s": 6.723,
+    "ok": true
+  },
+  "exit_code": 0,
+  "done_count": 2,
+  "metrics_count": 2,
+  "cancelled_count": 2,
+  "model_busy_count": 0,
+  "worker_error_present": false,
+  "peak_rss_kb": 606004,
+  "peak_rss_mib": 591.8,
+  "swap_after_mb": 623.75,
+  "memory_free_percent_after": 72,
+  "leftover_pids": ""
+}

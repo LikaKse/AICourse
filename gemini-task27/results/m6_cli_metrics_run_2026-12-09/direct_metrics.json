@@ -1,0 +1,36 @@
+{
+  "date_utc": "2026-12-09T10:16:45Z",
+  "prompt": "Что такое локальная языковая модель? Ответь одним предложением.",
+  "params": {
+    "context_size": 1024,
+    "threads": 2,
+    "batch_size": 64,
+    "max_tokens": 48,
+    "timeout_s": 30
+  },
+  "exit_code": 0,
+  "app_wall_s": 2.49,
+  "outer_wall_s": 2.499,
+  "peak_rss_kb": 604460,
+  "swap_before_mb": 655.75,
+  "swap_after_mb": 655.75,
+  "memory_free_percent_before": 72,
+  "memory_free_percent_after": 72,
+  "perf": {
+    "load_ms": null,
+    "prompt_tokens": 49,
+    "prompt_eval_ms": 370.8,
+    "prompt_tokens_per_s": 132.15,
+    "eval_runs": 48,
+    "eval_ms": 1182.81,
+    "generated_tokens": 48,
+    "generation_tokens_per_s": 39.74,
+    "eval_unit": "tokens",
+    "generated_tokens_equals_max_tokens": true
+  },
+  "raw_stdout_bytes": 1477,
+  "raw_stderr_bytes": 19020,
+  "leftover_pids": "",
+  "answer": "Локальная языковая модель - это специализированный алгоритм или модель, которая обучается на данных конкретного языка, чтобы предсказывать или обрабатывать текстовые сообщения в",
+  "answer_truncated_at_max_tokens": true
+}

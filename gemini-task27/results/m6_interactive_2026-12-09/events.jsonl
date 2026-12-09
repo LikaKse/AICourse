@@ -1,0 +1,24 @@
+{"t": 0.702, "stream": "stdout", "text": "[preflight] model: OK (/Users/ksevskayanzela/work/AICourse/gemini-task27/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q4_k_m.gguf)\n[preflight] llama-cli: OK (/Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/llama-cli)\n[preflight] llama-tokenize: OK (/Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/llama-tokenize)\n"}
+{"t": 0.702, "stream": "stdout", "text": "Interactive mode. Commands: /exit, /quit. Ctrl+C cancels generation.\n> "}
+{"t": 0.719, "stream": "stdout", "text": "> "}
+{"t": 0.719, "stream": "stdout", "text": "[model] Loading model...\n"}
+{"t": 0.78, "stream": "stdout", "text": "[model] Streaming output...\n"}
+{"t": 3.235, "stream": "stdout", "text": "Локальная языковая модель - это специализированный алгоритм или модель, которая обучается на данных конкретного языка, чтобы предсказывать или обрабатывать текстовые сообщения в\n"}
+{"t": 3.266, "stream": "stdout", "text": "\n"}
+{"t": 3.31, "stream": "stdout", "text": "\n[done] wall=2.59s exit=0\n[metrics] prompt_tokens=49 generated_tokens=48 prompt=128.2 t/s generation=37.5 t/s\n"}
+{"t": 3.311, "stream": "stderr", "text": "[stderr] 0.00.004.649 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n[stderr] 0.00.363.815 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden\n"}
+{"t": 3.334, "stream": "stdout", "text": "> "}
+{"t": 3.335, "stream": "stdout", "text": "[model] Loading model...\n"}
+{"t": 3.409, "stream": "stdout", "text": "[model] Streaming output...\n"}
+{"t": 5.002, "stream": "stdout", "text": "Локальные языковые моделлы имеют следующие преимущества:\n\n"}
+{"t": 5.703, "stream": "stdout", "text": "1. Простота обучения: Они могут обучаться быстро и эффективно, что делает их более доступными для использования.\n\n"}
+{"t": 5.805, "stream": "stdout", "text": "2. Отсут\n"}
+{"t": 5.838, "stream": "stdout", "text": "\n"}
+{"t": 5.868, "stream": "stdout", "text": "\n[done] wall=2.53s exit=0\n[metrics] prompt_tokens=54 generated_tokens=48 prompt=144.5 t/s generation=39.1 t/s\n"}
+{"t": 5.869, "stream": "stderr", "text": "[stderr] 0.00.004.732 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)\n[stderr] 0.00.370.146 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden\n"}
+{"t": 5.886, "stream": "stdout", "text": "> "}
+{"t": 5.888, "stream": "stdout", "text": "[model] Loading model...\n"}
+{"t": 5.957, "stream": "stdout", "text": "[model] Streaming output...\n"}
+{"t": 6.675, "stream": "stderr", "text": "\n[cancelled]\n"}
+{"t": 6.699, "stream": "stderr", "text": "\n[cancelled]\n"}
+{"t": 6.699, "stream": "stdout", "text": "> "}

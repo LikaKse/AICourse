@@ -1,0 +1,7 @@
+[preflight] model: OK (/Users/ksevskayanzela/work/AICourse/gemini-task27/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q4_k_m.gguf)
+[preflight] llama-server: OK (http://127.0.0.1:8081)
+[preflight] server-model: OK (../../gemini-task27/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q4_k_m.gguf)
+[model] Connecting to llama-server...
+[model] Streaming output...
+A local language model is a type of artificial intelligence that can understand and generate natural language in a specific language, typically a local dialect or variant of a language.
+[done] wall=0.82s exit=0

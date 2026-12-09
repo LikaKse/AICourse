@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+tmp/
+.DS_Store
+
+# Large local model artifacts: verified by SHA-256, never committed.
+/models/

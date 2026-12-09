@@ -1,0 +1,2 @@
+# Day 27 uses the Python 3.12 standard library only.
+# No third-party packages are required or installed.

@@ -1,0 +1,38 @@
+{
+  "run_id": "m5_integration_2026-12-09",
+  "date_utc": "2026-12-09T09:39:55Z",
+  "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "model_size_bytes": 491400032,
+  "backend": "server",
+  "server_url": "http://127.0.0.1:8081",
+  "server_config": {"context_size": 2048, "threads": 4, "batch_size": 256, "ubatch_size": 128, "ngl": 0},
+  "offline_tests": {"ran": 70, "passed": 70, "failed": 0, "skipped": 0},
+  "memory": {
+    "server_rss_after_load_kb": 596104,
+    "peak_rss_kb": 619548,
+    "swap_before_mb": 655.75,
+    "swap_after_mb": 655.75,
+    "pressure": "normal"
+  },
+  "integration_results": [
+    {"scenario": "preflight", "exit": 0, "result": "model, llama-server and server-model OK"},
+    {"scenario": "one_shot_streaming", "exit": 0, "wall_s": 0.85, "max_tokens": 32, "timeout_s": 30, "result": "streamed answer, [done] exit=0"},
+    {"scenario": "busy_second_request", "exit": 0, "result": "one answer, one 'Model is busy', no queueing"},
+    {"scenario": "cancel_active_generation", "exit": 0, "result": "[cancelled], no worker-error, server logged 'cancel task'"},
+    {"scenario": "graceful_exit", "exit": 0, "result": "/exit terminated cleanly"},
+    {"scenario": "unavailable_server", "exit": 3, "result": "preflight FAIL, Connection refused"}
+  ],
+  "defects_fixed": [
+    "SSE EOF before [DONE] used to be treated as a successful partial answer; it is now a controlled ProcessError.",
+    "cancel() closed the HTTP connection concurrently with generate()'s finally, causing an AttributeError double-close race; cancel now only shuts the socket down.",
+    "A cancellation arriving during preflight could be lost because the cancel event was cleared after preflight; the event is now cleared at generation start and checked again after preflight."
+  ],
+  "offline_only_scenarios": ["HTTP 500", "connection drop before [DONE]", "stream timeout"],
+  "limitations": [
+    "HTTP 500, connection drop and timeout were verified with the fake HTTP server, not by fault injection into the real llama-server.",
+    "Only the server backend was exercised; the cli backend was not run.",
+    "Model quality was not evaluated.",
+    "Real server run used one active request at a time, <=64 generated tokens, timeout <=30 s."
+  ]
+}

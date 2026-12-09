@@ -1,0 +1,61 @@
+{
+  "run_id": "m4_first_run_2026-12-09",
+  "date_utc": "2026-12-09T09:33:31Z",
+  "model": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "model_path": "gemini-task27/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+  "model_size_bytes": 491400032,
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "runtime": "llama.cpp b13044 (macOS x86_64)",
+  "backend": "server",
+  "server_url": "http://127.0.0.1:8081",
+  "server_config": {
+    "context_size": 2048,
+    "threads": 4,
+    "batch_size": 256,
+    "ubatch_size": 128,
+    "ngl": 0,
+    "seed": 42
+  },
+  "server_load_time_s": 0.787,
+  "server_rss_after_load_kb": 594976,
+  "swap_before_mb": 916.75,
+  "swap_after_mb": 916.75,
+  "memory_pressure": "normal",
+  "runs": [
+    {
+      "run": 1,
+      "prompt_file": "prompt_1.txt",
+      "language": "en",
+      "max_tokens": 64,
+      "temperature": 0.0,
+      "exit_code": 0,
+      "wall_s": 0.82,
+      "prompt_tokens": 41,
+      "generated_tokens": 33,
+      "prompt_tokens_per_s": 137.93,
+      "generation_tokens_per_s": 62.37,
+      "peak_rss_kb": 617136
+    },
+    {
+      "run": 2,
+      "prompt_file": "prompt_2.txt",
+      "language": "ru",
+      "max_tokens": 64,
+      "temperature": 0.0,
+      "exit_code": 0,
+      "wall_s": 1.07,
+      "prompt_tokens": 26,
+      "generated_tokens": 64,
+      "prompt_tokens_per_s": 183.18,
+      "generation_tokens_per_s": 67.85,
+      "peak_rss_kb": 618056,
+      "note": "hit max_tokens=64; answer ends mid-sentence"
+    }
+  ],
+  "environment_notes": [
+    "Server ran on port 8081 because Docker occupies 8080.",
+    "llama.cpp warned that token '</s>' is not control-type; the type was overridden.",
+    "Only the server backend was exercised; cli backend was not run.",
+    "Answers are recorded verbatim and are not a correctness benchmark."
+  ]
+}

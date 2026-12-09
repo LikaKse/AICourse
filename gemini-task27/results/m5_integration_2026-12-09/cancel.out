@@ -1,0 +1,21 @@
+[preflight] model: OK (/Users/ksevskayanzela/work/AICourse/gemini-task27/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q4_k_m.gguf)
+[preflight] llama-server: OK (http://127.0.0.1:8081)
+[preflight] server-model: OK (../../gemini-task27/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q4_k_m.gguf)
+Interactive mode. Commands: /exit, /quit. Ctrl+C cancels generation.
+> [model] Connecting to llama-server...
+> [model] Streaming output...
+Sure, here's a list of numbers from one to fifty:
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+
