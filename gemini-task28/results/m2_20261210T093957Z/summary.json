@@ -1,0 +1,123 @@
+{
+  "schema_version": "day28-m2-summary",
+  "run_id": "m2_20261210T093957Z",
+  "db_sha256": "2e91857f8e24f8404f35f350b5fc10ec99e1d5b57155d7864129d37e9a60d656",
+  "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "tokenizer_sha256": "1df3bd475272f1bb7395ff103616f989fb66346f4a33c1bf39ff32d94799c9ea",
+  "retrieval": {
+    "control_path": "/Users/ksevskayanzela/work/AICourse/gemini-task22/dataset.json",
+    "control_sha256": "6ed2da16f19f77809d38b85fbfd02576fd5644bd136df9be2bb6b7bd6d16b6e6",
+    "trap_path": "/Users/ksevskayanzela/work/AICourse/gemini-task24/datasets/trap_questions.json",
+    "trap_sha256": "11f3dde8168da736d06036a73c1605dab6301117fa89f89decd33f1d6884db3d",
+    "control_count": 10,
+    "trap_count": 5
+  },
+  "conditions": {
+    "by_condition": {
+      "1024/top1": {
+        "context_size": 1024,
+        "top_k": 1,
+        "total": 15,
+        "fit": 15,
+        "overflow": 0,
+        "truncated": 0,
+        "control_fit": 10,
+        "trap_fit": 5,
+        "dropped_tokens": 0,
+        "prompt_tokens_min": 287,
+        "prompt_tokens_max": 552,
+        "lost_control_questions": [
+          "q03_task_errors",
+          "q04_fetched_at"
+        ]
+      },
+      "1024/top3": {
+        "context_size": 1024,
+        "top_k": 3,
+        "total": 15,
+        "fit": 15,
+        "overflow": 0,
+        "truncated": 11,
+        "control_fit": 10,
+        "trap_fit": 5,
+        "dropped_tokens": 3279,
+        "prompt_tokens_min": 396,
+        "prompt_tokens_max": 699,
+        "lost_control_questions": [
+          "q03_task_errors",
+          "q04_fetched_at"
+        ]
+      },
+      "1024/top5": {
+        "context_size": 1024,
+        "top_k": 5,
+        "total": 15,
+        "fit": 15,
+        "overflow": 0,
+        "truncated": 14,
+        "control_fit": 10,
+        "trap_fit": 5,
+        "dropped_tokens": 8219,
+        "prompt_tokens_min": 495,
+        "prompt_tokens_max": 699,
+        "lost_control_questions": [
+          "q03_task_errors",
+          "q04_fetched_at"
+        ]
+      },
+      "2048/top1": {
+        "context_size": 2048,
+        "top_k": 1,
+        "total": 15,
+        "fit": 15,
+        "overflow": 0,
+        "truncated": 0,
+        "control_fit": 10,
+        "trap_fit": 5,
+        "dropped_tokens": 0,
+        "prompt_tokens_min": 287,
+        "prompt_tokens_max": 552,
+        "lost_control_questions": [
+          "q03_task_errors",
+          "q04_fetched_at"
+        ]
+      },
+      "2048/top3": {
+        "context_size": 2048,
+        "top_k": 3,
+        "total": 15,
+        "fit": 15,
+        "overflow": 0,
+        "truncated": 0,
+        "control_fit": 10,
+        "trap_fit": 5,
+        "dropped_tokens": 0,
+        "prompt_tokens_min": 396,
+        "prompt_tokens_max": 1088,
+        "lost_control_questions": [
+          "q03_task_errors",
+          "q04_fetched_at"
+        ]
+      },
+      "2048/top5": {
+        "context_size": 2048,
+        "top_k": 5,
+        "total": 15,
+        "fit": 15,
+        "overflow": 0,
+        "truncated": 0,
+        "control_fit": 10,
+        "trap_fit": 5,
+        "dropped_tokens": 0,
+        "prompt_tokens_min": 558,
+        "prompt_tokens_max": 1508,
+        "lost_control_questions": []
+      }
+    },
+    "overflow_questions": [],
+    "could_lose_correct_answer_questions": [
+      "q03_task_errors",
+      "q04_fetched_at"
+    ]
+  }
+}

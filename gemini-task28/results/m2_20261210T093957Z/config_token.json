@@ -1,0 +1,17 @@
+{
+  "schema_version": "day28-m2-token-config",
+  "run_id": "m2_20261210T093957Z",
+  "contexts": [
+    1024,
+    2048
+  ],
+  "top_variants": [
+    1,
+    3,
+    5
+  ],
+  "max_output_tokens": 192,
+  "safety_margin": 128,
+  "model": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+  "tokenizer": "1df3bd475272f1bb7395ff103616f989fb66346f4a33c1bf39ff32d94799c9ea"
+}

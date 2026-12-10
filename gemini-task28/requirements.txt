@@ -1,0 +1,2 @@
+# Day28 M1 uses the Python 3.12 standard library only.
+# No third-party packages, embeddings, torch or model runtimes are used in M1.
