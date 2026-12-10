@@ -1,0 +1,17 @@
+[protected] before=6 after=6 changed=0 added=0
+[code/docs/tests] before=31 after=33 changed=4 added=2
+  CHANGED README.md
+    before 2145d39b1d82f81197b4ce6d450ba26127cfcdc6fbb655617a90aea742f9cf09
+    after  436653c0076eb46e4cbbeb41f331c3ecf44463d04b47ccd9e6c2750830692592
+  CHANGED matrix.py
+    before 741bba2a992369fb5e9da1215ab3bbd8a2bb801e1cf4d30735073a49faba7b8a
+    after  3085be72a7b9049532462e4fa015a6f205d169fedfb2cf8eb322e193cae2d7d7
+  CHANGED safeio.py
+    before 1fbc22823436f66b8e1947250d5f8393941f32c9c95e695bad2d7abe3408c545
+    after  390c740f4076aa8598c32cd6c2e0cf5dff394a764d9bb8f05012881bc0955c39
+  CHANGED smoke.py
+    before 08e494a568e9c9ed8d613b9dc58e0fa98d5cd20fcecb9da8964408ca58ad9004
+    after  65a464e4d3735c8103cdb7abff417fc2a835f37201ac6fe11bdb405ca0ef3e27
+  ADDED tests/test_m417_concurrency.py e27981a7e5979d6c540401a4a643b43ce851eb30468446e77807407510e4fb50
+  ADDED tests/test_m417_security.py 894b2b20b43761b340541f62c59114db9062ac1adb70a5c483745f13f31dc521
+[previous audit artifacts] before=156 after=156 changed=0 added=0

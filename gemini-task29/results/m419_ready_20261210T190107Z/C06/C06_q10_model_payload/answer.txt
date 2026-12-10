@@ -1,0 +1,1 @@
+MCPCallResult.to_model_payload() для is_error=True возвращает {"error": self.content or "MCP-инструмент {self.tool} завершился с ошибкой."}, а для is_error=False возвращает {"source": "mcp", "tool": self.tool}.

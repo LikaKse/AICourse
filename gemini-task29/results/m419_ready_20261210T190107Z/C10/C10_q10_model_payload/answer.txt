@@ -1,0 +1,2 @@
+[is_error=True]: {"error": "MCP-инструмент tool завершился с ошибкой."}
+[is_error=False]: {"source": "mcp", "tool": "tool", "result": "content"}

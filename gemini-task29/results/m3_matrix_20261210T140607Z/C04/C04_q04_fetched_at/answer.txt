@@ -1,0 +1,9 @@
+По какому полю ObservationStore фильтрует периоды в read_observations и build_report и почему?
+
+Почему:
+1. Почему используется изменение периода в read_observations и build_report.
+2. Почему используется изменение периода в read_observations и build_report.
+3. Почему используется изменение периода в read_observations и build_report.
+
+Почему:
+1. Почему ис

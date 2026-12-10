@@ -1,0 +1,260 @@
+{
+  "run_dir": "results/m3_matrix_20261210T140607Z",
+  "plan_counts": {
+    "cells": 120,
+    "planned": 115,
+    "context_overflow": 5
+  },
+  "counts": {
+    "completed_valid": 14,
+    "context_overflow": 5,
+    "interrupted": 1,
+    "not_started": 100
+  },
+  "rows_total": 20,
+  "unique_ids_in_rows": 18,
+  "valid_completed": 14,
+  "valid_ids": [
+    "C01_q01_mcp_servers",
+    "C01_q02_tool_routing",
+    "C01_q03_task_errors",
+    "C01_q04_fetched_at",
+    "C01_q05_memory_layers",
+    "C01_q06_profile_b",
+    "C01_q07_intent",
+    "C01_q08_content_text",
+    "C01_q09_demo_observations",
+    "C01_q10_model_payload",
+    "C02_q04_fetched_at",
+    "C02_q06_profile_b",
+    "C02_q07_intent",
+    "C02_q08_content_text"
+  ],
+  "attempts_total_inference": 17,
+  "overflow_rows_logged": 4,
+  "files": {
+    "runs.jsonl": {
+      "bytes": 161950,
+      "sha256": "b5fa331ca368fd9066615108e6bb6d2e8a2a8e561b4f431a62471cd5721ddeaa",
+      "mtime": 1796912640.1400392
+    },
+    "summary.json": {
+      "bytes": 35472,
+      "sha256": "7774d2677a552bb9c3d64b2e7ce7481d3c4767460f3feee536b43763e51b602c",
+      "mtime": 1796911694.3882513
+    },
+    "plan.json": {
+      "bytes": 46552,
+      "sha256": "e6fd61b42f9cfdb9f6eda21578755b1dc26882498902fe3edef92e11a9b08ae8",
+      "mtime": 1796912507.188612
+    },
+    "resume.log": {
+      "bytes": 1375,
+      "sha256": "5c6a5c1a321f6bec00c98e0c829716da795ad1226ea6cb4372d116495c73d2be",
+      "mtime": 1796912640.140427
+    },
+    "stopped.json": {
+      "bytes": 89,
+      "sha256": "ad47ccbed952d82e90ec5a1ec0413e7f6011f641c76d3a85833112a6de0b7432",
+      "mtime": 1796911694.3891425
+    },
+    "preflight.json": {
+      "bytes": 1251,
+      "sha256": "6dab18ac116e69217e42fa0e7cbe8407308a25199e841192dfe302b5c851d5c7",
+      "mtime": 1796912507.189011
+    }
+  },
+  "run_dirs": [
+    {
+      "dir": "results/m3_matrix_20261210T140607Z/C01/C01_q01_mcp_servers",
+      "files": [
+        "answer.txt",
+        "command.txt",
+        "metrics.json",
+        "prompt_user.txt",
+        "stderr.txt",
+        "stdout.txt",
+        "system.txt"
+      ],
+      "complete": true
+    },
+    {
+      "dir": "results/m3_matrix_20261210T140607Z/C01/C01_q02_tool_routing",
+      "files": [
+        "answer.txt",
+        "command.txt",
+        "metrics.json",
+        "prompt_user.txt",
+        "stderr.txt",
+        "stdout.txt",
+        "system.txt"
+      ],
+      "complete": true
+    },
+    {
+      "dir": "results/m3_matrix_20261210T140607Z/C01/C01_q03_task_errors",
+      "files": [
+        "answer.txt",
+        "command.txt",
+        "metrics.json",
+        "prompt_user.txt",
+        "stderr.txt",
+        "stdout.txt",
+        "system.txt"
+      ],
+      "complete": true
+    },
+    {
+      "dir": "results/m3_matrix_20261210T140607Z/C01/C01_q04_fetched_at",
+      "files": [
+        "answer.txt",
+        "command.txt",
+        "metrics.json",
+        "prompt_user.txt",
+        "stderr.txt",
+        "stdout.txt",
+        "system.txt"
+      ],
+      "complete": true
+    },
+    {
+      "dir": "results/m3_matrix_20261210T140607Z/C01/C01_q05_memory_layers",
+      "files": [
+        "answer.txt",
+        "command.txt",
+        "metrics.json",
+        "prompt_user.txt",
+        "stderr.txt",
+        "stdout.txt",
+        "system.txt"
+      ],
+      "complete": true
+    },
+    {
+      "dir": "results/m3_matrix_20261210T140607Z/C01/C01_q06_profile_b",
+      "files": [
+        "answer.txt",
+        "command.txt",
+        "metrics.json",
+        "prompt_user.txt",
+        "stderr.txt",
+        "stdout.txt",
+        "system.txt"
+      ],
+      "complete": true
+    },
+    {
+      "dir": "results/m3_matrix_20261210T140607Z/C01/C01_q07_intent",
+      "files": [
+        "answer.txt",
+        "command.txt",
+        "metrics.json",
+        "prompt_user.txt",
+        "stderr.txt",
+        "stdout.txt",
+        "system.txt"
+      ],
+      "complete": true
+    },
+    {
+      "dir": "results/m3_matrix_20261210T140607Z/C01/C01_q08_content_text",
+      "files": [
+        "answer.txt",
+        "command.txt",
+        "metrics.json",
+        "prompt_user.txt",
+        "stderr.txt",
+        "stdout.txt",
+        "system.txt"
+      ],
+      "complete": true
+    },
+    {
+      "dir": "results/m3_matrix_20261210T140607Z/C01/C01_q09_demo_observations",
+      "files": [
+        "answer.txt",
+        "command.txt",
+        "metrics.json",
+        "prompt_user.txt",
+        "stderr.txt",
+        "stdout.txt",
+        "system.txt"
+      ],
+      "complete": true
+    },
+    {
+      "dir": "results/m3_matrix_20261210T140607Z/C01/C01_q10_model_payload",
+      "files": [
+        "answer.txt",
+        "command.txt",
+        "metrics.json",
+        "prompt_user.txt",
+        "stderr.txt",
+        "stdout.txt",
+        "system.txt"
+      ],
+      "complete": true
+    },
+    {
+      "dir": "results/m3_matrix_20261210T140607Z/C02/C02_q04_fetched_at",
+      "files": [
+        "answer.txt",
+        "command.txt",
+        "metrics.json",
+        "prompt_user.txt",
+        "stderr.txt",
+        "stdout.txt",
+        "system.txt"
+      ],
+      "complete": true
+    },
+    {
+      "dir": "results/m3_matrix_20261210T140607Z/C02/C02_q06_profile_b",
+      "files": [
+        "answer.txt",
+        "command.txt",
+        "metrics.json",
+        "prompt_user.txt",
+        "stderr.txt",
+        "stdout.txt",
+        "system.txt"
+      ],
+      "complete": true
+    },
+    {
+      "dir": "results/m3_matrix_20261210T140607Z/C02/C02_q07_intent",
+      "files": [
+        "answer.txt",
+        "command.txt",
+        "metrics.json",
+        "prompt_user.txt",
+        "stderr.txt",
+        "stdout.txt",
+        "system.txt"
+      ],
+      "complete": true
+    },
+    {
+      "dir": "results/m3_matrix_20261210T140607Z/C02/C02_q08_content_text",
+      "files": [
+        "answer.txt",
+        "command.txt",
+        "metrics.json",
+        "prompt_user.txt",
+        "stderr.txt",
+        "stdout.txt",
+        "system.txt"
+      ],
+      "complete": true
+    },
+    {
+      "dir": "results/m3_matrix_20261210T140607Z/C02/C02_q09_demo_observations",
+      "files": [
+        "command.txt",
+        "prompt_user.txt",
+        "system.txt"
+      ],
+      "complete": false
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+
+
+Loading model... |-\|/-\| 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : /Users/ksevskayanzela/work/AICourse/gemini-task27/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q4_k_m.gguf
+ftype      : Q4_K - Medium
+modalities : text
+using custom system prompt
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+[1m[32m
+> Контекст:
+[S1]
+source: gemini-task20/flow_agent.py
+section: Intent
+lines: 26-30
+
+@dataclass(frozen=True)
+class Intent:
+    context: bool
+    catalog: bool
+    notes: bool
+
+Вопрос: Какие поля входят в dataclass Intent в flow_agent.py?
+
+Ответ:
+[0m[context, catalog, notes]
+[35m
+[ Prompt: 148.3 t/s | Generation: 33.7 t/s ]
+[0m
+
+Exiting...

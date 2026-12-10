@@ -1,0 +1,34 @@
+@dataclass(frozen=True)
+class Intent:
+    context: bool
+    catalog: bool
+    notes: bool
+
+[S4]
+source: gemini-task20/flow_agent.py
+section: Action
+lines: 94-98
+
+@dataclass(frozen=True)
+class Action:
+    key: str
+    public_name: str
+    args: dict
+
+[S5]
+source: gemini-task20/flow_agent.py
+section: FlowAgent
+lines: 246-271
+
+@dataclass(frozen=True)
+class Intent:
+    context: bool
+    catalog: bool
+    notes: bool
+
+[S6]
+source: gemini-task20/flow_agent.py
+section: Action
+lines: 94-98
+
+@dataclass(frozen=True)

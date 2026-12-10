@@ -1,0 +1,18 @@
+run_dir /Users/ksevskayanzela/work/AICourse/gemini-task29/results/m419_ready_20261210T190107Z
+mode 0o700 uid 501 euid 501
+symlink False
+entries ['.m4.lock', 'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07', 'C08', 'C09', 'C10', 'C11', 'C12', 'plan.json', 'preflight.json', 'progress.json', 'resume_meta.json', 'run_meta.json', 'runs.jsonl', 'stopped.json', 'summary.json']
+m4_lock_exists True mode 0o600 nlink 1
+file_count 667
+symlinks 0 []
+hardlinks 0 []
+nonregular 0 []
+tmp_files 0 []
+plan.json exists True sha256 a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651 size 73290
+run_meta.json exists True sha256 4679e6fd38c7c29c42cba19c538084e77f4d59c93ce3a0253e5bc155bec6b68c size 387
+runs.jsonl exists True sha256 abaa06888dbd588edbc55a18708f49d17db5a9a72f5f6e8a53b4e7ecc4a8d769 size 1280560
+preflight.json exists True sha256 54ffb044fff0a86d587712c30bc4abf885ed7b89e320154f550857527c8444cc size 1698
+progress.json exists True sha256 eacf473cd207af3dcb10959d9272a1bdc0ca69f5bd790595c86c886da2e72fbe size 694
+resume_meta.json exists True sha256 358c288ef15a6d8685c1be1e2f02248c63a1aed18a4196cf8d25f4acbb73c59f size 661
+summary.json exists True sha256 4ff2a2c2b6a92c6720f9cea8655a9074303160e4490ae257d34db18550597a52 size 1939078
+stopped.json exists True sha256 ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356 size 3

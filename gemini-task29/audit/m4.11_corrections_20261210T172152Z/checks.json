@@ -1,0 +1,105 @@
+{
+  "schema_version": "day29-m4.11-corrections",
+  "created_at_utc": "2026-12-10T17:22:43Z",
+  "status": "CORRECTIONS_COMPLETE",
+  "changed_files": {
+    "matrix.py": "e2fae5e7153d44e32750cd3b7e252e86830bdd53c9363cc3a8ea6112007ac540",
+    "tests/test_matrix_accounting.py": "ddf3597e6797fe18dd0f6c03edc527428f42178c7b9156e156ce2bce56fa0f5e",
+    "tests/test_m411_safety.py": "02d24dfdc023db70bfc852bd77f9554c9f76e8b2b12a1e1ca087d70b753bf5ab",
+    "README.md": "df9e86833ff2b00cb253a8b0c74c3a6b102df9340db564c526efa1987745dd28",
+    "DEMO.md": "fe897ad9ddcc80a6d80a3bc9e4736d75e0e049336decacc621f060f631696158"
+  },
+  "protected_hashes": {
+    "m4.9_plan": "a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651",
+    "m4.9_manifest": "a38fe88e8f0aaf5ae7d10abe9c58763d51156a78de420c55bd64e5276566dc42",
+    "historical_m3_plan": "e6fd61b42f9cfdb9f6eda21578755b1dc26882498902fe3edef92e11a9b08ae8",
+    "historical_runs_jsonl": "e8b4a27d40ae31705a14a8ce82d5af54602e1c0a8cdf67bd5d65da6e47530bab",
+    "historical_progress": "ad973b8e4e0f2485a02ac5666806f61c52fd43b5fd3b49600f6612004c3ce584",
+    "historical_resume_meta": "50038e5ad978b4b37de4637fa38ede1dedb3d48fa4e7f9553c7aa56e80b8d926"
+  },
+  "checks": [
+    {
+      "id": "explicit_plan_path",
+      "result": "PASS",
+      "detail": "--run/--resume require --plan-path; no fallback to m3_plan.json."
+    },
+    {
+      "id": "plan_sha",
+      "result": "PASS",
+      "detail": "Selected file SHA-256 is checked against --plan-sha256 or sibling manifest; conflict/missing expected fails closed."
+    },
+    {
+      "id": "plan_structure",
+      "result": "PASS",
+      "detail": "schema/version/counts/cells/config/top_k/reserve/model/tokenizer/rubric compatibility validated."
+    },
+    {
+      "id": "safe_fresh_start",
+      "result": "PASS",
+      "detail": "--run creates a new run dir, plan.json and run_meta.json without pre-existing runs.jsonl."
+    },
+    {
+      "id": "overflow_26",
+      "result": "PASS",
+      "detail": "All 26 M4.9 overflow cells are excluded from spawn; fresh run journals them with plan/prompt hashes."
+    },
+    {
+      "id": "per_cell_guard",
+      "result": "PASS",
+      "detail": "Full start-phase preflight is called immediately before every planned cell; runtime guard retained."
+    },
+    {
+      "id": "guard_fail_no_spawn",
+      "result": "PASS",
+      "detail": "Guard failure before a cell returns without calling smoke.run_one and writes stopped state."
+    },
+    {
+      "id": "resume_binding",
+      "result": "PASS",
+      "detail": "run_meta binds canonical and run-file plan SHA plus source plan SHA; resume verifies all."
+    },
+    {
+      "id": "resume_rows",
+      "result": "PASS",
+      "detail": "Resume checks run_id/config/model/context/prompt/question plus plan_sha256 and prompt_sha256 of every row."
+    },
+    {
+      "id": "resume_fail_closed",
+      "result": "PASS",
+      "detail": "Wrong plan/file/source/row hashes, corrupt journal or run_meta fail before writing; journal unchanged."
+    },
+    {
+      "id": "no_auto_retry",
+      "result": "PASS",
+      "detail": "Single pass; break on guard/failed/timeout/signal; no retry loop or automatic resume."
+    },
+    {
+      "id": "historical_isolation",
+      "result": "PASS",
+      "detail": "Historical plan/run dirs are rejected as plan inputs and protected from --plan/--refresh writes; existing targets are not overwritten."
+    },
+    {
+      "id": "offline_tests",
+      "result": "PASS",
+      "detail": "232 tests OK, exit 0; includes 32 M4.11 safety tests. No real model/tokenizer execution."
+    }
+  ],
+  "tests": {
+    "total": 232,
+    "m411_safety": 32,
+    "result": "OK",
+    "exit_code": 0
+  },
+  "confirmation": {
+    "matrix_started": false,
+    "llama_cli_started": false,
+    "llama_tokenize_started": false,
+    "inference_started": false,
+    "smoke_started": false,
+    "evaluator_started": false,
+    "aggregate_started": false,
+    "git_add_commit_push": false,
+    "historical_modified": false,
+    "m49_plan_manifest_modified": false
+  }
+}

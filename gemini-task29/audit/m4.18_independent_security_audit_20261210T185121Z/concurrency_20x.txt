@@ -1,0 +1,26 @@
+M4.18_CONCURRENCY_20X_UTC=2026-12-10T18:54:38Z
+
+[frozen M4.15] audit/m4.15_corrections_20261210T181636Z/regression_m415.py LockAndConcurrency.test_two_fresh_runs_same_dir_one_owner
+runs=20 pass=11 fail=9
+--- sample failure ---
+======================================================================
+FAIL: test_two_fresh_runs_same_dir_one_owner (__main__.LockAndConcurrency.test_two_fresh_runs_same_dir_one_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/audit/m4.15_corrections_20261210T181636Z/regression_m415.py", line 283, in test_two_fresh_runs_same_dir_one_owner
+    self.assertIn(0, results)
+AssertionError: 0 not found in [2, 'KeyError']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.126s
+
+FAILED (failures=1)
+
+[corrected M4.15 copy] audit/m4.17.../regression_m415_fixed.py same test
+runs=20 pass=20 fail=0
+
+[M4.17 maintained tests] tests.test_m417_concurrency
+runs=20 pass=20 fail=0
+
+[M4.18 independent probe] probe_m418.py ConcurrencyF6
+runs=20 pass=20 fail=0

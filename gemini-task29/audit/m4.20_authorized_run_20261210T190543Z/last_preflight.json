@@ -1,0 +1,235 @@
+{
+  "checks": [
+    {
+      "name": "plan_file_sha",
+      "ok": true,
+      "detail": "a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651"
+    },
+    {
+      "name": "plan_canonical_sha",
+      "ok": true,
+      "detail": "b5ef957290beab3cc959dd05a2d36bd9eaa57126180c9df11af2b7e35ade544b"
+    },
+    {
+      "name": "manifest_plan_path",
+      "ok": true,
+      "detail": "results/m4.9_plan_20261210T170825Z/plan.json"
+    },
+    {
+      "name": "manifest_sha",
+      "ok": true,
+      "detail": "a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651"
+    },
+    {
+      "name": "manifest_counts",
+      "ok": true,
+      "detail": "{'cells': 120, 'planned': 94, 'context_overflow': 26}"
+    },
+    {
+      "name": "plan_counts",
+      "ok": true,
+      "detail": "{'cells': 120, 'planned': 94, 'context_overflow': 26}"
+    },
+    {
+      "name": "unique_run_ids",
+      "ok": true,
+      "detail": "120"
+    },
+    {
+      "name": "load_verified_plan",
+      "ok": true,
+      "detail": "a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651"
+    },
+    {
+      "name": "expected_plan_sha",
+      "ok": true,
+      "detail": "a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651"
+    },
+    {
+      "name": "cli_expected_is_file_sha",
+      "ok": true,
+      "detail": "load_verified_plan hashes raw bytes and compares to explicit/manifest"
+    },
+    {
+      "name": "canonical_is_separate",
+      "ok": true,
+      "detail": "run_matrix uses canonical plan_sha256"
+    },
+    {
+      "name": "run_dir_exists",
+      "ok": true,
+      "detail": "/Users/ksevskayanzela/work/AICourse/gemini-task29/results/m419_ready_20261210T190107Z"
+    },
+    {
+      "name": "run_dir_not_symlink",
+      "ok": true,
+      "detail": "not symlink"
+    },
+    {
+      "name": "run_dir_mode_0700",
+      "ok": true,
+      "detail": "0o700"
+    },
+    {
+      "name": "run_dir_owner",
+      "ok": true,
+      "detail": "uid=501 euid=501"
+    },
+    {
+      "name": "no_symlink_components",
+      "ok": true,
+      "detail": "run/results/project real"
+    },
+    {
+      "name": "safeio_assert_safe_dir",
+      "ok": true,
+      "detail": "assert_safe_dir passed"
+    },
+    {
+      "name": "run_entries",
+      "ok": true,
+      "detail": "['plan.json', 'run_meta.json', 'runs.jsonl']"
+    },
+    {
+      "name": "no_lock_file",
+      "ok": true,
+      "detail": "no .m4.lock before launch"
+    },
+    {
+      "name": "run_files_regular_nlink1",
+      "ok": true,
+      "detail": "{\"plan.json\": {\"nlink\": 1, \"symlink\": false, \"mode\": \"0o600\", \"sha\": \"a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651\"}, \"run_meta.json\": {\"nlink\": 1, \"symlink\": false, \"mode\": \"0o600\", \"sha\": \"4679e6fd38c7c29c42cba19c538084e77f4d59c93ce3a0253e5bc155bec6b68c\"}, \"runs.jsonl\": {\"nlink\": 1, \"symlink\": false, \"mode\": \"0o600\", \"sha\": \"f7ace2c91d7dc4c97c8f985785506a739e9a79408ce6630cd7f3dc84edac18a1\"}}"
+    },
+    {
+      "name": "run_meta_plan_canon",
+      "ok": true,
+      "detail": "b5ef957290beab3cc959dd05a2d36bd9eaa57126180c9df11af2b7e35ade544b"
+    },
+    {
+      "name": "run_meta_plan_file",
+      "ok": true,
+      "detail": "a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651"
+    },
+    {
+      "name": "run_meta_source",
+      "ok": true,
+      "detail": "a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651"
+    },
+    {
+      "name": "run_meta_version",
+      "ok": true,
+      "detail": "day29-m4.9"
+    },
+    {
+      "name": "journal_overflow_rows",
+      "ok": true,
+      "detail": "rows=26"
+    },
+    {
+      "name": "journal_unique",
+      "ok": true,
+      "detail": "26"
+    },
+    {
+      "name": "no_llama_processes",
+      "ok": true,
+      "detail": "{\"ok\": true, \"processes\": [], \"error\": null}"
+    },
+    {
+      "name": "no_competing_matrix_smoke",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "models_verified",
+      "ok": true,
+      "detail": "[{\"key\": \"qwen2.5-0.5b-instruct-q4_k_m\", \"status\": \"VERIFIED\", \"sha\": \"74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db\", \"blocked\": null}, {\"key\": \"qwen2.5-0.5b-instruct-q8_0\", \"status\": \"VERIFIED\", \"sha\": \"ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e\", \"blocked\": null}, {\"key\": \"smollm2-360m-instruct-q4_k_m\", \"status\": \"VERIFIED\", \"sha\": \"16c7f1667fea34bacad196a57b548effcb37614db4ab5677a20c8c7b823b9e63\", \"blocked\": null}]"
+    },
+    {
+      "name": "tokenizer_sha",
+      "ok": true,
+      "detail": "/Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/llama-tokenize"
+    },
+    {
+      "name": "memory_guard",
+      "ok": true,
+      "detail": "{\"ok\": true, \"violations\": [], \"sample\": {\"page_size\": 4096, \"free_pages\": 721758, \"available_mib\": 7835.762, \"inactive_pages\": 1276044, \"speculative_pages\": 8153, \"compressed_pages\": 489545, \"file_backed_pages\": 991708, \"swap_used_mb\": 119.0, \"swap_free_mb\": 905.0, \"pressure_level\": 1, \"memory_free_percent\": 70}, \"thresholds\": {\"start_reserve_mib\": 1536.0, \"runtime_floor_mib\": 512.0, \"max_swap_growth_mb\": 512.0, \"min_swap_free_start_mb\": 512.0, \"min_swap_free_runtime_mb\": 128.0, \"start_pressure_level\": 1, \"critical_pressure_level\": 2, \"required_disk_bytes\": 3585185056}}"
+    }
+  ],
+  "guard": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "observability",
+        "ok": true,
+        "detail": "all critical metrics present"
+      },
+      {
+        "name": "pressure",
+        "ok": true,
+        "detail": "level 1 (start requires 1)"
+      },
+      {
+        "name": "available_mib",
+        "ok": true,
+        "detail": "7835.762 MiB (start reserve 1536.0 MiB)"
+      },
+      {
+        "name": "swap_free",
+        "ok": true,
+        "detail": "905.0 MiB free (start minimum 512.0 MiB)"
+      },
+      {
+        "name": "swap_used",
+        "ok": true,
+        "detail": "119.0 MiB used (required for baseline)"
+      },
+      {
+        "name": "llama_processes",
+        "ok": true,
+        "detail": "no llama processes"
+      },
+      {
+        "name": "disk_free",
+        "ok": true,
+        "detail": "695972376576 bytes free (required 3585185056)"
+      }
+    ],
+    "violations": [],
+    "sample": {
+      "page_size": 4096,
+      "free_pages": 721758,
+      "available_mib": 7835.762,
+      "inactive_pages": 1276044,
+      "speculative_pages": 8153,
+      "compressed_pages": 489545,
+      "file_backed_pages": 991708,
+      "swap_used_mb": 119.0,
+      "swap_free_mb": 905.0,
+      "pressure_level": 1,
+      "memory_free_percent": 70
+    },
+    "sample_errors": [],
+    "sample_warnings": [],
+    "processes": [],
+    "zombies": [],
+    "process_error": null,
+    "thresholds": {
+      "start_reserve_mib": 1536.0,
+      "runtime_floor_mib": 512.0,
+      "max_swap_growth_mb": 512.0,
+      "min_swap_free_start_mb": 512.0,
+      "min_swap_free_runtime_mb": 128.0,
+      "start_pressure_level": 1,
+      "critical_pressure_level": 2,
+      "required_disk_bytes": 3585185056
+    },
+    "disk": {
+      "root": "/Users/ksevskayanzela/work/AICourse/gemini-task29",
+      "free_bytes": 695972376576
+    }
+  },
+  "all_ok": true,
+  "plan": "/Users/ksevskayanzela/work/AICourse/gemini-task29/results/m4.9_plan_20261210T170825Z/plan.json",
+  "run_dir": "/Users/ksevskayanzela/work/AICourse/gemini-task29/results/m419_ready_20261210T190107Z"
+}

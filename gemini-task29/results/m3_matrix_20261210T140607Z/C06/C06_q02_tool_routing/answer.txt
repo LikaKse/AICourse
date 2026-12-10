@@ -1,0 +1,20 @@
+[С5] [S1] source: gemini-task20/README.md, section: Публичные имена и маршрутизация, lines: 42-71
+
+Формат:
+
+```text
+<server_alias>__<original_tool_name>
+```
+
+Пример:
+
+```text
+catalog__search__search
+notes__search__search
+```
+
+`catalog__search` и `notes__search` имеют одинаковое оригинальное имя `search`.
+
+Вопрос: Как формируются публичные имена MCP-инструментов и почему catalog__search и notes__search не конфликтуют?
+
+Ответ:

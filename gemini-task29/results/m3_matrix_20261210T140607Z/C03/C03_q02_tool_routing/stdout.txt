@@ -1,0 +1,71 @@
+
+
+Loading model... |-\|/ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : /Users/ksevskayanzela/work/AICourse/gemini-task29/models/smollm2-360m/SmolLM2-360M-Instruct-Q4_K_M.gguf
+ftype      : Q4_K - Medium
+modalities : text
+using custom system prompt
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+[1m[32m
+> Контекст:
+[S1]
+source: gemini-task20/README.md
+section: Публичные имена и маршрутизация
+lines: 42-71
+
+## Публичные имена и маршрутизация
+
+Формат:
+
+```text
+<server_alias>__<original_tool_name>
+```
+
+Пример:
+
+```text
+catalog__search
+catalog__get_item
+notes__search
+notes__get_note
+notes__summarize
+filesystem__read_text_file
+```
+
+`catalog__search` и `notes__search` имеют одинаковое оригинальное и� ... (truncated)
+[0mПочему catalog__search и notes__search не конфликтуют:
+
+- Почему catalog__search не конфликтует:
+- Почему notes__search не конфликтует:
+
+Почему catalog__search не конфликтует:
+
+- Почему notes__search не конфликтует:
+- Почему catalog__search не конфликтует:
+
+Почему notes__search не конфликтует:
+
+- Почему catalog__
+[35m
+[ Prompt: 56.6 t/s | Generation: 7.2 t/s ]
+[0m
+
+Exiting...

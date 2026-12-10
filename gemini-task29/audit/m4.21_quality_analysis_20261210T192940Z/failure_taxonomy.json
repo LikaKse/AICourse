@@ -1,0 +1,168 @@
+{
+  "unusable_total": 93,
+  "reason_counts_all_unusable": {
+    "evidence_copy_suspected": 38,
+    "truncated": 38,
+    "citation_missing": 56,
+    "additional_facts_missing": 74,
+    "required_facts_missing": 64,
+    "citation_only_or_fragment": 28,
+    "unexpected_abstention": 1
+  },
+  "sole_blocker_counts": {
+    "required_facts_missing": 0,
+    "citation_missing": 4,
+    "truncated": 0,
+    "evidence_copy_suspected": 1,
+    "citation_only_or_fragment": 0,
+    "unexpected_abstention": 0,
+    "expected_abstention_missing": 0,
+    "evidence_insufficient": 0
+  },
+  "factual_but_unusable": 29,
+  "factual_but_unusable_reason_counts": {
+    "evidence_copy_suspected": 25,
+    "truncated": 15,
+    "citation_missing": 20,
+    "additional_facts_missing": 17
+  },
+  "blocker_combinations_unusable": [
+    {
+      "reasons": [
+        "citation_only_or_fragment",
+        "required_facts_missing"
+      ],
+      "count": 19
+    },
+    {
+      "reasons": [
+        "citation_missing",
+        "required_facts_missing"
+      ],
+      "count": 19
+    },
+    {
+      "reasons": [
+        "citation_missing",
+        "evidence_copy_suspected"
+      ],
+      "count": 9
+    },
+    {
+      "reasons": [
+        "evidence_copy_suspected",
+        "truncated"
+      ],
+      "count": 8
+    },
+    {
+      "reasons": [
+        "citation_missing",
+        "required_facts_missing",
+        "truncated"
+      ],
+      "count": 8
+    },
+    {
+      "reasons": [
+        "citation_missing",
+        "evidence_copy_suspected",
+        "truncated"
+      ],
+      "count": 7
+    },
+    {
+      "reasons": [
+        "citation_missing",
+        "evidence_copy_suspected",
+        "required_facts_missing",
+        "truncated"
+      ],
+      "count": 6
+    },
+    {
+      "reasons": [
+        "citation_only_or_fragment",
+        "evidence_copy_suspected",
+        "required_facts_missing",
+        "truncated"
+      ],
+      "count": 5
+    },
+    {
+      "reasons": [
+        "citation_missing"
+      ],
+      "count": 4
+    },
+    {
+      "reasons": [
+        "citation_only_or_fragment",
+        "required_facts_missing",
+        "truncated"
+      ],
+      "count": 4
+    },
+    {
+      "reasons": [
+        "citation_missing",
+        "evidence_copy_suspected",
+        "required_facts_missing"
+      ],
+      "count": 2
+    },
+    {
+      "reasons": [
+        "citation_missing",
+        "required_facts_missing",
+        "unexpected_abstention"
+      ],
+      "count": 1
+    },
+    {
+      "reasons": [
+        "evidence_copy_suspected"
+      ],
+      "count": 1
+    }
+  ],
+  "citation_only_blocking": 4,
+  "copy_and_factual": 25,
+  "truncated_and_factual": 15,
+  "truncated_stats": {
+    "n": 38,
+    "factual_rate": 0.3947,
+    "copy_rate": 0.6842,
+    "citation_fail_rate": 0.5526,
+    "avg_completion_tokens": 192.0,
+    "completion_tokens_counts": {
+      "192": 38
+    },
+    "avg_answer_chars": 445.6,
+    "models": {
+      "smollm2-360m-instruct-q4_k_m": 20,
+      "qwen2.5-0.5b-instruct-q4_k_m": 11,
+      "qwen2.5-0.5b-instruct-q8_0": 7
+    },
+    "prompts": {
+      "P1": 22,
+      "P2": 16
+    }
+  },
+  "not_truncated_stats": {
+    "n": 56,
+    "factual_rate": 0.2679,
+    "copy_rate": 0.2143,
+    "citation_fail_rate": 0.625,
+    "avg_completion_tokens": 58.9,
+    "avg_answer_chars": 174.7
+  },
+  "citation_categories": {
+    "citation_fail_total": 56,
+    "no_token_at_all": 48,
+    "numeric_label_only": 5,
+    "cyrillic_S_label": 2,
+    "source_header_only": 1
+  },
+  "quality_usable_rate_is_not_accuracy": "quality_usable requires facts+evidence+citations+no copy+no truncation+not citation-only"
+}

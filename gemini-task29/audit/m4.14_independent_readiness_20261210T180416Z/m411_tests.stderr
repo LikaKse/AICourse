@@ -1,0 +1,52 @@
+test_actual_m49_plan_is_accepted (tests.test_m411_safety.PlanSelectionTest.test_actual_m49_plan_is_accepted) ... ok
+test_bad_version_or_cell_is_rejected (tests.test_m411_safety.PlanSelectionTest.test_bad_version_or_cell_is_rejected) ... ok
+test_corrupt_manifest_fail_closed (tests.test_m411_safety.PlanSelectionTest.test_corrupt_manifest_fail_closed) ... ok
+test_direct_run_rejects_invalid_schema_plan (tests.test_m411_safety.PlanSelectionTest.test_direct_run_rejects_invalid_schema_plan) ... refused invalid plan: plan_version must be 'day29-m4.9'
+ok
+test_historical_plan_is_rejected (tests.test_m411_safety.PlanSelectionTest.test_historical_plan_is_rejected) ... ok
+test_historical_write_is_refused (tests.test_m411_safety.PlanSelectionTest.test_historical_write_is_refused) ... ok
+test_manifest_is_used_for_sha (tests.test_m411_safety.PlanSelectionTest.test_manifest_is_used_for_sha) ... ok
+test_missing_sha_and_manifest_fail_closed (tests.test_m411_safety.PlanSelectionTest.test_missing_sha_and_manifest_fail_closed) ... ok
+test_plan_historical_output_is_refused_before_tokenizer (tests.test_m411_safety.PlanSelectionTest.test_plan_historical_output_is_refused_before_tokenizer) ... REFUSED: --plan-out points at a historical artifact
+ok
+test_plan_requires_explicit_output (tests.test_m411_safety.PlanSelectionTest.test_plan_requires_explicit_output) ... REFUSED: --plan requires explicit --plan-out
+ok
+test_refresh_historical_is_refused (tests.test_m411_safety.PlanSelectionTest.test_refresh_historical_is_refused) ... REFUSED: --refresh cannot use a historical plan as input
+ok
+test_refresh_requires_explicit_output (tests.test_m411_safety.PlanSelectionTest.test_refresh_requires_explicit_output) ... REFUSED: --refresh requires explicit --plan-out
+ok
+test_resume_requires_plan_path (tests.test_m411_safety.PlanSelectionTest.test_resume_requires_plan_path) ... REFUSED: --run requires explicit --plan-path
+ok
+test_resume_uses_explicit_plan (tests.test_m411_safety.PlanSelectionTest.test_resume_uses_explicit_plan) ... ok
+test_run_requires_plan_path (tests.test_m411_safety.PlanSelectionTest.test_run_requires_plan_path) ... REFUSED: --run requires explicit --plan-path
+ok
+test_run_uses_explicit_plan (tests.test_m411_safety.PlanSelectionTest.test_run_uses_explicit_plan) ... ok
+test_run_with_wrong_sha_does_not_run (tests.test_m411_safety.PlanSelectionTest.test_run_with_wrong_sha_does_not_run) ... REFUSED: explicit --plan-sha256 conflicts with manifest plan_sha256
+ok
+test_write_plan_refuses_existing_target (tests.test_m411_safety.PlanSelectionTest.test_write_plan_refuses_existing_target) ... ok
+test_wrong_sha_is_rejected (tests.test_m411_safety.PlanSelectionTest.test_wrong_sha_is_rejected) ... ok
+test_all_overflow_cells_are_excluded_without_spawn (tests.test_m411_safety.RunnerSafetyTest.test_all_overflow_cells_are_excluded_without_spawn) ... ok
+test_failed_cell_is_not_retried (tests.test_m411_safety.RunnerSafetyTest.test_failed_cell_is_not_retried) ... ok
+test_fresh_run_creates_binding_without_preexisting_journal (tests.test_m411_safety.RunnerSafetyTest.test_fresh_run_creates_binding_without_preexisting_journal) ... ok
+test_guard_fail_before_first_cell_prevents_spawn (tests.test_m411_safety.RunnerSafetyTest.test_guard_fail_before_first_cell_prevents_spawn) ... ok
+test_guard_runs_before_second_cell_and_stops_it (tests.test_m411_safety.RunnerSafetyTest.test_guard_runs_before_second_cell_and_stops_it) ... ok
+test_resume_corrupt_journal_is_fail_closed (tests.test_m411_safety.RunnerSafetyTest.test_resume_corrupt_journal_is_fail_closed) ... resume refused: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpn2ltkee9/run/runs.jsonl:1: invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+ok
+test_resume_corrupt_run_meta_is_fail_closed (tests.test_m411_safety.RunnerSafetyTest.test_resume_corrupt_run_meta_is_fail_closed) ... resume refused: invalid run_meta.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+ok
+test_resume_missing_run_meta_is_fail_closed (tests.test_m411_safety.RunnerSafetyTest.test_resume_missing_run_meta_is_fail_closed) ... resume refused: missing plan binding /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpy9qrrxig/run/run_meta.json
+ok
+test_resume_run_meta_file_hash_mismatch_is_fail_closed (tests.test_m411_safety.RunnerSafetyTest.test_resume_run_meta_file_hash_mismatch_is_fail_closed) ... resume refused: run_meta plan file hash mismatch
+ok
+test_resume_source_plan_hash_mismatch_is_fail_closed (tests.test_m411_safety.RunnerSafetyTest.test_resume_source_plan_hash_mismatch_is_fail_closed) ... resume refused: source plan hash mismatch
+ok
+test_resume_with_correct_hashes (tests.test_m411_safety.RunnerSafetyTest.test_resume_with_correct_hashes) ... ok
+test_resume_wrong_plan_hash_is_fail_closed (tests.test_m411_safety.RunnerSafetyTest.test_resume_wrong_plan_hash_is_fail_closed) ... resume refused: plan hash mismatch
+ok
+test_resume_wrong_row_hash_is_fail_closed (tests.test_m411_safety.RunnerSafetyTest.test_resume_wrong_row_hash_is_fail_closed) ... resume refused: data_integrity_error for C01_q01: prompt_sha256 mismatch
+ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.867s
+
+OK

@@ -1,0 +1,28 @@
+{
+  "journal_rows": 120,
+  "unique_run_ids": 120,
+  "planned_rows": 94,
+  "overflow_rows": 26,
+  "completed_valid": 94,
+  "failed": 0,
+  "summary_attempts": {
+    "total": 94,
+    "completed_valid": 94,
+    "guard_interrupted": 0,
+    "timeout": 0,
+    "failed": 0,
+    "interrupted": 0,
+    "context_overflow_rows": 26,
+    "termination_failed": 0
+  },
+  "planned_with_complete_artifacts": 94,
+  "missing_artifacts": [],
+  "summary_sha256": "4ff2a2c2b6a92c6720f9cea8655a9074303160e4490ae257d34db18550597a52",
+  "runs_sha256": "abaa06888dbd588edbc55a18708f49d17db5a9a72f5f6e8a53b4e7ecc4a8d769",
+  "progress_sha256": "eacf473cd207af3dcb10959d9272a1bdc0ca69f5bd790595c86c886da2e72fbe",
+  "plan_sha256": "a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651",
+  "run_meta_sha256": "4679e6fd38c7c29c42cba19c538084e77f4d59c93ce3a0253e5bc155bec6b68c",
+  "no_symlinks": true,
+  "no_hardlinks": true,
+  "tmp_files": []
+}

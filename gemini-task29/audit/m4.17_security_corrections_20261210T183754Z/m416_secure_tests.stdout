@@ -1,0 +1,122 @@
+[matrix] C01_q01 qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpp4xqle32/run
+[matrix] C01_q01 qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] C01_q01 qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] C01_q01 qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmplk77tg3a/run
+[matrix] C01_q01 qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp3u1n1v7s/run
+[matrix] C01_q02 qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=2 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpdro_q8yh/run
+[matrix] C01_q01 qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp45uejfbq/run
+[matrix] C01_q06_profile_b smollm2-360m-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=527
+[matrix] C01_q07_intent smollm2-360m-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=467
+[matrix] C01_q08_content_text smollm2-360m-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=594
+[matrix] C01_q09_demo_observations smollm2-360m-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=712
+[matrix] C01_q10_model_payload smollm2-360m-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=617
+[matrix] C02_q06_profile_b smollm2-360m-instruct-q4_k_m ctx=1024 P2 top1 prompt_tokens_plan=785
+[matrix] C02_q07_intent smollm2-360m-instruct-q4_k_m ctx=1024 P2 top1 prompt_tokens_plan=725
+[matrix] C03_q01_mcp_servers smollm2-360m-instruct-q4_k_m ctx=2048 P1 top3 prompt_tokens_plan=1623
+[matrix] C03_q03_task_errors smollm2-360m-instruct-q4_k_m ctx=2048 P1 top5 prompt_tokens_plan=1550
+[matrix] C03_q04_fetched_at smollm2-360m-instruct-q4_k_m ctx=2048 P1 top5 prompt_tokens_plan=1661
+[matrix] C03_q05_memory_layers smollm2-360m-instruct-q4_k_m ctx=2048 P1 top3 prompt_tokens_plan=1675
+[matrix] C03_q06_profile_b smollm2-360m-instruct-q4_k_m ctx=2048 P1 top3 prompt_tokens_plan=1343
+[matrix] C03_q07_intent smollm2-360m-instruct-q4_k_m ctx=2048 P1 top3 prompt_tokens_plan=826
+[matrix] C03_q08_content_text smollm2-360m-instruct-q4_k_m ctx=2048 P1 top3 prompt_tokens_plan=1115
+[matrix] C03_q09_demo_observations smollm2-360m-instruct-q4_k_m ctx=2048 P1 top3 prompt_tokens_plan=1019
+[matrix] C03_q10_model_payload smollm2-360m-instruct-q4_k_m ctx=2048 P1 top3 prompt_tokens_plan=1214
+[matrix] C04_q03_task_errors smollm2-360m-instruct-q4_k_m ctx=2048 P2 top5 prompt_tokens_plan=1808
+[matrix] C04_q06_profile_b smollm2-360m-instruct-q4_k_m ctx=2048 P2 top3 prompt_tokens_plan=1601
+[matrix] C04_q07_intent smollm2-360m-instruct-q4_k_m ctx=2048 P2 top3 prompt_tokens_plan=1084
+[matrix] C04_q08_content_text smollm2-360m-instruct-q4_k_m ctx=2048 P2 top3 prompt_tokens_plan=1373
+[matrix] C04_q09_demo_observations smollm2-360m-instruct-q4_k_m ctx=2048 P2 top3 prompt_tokens_plan=1277
+[matrix] C04_q10_model_payload smollm2-360m-instruct-q4_k_m ctx=2048 P2 top3 prompt_tokens_plan=1472
+[matrix] C05_q01_mcp_servers qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=515
+[matrix] C05_q02_tool_routing qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=470
+[matrix] C05_q05_memory_layers qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=488
+[matrix] C05_q06_profile_b qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=264
+[matrix] C05_q07_intent qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=250
+[matrix] C05_q08_content_text qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=344
+[matrix] C05_q09_demo_observations qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=378
+[matrix] C05_q10_model_payload qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=372
+[matrix] C06_q01_mcp_servers qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P2 top1 prompt_tokens_plan=637
+[matrix] C06_q02_tool_routing qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P2 top1 prompt_tokens_plan=592
+[matrix] C06_q05_memory_layers qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P2 top1 prompt_tokens_plan=610
+[matrix] C06_q06_profile_b qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P2 top1 prompt_tokens_plan=386
+[matrix] C06_q07_intent qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P2 top1 prompt_tokens_plan=372
+[matrix] C06_q08_content_text qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P2 top1 prompt_tokens_plan=466
+[matrix] C06_q09_demo_observations qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P2 top1 prompt_tokens_plan=500
+[matrix] C06_q10_model_payload qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P2 top1 prompt_tokens_plan=494
+[matrix] C07_q01_mcp_servers qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P1 top3 prompt_tokens_plan=947
+[matrix] C07_q02_tool_routing qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P1 top3 prompt_tokens_plan=1051
+[matrix] C07_q03_task_errors qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P1 top5 prompt_tokens_plan=940
+[matrix] C07_q04_fetched_at qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P1 top5 prompt_tokens_plan=1171
+[matrix] C07_q05_memory_layers qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P1 top3 prompt_tokens_plan=893
+[matrix] C07_q06_profile_b qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P1 top3 prompt_tokens_plan=689
+[matrix] C07_q07_intent qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P1 top3 prompt_tokens_plan=539
+[matrix] C07_q08_content_text qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P1 top3 prompt_tokens_plan=773
+[matrix] C07_q09_demo_observations qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P1 top3 prompt_tokens_plan=554
+[matrix] C07_q10_model_payload qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P1 top3 prompt_tokens_plan=872
+[matrix] C08_q01_mcp_servers qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P2 top3 prompt_tokens_plan=1069
+[matrix] C08_q02_tool_routing qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P2 top3 prompt_tokens_plan=1173
+[matrix] C08_q03_task_errors qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P2 top5 prompt_tokens_plan=1062
+[matrix] C08_q04_fetched_at qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P2 top5 prompt_tokens_plan=1293
+[matrix] C08_q05_memory_layers qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P2 top3 prompt_tokens_plan=1015
+[matrix] C08_q06_profile_b qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P2 top3 prompt_tokens_plan=811
+[matrix] C08_q07_intent qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P2 top3 prompt_tokens_plan=661
+[matrix] C08_q08_content_text qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P2 top3 prompt_tokens_plan=895
+[matrix] C08_q09_demo_observations qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P2 top3 prompt_tokens_plan=676
+[matrix] C08_q10_model_payload qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P2 top3 prompt_tokens_plan=994
+[matrix] C09_q01_mcp_servers qwen2.5-0.5b-instruct-q8_0 ctx=1024 P1 top1 prompt_tokens_plan=515
+[matrix] C09_q02_tool_routing qwen2.5-0.5b-instruct-q8_0 ctx=1024 P1 top1 prompt_tokens_plan=470
+[matrix] C09_q05_memory_layers qwen2.5-0.5b-instruct-q8_0 ctx=1024 P1 top1 prompt_tokens_plan=488
+[matrix] C09_q06_profile_b qwen2.5-0.5b-instruct-q8_0 ctx=1024 P1 top1 prompt_tokens_plan=264
+[matrix] C09_q07_intent qwen2.5-0.5b-instruct-q8_0 ctx=1024 P1 top1 prompt_tokens_plan=250
+[matrix] C09_q08_content_text qwen2.5-0.5b-instruct-q8_0 ctx=1024 P1 top1 prompt_tokens_plan=344
+[matrix] C09_q09_demo_observations qwen2.5-0.5b-instruct-q8_0 ctx=1024 P1 top1 prompt_tokens_plan=378
+[matrix] C09_q10_model_payload qwen2.5-0.5b-instruct-q8_0 ctx=1024 P1 top1 prompt_tokens_plan=372
+[matrix] C10_q01_mcp_servers qwen2.5-0.5b-instruct-q8_0 ctx=1024 P2 top1 prompt_tokens_plan=637
+[matrix] C10_q02_tool_routing qwen2.5-0.5b-instruct-q8_0 ctx=1024 P2 top1 prompt_tokens_plan=592
+[matrix] C10_q05_memory_layers qwen2.5-0.5b-instruct-q8_0 ctx=1024 P2 top1 prompt_tokens_plan=610
+[matrix] C10_q06_profile_b qwen2.5-0.5b-instruct-q8_0 ctx=1024 P2 top1 prompt_tokens_plan=386
+[matrix] C10_q07_intent qwen2.5-0.5b-instruct-q8_0 ctx=1024 P2 top1 prompt_tokens_plan=372
+[matrix] C10_q08_content_text qwen2.5-0.5b-instruct-q8_0 ctx=1024 P2 top1 prompt_tokens_plan=466
+[matrix] C10_q09_demo_observations qwen2.5-0.5b-instruct-q8_0 ctx=1024 P2 top1 prompt_tokens_plan=500
+[matrix] C10_q10_model_payload qwen2.5-0.5b-instruct-q8_0 ctx=1024 P2 top1 prompt_tokens_plan=494
+[matrix] C11_q01_mcp_servers qwen2.5-0.5b-instruct-q8_0 ctx=2048 P1 top3 prompt_tokens_plan=947
+[matrix] C11_q02_tool_routing qwen2.5-0.5b-instruct-q8_0 ctx=2048 P1 top3 prompt_tokens_plan=1051
+[matrix] C11_q03_task_errors qwen2.5-0.5b-instruct-q8_0 ctx=2048 P1 top5 prompt_tokens_plan=940
+[matrix] C11_q04_fetched_at qwen2.5-0.5b-instruct-q8_0 ctx=2048 P1 top5 prompt_tokens_plan=1171
+[matrix] C11_q05_memory_layers qwen2.5-0.5b-instruct-q8_0 ctx=2048 P1 top3 prompt_tokens_plan=893
+[matrix] C11_q06_profile_b qwen2.5-0.5b-instruct-q8_0 ctx=2048 P1 top3 prompt_tokens_plan=689
+[matrix] C11_q07_intent qwen2.5-0.5b-instruct-q8_0 ctx=2048 P1 top3 prompt_tokens_plan=539
+[matrix] C11_q08_content_text qwen2.5-0.5b-instruct-q8_0 ctx=2048 P1 top3 prompt_tokens_plan=773
+[matrix] C11_q09_demo_observations qwen2.5-0.5b-instruct-q8_0 ctx=2048 P1 top3 prompt_tokens_plan=554
+[matrix] C11_q10_model_payload qwen2.5-0.5b-instruct-q8_0 ctx=2048 P1 top3 prompt_tokens_plan=872
+[matrix] C12_q01_mcp_servers qwen2.5-0.5b-instruct-q8_0 ctx=2048 P2 top3 prompt_tokens_plan=1069
+[matrix] C12_q02_tool_routing qwen2.5-0.5b-instruct-q8_0 ctx=2048 P2 top3 prompt_tokens_plan=1173
+[matrix] C12_q03_task_errors qwen2.5-0.5b-instruct-q8_0 ctx=2048 P2 top5 prompt_tokens_plan=1062
+[matrix] C12_q04_fetched_at qwen2.5-0.5b-instruct-q8_0 ctx=2048 P2 top5 prompt_tokens_plan=1293
+[matrix] C12_q05_memory_layers qwen2.5-0.5b-instruct-q8_0 ctx=2048 P2 top3 prompt_tokens_plan=1015
+[matrix] C12_q06_profile_b qwen2.5-0.5b-instruct-q8_0 ctx=2048 P2 top3 prompt_tokens_plan=811
+[matrix] C12_q07_intent qwen2.5-0.5b-instruct-q8_0 ctx=2048 P2 top3 prompt_tokens_plan=661
+[matrix] C12_q08_content_text qwen2.5-0.5b-instruct-q8_0 ctx=2048 P2 top3 prompt_tokens_plan=895
+[matrix] C12_q09_demo_observations qwen2.5-0.5b-instruct-q8_0 ctx=2048 P2 top3 prompt_tokens_plan=676
+[matrix] C12_q10_model_payload qwen2.5-0.5b-instruct-q8_0 ctx=2048 P2 top3 prompt_tokens_plan=994
+[matrix] completed_valid=94 overflow=26 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpfg7c8k_m/m3_matrix_synthetic
+[matrix] C01_q01 qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped={'stage': 'preflight', 'run_id': 'C01_q02', 'config_id': 'C01', 'violations': ['pressure'], 'checks': []}
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmplybhv_dh/run
+[matrix] completed_valid=0 overflow=0 stopped={'stage': 'external_signal', 'signal': 'SIGTERM', 'run_id': 'C01_q01'}
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpmk91sohx/run
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpdo511j_y/run
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpdo511j_y/run

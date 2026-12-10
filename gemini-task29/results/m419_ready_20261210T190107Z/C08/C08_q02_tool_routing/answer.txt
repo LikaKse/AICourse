@@ -1,0 +1,30 @@
+[S1]
+source: gemini-task20/README.md
+section: Публичные имена и маршрутизация
+
+```text
+<server_alias>__<original_tool_name>
+```
+
+Пример:
+
+```text
+catalog__search
+catalog__get_item
+notes__search
+notes__get_note
+notes__summarize
+filesystem__read_text_file
+```
+
+`catalog__search` и `notes__search` имеют одинаковое оригинальное имя `search`.
+
+[S2]
+source: gemini-task20/README.md
+section: State-machine FlowAgent
+
+```text
+classify_intent(query: str) -> Intent:
+    """Явные правила намерения; не скрытая эвристика в глубине агента."""
+    text = query.casefold()
+    wants_context = any(word in text for word in ("контекст

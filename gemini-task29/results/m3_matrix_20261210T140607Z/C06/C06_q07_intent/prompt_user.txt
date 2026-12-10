@@ -1,0 +1,15 @@
+Контекст:
+[S1]
+source: gemini-task20/flow_agent.py
+section: Intent
+lines: 26-30
+
+@dataclass(frozen=True)
+class Intent:
+    context: bool
+    catalog: bool
+    notes: bool
+
+Вопрос: Какие поля входят в dataclass Intent в flow_agent.py?
+
+Ответ:

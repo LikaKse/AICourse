@@ -1,0 +1,74 @@
+
+
+Loading model... |-\|/-\|/ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : /Users/ksevskayanzela/work/AICourse/gemini-task27/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q4_k_m.gguf
+ftype      : Q4_K - Medium
+modalities : text
+using custom system prompt
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+[1m[32m
+> Контекст:
+[S1]
+source: gemini-task18/DEMO.md
+section: 2. Демонстрационный запуск
+lines: 36-50
+
+## 2. Демонстрационный запуск
+
+```bash
+./demo.sh
+```
+
+Что показать:
+
+- четыре строки `run #1..#4`;
+- одинаковый `observed_at` от Open-Meteo;
+- разные `fetched_at` — приложение учитывает каждый запуск;
+- `report #1` с двумя записями;
+- `report #2` с четырьм� ... (truncated)
+[0m[S1]...[S5]
+[1]...[S5]
+[2]...[S5]
+[3]...[S5]
+[4]...[S5]
+[5]...[S5]
+[6]...[S5]
+[7]...[S5]
+[8]...[S5]
+[9]...[S5]
+[10]...[S5]
+[11]...[S5]
+[12]...[S5]
+[13]...[S5]
+[14]...[S5]
+[15]...[S5]
+[16]...[S5]
+[17]...[S5]
+[18]...[S5]
+[19]...[S5]
+[20]...[S5]
+[21]...[S5]
+[22
+[35m
+[ Prompt: 142.1 t/s | Generation: 31.8 t/s ]
+[0m
+
+Exiting...

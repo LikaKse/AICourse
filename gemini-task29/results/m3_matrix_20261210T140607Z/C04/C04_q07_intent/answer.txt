@@ -1,0 +1,12 @@
+Поля входят в dataclass Intent в flow_agent.py, которые применяются для получения данных из контекста.
+
+Поля:
+- context: переводится в dataclass Intent
+- catalog: переводится в dataclass Intent
+- notes: переводится в dataclass Intent
+
+Поля для получения данных:
+- item: переводится в dataclass Intent
+- summary: переводится в dataclass Intent
+
+Поля для получения данных из

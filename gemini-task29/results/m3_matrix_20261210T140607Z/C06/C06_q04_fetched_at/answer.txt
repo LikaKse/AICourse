@@ -1,0 +1,2 @@
+ObservationStore фильтрует периоды в read_observations и build_report с помощью WHERE fetched_at >= ? AND fetched_at <= ?.
+Это условие позволяет выбрать только записи, которые были добавлены после определенного времени, и не были удалены до этого.

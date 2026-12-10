@@ -1,0 +1,11 @@
+День 20. Orchestration MCP
+
+Один агент работает с тремя сервером:
+
+| Alias | Сервер | Инструменты |
+|---|---|---|
+| `catalog` | собственный Python | `search`, `get_item` |
+| `notes` | собственный Python | `search`, `get_note`, `summarize` |
+| `filesystem` | официальный `@modelcontextprotocol/server-filesystem@2.4.0` | read-only инструменты, включая `read_text_file` |
+
+**

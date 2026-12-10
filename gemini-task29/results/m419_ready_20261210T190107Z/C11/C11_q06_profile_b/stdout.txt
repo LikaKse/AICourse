@@ -1,0 +1,51 @@
+
+
+Loading model... |-\|/- 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : /Users/ksevskayanzela/work/AICourse/gemini-task29/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q8_0.gguf
+ftype      : Q8_0
+modalities : text
+using custom system prompt
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+[1m[32m
+> Контекст:
+[S1]
+source: gemini-task12/results/personalization/report.md
+section: Профиль B
+lines: 86-88
+
+## Профиль B
+
+Предпочтения: length: подробно, code: не показывать, style: формальный.
+
+[S2]
+source: gemini-task12/README.md
+section: День 12. Персонализация ассистента
+lines: 1-5
+
+# День 12. Персонализация ассистента
+
+Проект создан на основе Дня 11; к� ... (truncated)
+[0m[S1] [source: gemini-task12/results/personalization/report.md] [S2] [source: gemini-task12/README.md] [S3] [source: gemini-task12/README.md]
+[35m
+[ Prompt: 137.8 t/s | Generation: 31.2 t/s ]
+[0m
+
+Exiting...

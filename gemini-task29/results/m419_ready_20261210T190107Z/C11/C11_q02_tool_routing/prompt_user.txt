@@ -1,0 +1,86 @@
+Контекст:
+[S1]
+source: gemini-task20/README.md
+section: Публичные имена и маршрутизация
+lines: 42-71
+
+## Публичные имена и маршрутизация
+
+Формат:
+
+```text
+<server_alias>__<original_tool_name>
+```
+
+Пример:
+
+```text
+catalog__search
+catalog__get_item
+notes__search
+notes__get_note
+notes__summarize
+filesystem__read_text_file
+```
+
+`catalog__search` и `notes__search` имеют одинаковое оригинальное имя `search`.
+Маршрут хранится в точной таблице:
+
+```python
+routes["catalog__search"] = ToolRoute("catalog__search", "catalog", "search")
+routes["notes__search"] = ToolRoute("notes__search", "notes", "search")
+```
+
+Во время вызова менеджер берёт готовый `ToolRoute` из словаря. Он не парсит
+публичное имя и не угадывает сервер. Поэтому одинаковые имена на разных
+серверах не создают неоднозначности.
+
+[S2]
+source: gemini-task20/README.md
+section: State-machine FlowAgent
+lines: 73-93
+
+## State-machine FlowAgent
+
+`classify_intent(query)` явно определяет:
+
+- `context` — упоминание контекста/файла/закупки;
+- `catalog` — упоминание каталога/товара/ноутбука;
+- `notes` — упоминание заметки.
+
+`choose_action(state, intent)` выбирает следующий шаг только при необходимости:
+
+1. контекст, если он запрошен и ещё не прочитан;
+2. каталог, если он запрошен и ещё не найден;
+3. товар, если поиск вернул непустой список;
+4. заметки, если они запрошены и ещё не найдены;
+5. заметка, если поиск вернул непустой список;
+6. резюме, если есть выбранная заметка.
+
+Шесть вызовов — это пример полного запроса, а не жёстко зашитый цикл.
+Если `catalog` недоступен, шаги каталога пропускаются, а `notes` и
+`filesystem` продолжаются. Если `search` вернул пустой список, зависимые
+`get_item`/`get_note`/`summarize` не вызываются.
+
+[S3]
+source: gemini-task20/flow_agent.py
+section: classify_intent
+lines: 33-45
+
+def classify_intent(query: str) -> Intent:
+    """Явные правила намерения; не скрытая эвристика в глубине агента."""
+    text = query.casefold()
+    wants_context = any(word in text for word in ("контекст", "context", "файл", "file", "закупк"))
+    wants_notes = any(word in text for word in ("заметк", "note", "notes"))
+    explicit_catalog = any(word in text for word in ("каталог", "catalog", "товар", "product", "ноутбук"))
+    # "laptop" — поисковый термин; если запрос явно про заметки, не включаем каталог.
+    wants_catalog = explicit_catalog or ("laptop" in text and not wants_notes)
+    if not (wants_context or wants_catalog or wants_notes):
+        # Общий запрос: пробуем оба содержательных источника, без файла.
+        wants_catalog = True
+        wants_notes = True
+    return Intent(context=wants_context, catalog=wants_catalog, notes=wants_notes)
+
+Вопрос: Как формируются публичные имена MCP-инструментов и почему catalog__search и notes__search не конфликтуют?
+
+Ответ:

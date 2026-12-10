@@ -1,0 +1,26 @@
+..........resume refused: plan hash mismatch
+..REFUSED: --run requires explicit --plan-path
+....REFUSED: --run requires explicit --plan-path
+.REFUSED: --run requires explicit --plan-path
+.REFUSED: explicit --plan-sha256 conflicts with manifest plan_sha256
+..resume refused: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpnm7sl8mt/run/runs.jsonl:1: invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+.resume refused: invalid run_meta.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+.resume refused: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp5xzgx7ud/run/runs.jsonl:2: duplicate run_id C01_q01
+.resume refused: missing plan binding in /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpig0aiw9u/run
+.resume refused: source plan hash mismatch
+.resume refused: data_integrity_error for C01_q02: artifacts without journal row: answer.txt, metrics.json
+.resume refused: data_integrity_error for C01_q01: identity mismatch: config_id
+resume refused: data_integrity_error for C01_q01: identity mismatch: model_key
+resume refused: data_integrity_error for C01_q01: identity mismatch: context_size
+resume refused: data_integrity_error for C01_q01: identity mismatch: question_id
+resume refused: data_integrity_error for C01_q01: identity mismatch: prompt_id
+.resume refused: run_meta plan file hash mismatch
+.resume refused: run_meta plan hash mismatch
+.resume refused: data_integrity_error for C01_q01: plan_sha256 mismatch
+.resume refused: data_integrity_error for C01_q01: prompt_sha256 mismatch
+.resume refused: unknown run_id C99_q99
+.
+----------------------------------------------------------------------
+Ran 32 tests in 5.236s
+
+OK

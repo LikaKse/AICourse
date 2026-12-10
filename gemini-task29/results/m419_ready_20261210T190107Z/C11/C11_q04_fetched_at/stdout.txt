@@ -1,0 +1,52 @@
+
+
+Loading model... |-\|/-\| 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : /Users/ksevskayanzela/work/AICourse/gemini-task29/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q8_0.gguf
+ftype      : Q8_0
+modalities : text
+using custom system prompt
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+[1m[32m
+> Контекст:
+[S1]
+source: gemini-task18/storage.py
+section: ObservationStore
+lines: 132-157
+
+                source=row["source"],
+            )
+            for row in rows
+        ]
+
+    def build_report(self, period_start: str, period_end: str) -> Report:
+        start, end = self._period(period_start, period_end)
+        with self._lock, self._conn:
+            aggregate = self._conn.execute(
+                """
+                SELECT
+                    COUNT(*) AS record_count,
+        ... (truncated)
+[0mПо полю `period_start` и `period_end` фильтрует периоды в read_observations и build_report, так как они являются фильтрами для получения данных по определенным периодам.
+[35m
+[ Prompt: 126.3 t/s | Generation: 28.8 t/s ]
+[0m
+
+Exiting...

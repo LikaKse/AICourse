@@ -1,0 +1,5 @@
+Три MCP-сервера и их alias используются агентом Дня 20:
+
+1. `catalog` - собственный Python
+2. `notes` - собственный Python
+3. `filesystem` - официальный `@modelcontextprotocol/server-filesystem@2.4.0`

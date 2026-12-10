@@ -1,0 +1,12 @@
+{
+  "mocked": true,
+  "code": 0,
+  "spawned": 94,
+  "journal_rows": 120,
+  "overflow_rows": 26,
+  "summary_completed_valid": 94,
+  "summary_context_overflow": 26,
+  "summary_planned": 94,
+  "resume_meta_created": true,
+  "prepared_dir_touched": false
+}

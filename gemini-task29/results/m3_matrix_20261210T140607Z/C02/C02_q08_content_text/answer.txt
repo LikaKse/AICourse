@@ -1,0 +1,11 @@
+Как _content_text в mcp_client.py собирает текст из result.content?
+
+Почему _content_text в mcp_client.py собирает текст из result.content?
+
+Почему _content_text в mcp_client.py собирает текст из result.content?
+
+Почему _content_text в mcp_client.py собирает текст из result.content?
+
+Почему _content_text в mcp_client.py собирает текст из result.content?
+
+Почему _content_text в mcp_client.py с

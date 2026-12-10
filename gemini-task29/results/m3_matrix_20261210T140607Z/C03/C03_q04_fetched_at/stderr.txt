@@ -1,0 +1,271 @@
+[34m0.00.004.851[0m [32mI [0mcmn  common_param: common_params_print_info: build 13044 (d9fdc03b8) with AppleClang 17.0.0.17000013 for Darwin x86_64
+[34m0.00.004.857[0m [32mI [0mcmn  common_param: common_params_print_info: verbosity = 4 (adjust with the `-lv N` CLI arg)
+[34m0.00.004.858[0m [32mI [0mcmn  common_param: device_info:
+[34m0.00.004.860[0m [32mI [0mcmn  common_param:   - BLAS    : Accelerate (0 MiB, 0 MiB free)
+[34m0.00.004.881[0m [32mI [0mcmn  common_param:   - CPU     : Intel(R) Core(TM) i5-1038NG7 CPU @ 2.00GHz (16384 MiB, 16384 MiB free)
+[34m0.00.004.975[0m [32mI [0mcmn  common_param: system_info: n_threads = 2 (n_threads_batch = 2) / 8 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | ACCELERATE = 1 | REPACK = 1 | 
+[34m0.00.005.093[0m [32mI [0msrv  init_listene: running without SSL
+[34m0.00.006.137[0m [32mI [0msrv          init: using 7 threads for HTTP server
+[34m0.00.006.248[0m [35mW srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)[0m
+[34m0.00.007.927[0m [32mI [0msrv    load_model: loading model '/Users/ksevskayanzela/work/AICourse/gemini-task29/models/smollm2-360m/SmolLM2-360M-Instruct-Q4_K_M.gguf'
+[34m0.00.007.934[0m [32mI [0msrv    load_model: local path '/Users/ksevskayanzela/work/AICourse/gemini-task29/models/smollm2-360m/SmolLM2-360M-Instruct-Q4_K_M.gguf'
+[34m0.00.007.970[0m [32mI [0mcmn  common_fit_a: fitting params to device memory ...
+[34m0.00.007.970[0m [32mI [0mcmn  common_fit_a: (for bugs during this step try to reproduce them with -fit off, or provide --verbose logs if the bug only occurs with -fit on)
+[34m0.00.008.037[0m [32mI [0mcommon_params_fit_impl: getting device memory data for initial parameters:
+[34m0.00.119.002[0m [32mI [0mcommon_memory_breakdown_print: | memory breakdown [MiB] | total   free    self   model   context   compute    unaccounted |
+[34m0.00.119.010[0m [32mI [0mcommon_memory_breakdown_print: |   - Host               |                  321 =   235 +      80 +       6                |
+[34m0.00.119.011[0m [32mI [0mcommon_memory_breakdown_print: |   - CPU_REPACK         |                   21 =    21 +       0 +       0                |
+[34m0.00.126.239[0m [32mI [0mcommon_params_fit_impl: projected to use 321 MiB of host memory vs. 16384 MiB of total host memory
+[34m0.00.126.248[0m [32mI [0mcommon_params_fit_impl: will leave 16062 >= 1024 MiB of system memory, no changes needed
+[34m0.00.126.249[0m [32mI [0mcommon_fit_params: successfully fit params to free device memory
+[34m0.00.126.254[0m [32mI [0mcommon_fit_params: fitting params to free memory took 0.12 seconds
+[34m0.00.155.445[0m [32mI [0mllama_model_loader: loaded meta data with 33 key-value pairs and 290 tensors from /Users/ksevskayanzela/work/AICourse/gemini-task29/models/smollm2-360m/SmolLM2-360M-Instruct-Q4_K_M.gguf (version GGUF V3 (latest))
+[34m0.00.155.468[0m [32mI [0mllama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+[34m0.00.155.486[0m [32mI [0mllama_model_loader: - kv   0:                       general.architecture str              = llama
+[34m0.00.155.487[0m [32mI [0mllama_model_loader: - kv   1:                               general.type str              = model
+[34m0.00.155.488[0m [32mI [0mllama_model_loader: - kv   2:                               general.name str              = SmolLM2 360M Instruct
+[34m0.00.155.488[0m [32mI [0mllama_model_loader: - kv   3:                       general.organization str              = HuggingFaceTB
+[34m0.00.155.489[0m [32mI [0mllama_model_loader: - kv   4:                           general.finetune str              = Instruct
+[34m0.00.155.490[0m [32mI [0mllama_model_loader: - kv   5:                           general.basename str              = SmolLM2
+[34m0.00.155.491[0m [32mI [0mllama_model_loader: - kv   6:                         general.size_label str              = 360M
+[34m0.00.155.492[0m [32mI [0mllama_model_loader: - kv   7:                          llama.block_count u32              = 32
+[34m0.00.155.493[0m [32mI [0mllama_model_loader: - kv   8:                       llama.context_length u32              = 8192
+[34m0.00.155.494[0m [32mI [0mllama_model_loader: - kv   9:                     llama.embedding_length u32              = 960
+[34m0.00.155.495[0m [32mI [0mllama_model_loader: - kv  10:                  llama.feed_forward_length u32              = 2560
+[34m0.00.155.496[0m [32mI [0mllama_model_loader: - kv  11:                 llama.attention.head_count u32              = 15
+[34m0.00.155.496[0m [32mI [0mllama_model_loader: - kv  12:              llama.attention.head_count_kv u32              = 5
+[34m0.00.155.499[0m [32mI [0mllama_model_loader: - kv  13:                       llama.rope.freq_base f32              = 100000.000000
+[34m0.00.155.501[0m [32mI [0mllama_model_loader: - kv  14:     llama.attention.layer_norm_rms_epsilon f32              = 0.000010
+[34m0.00.155.502[0m [32mI [0mllama_model_loader: - kv  15:                 llama.attention.key_length u32              = 64
+[34m0.00.155.503[0m [32mI [0mllama_model_loader: - kv  16:               llama.attention.value_length u32              = 64
+[34m0.00.155.503[0m [32mI [0mllama_model_loader: - kv  17:                          general.file_type u32              = 15
+[34m0.00.155.504[0m [32mI [0mllama_model_loader: - kv  18:                           llama.vocab_size u32              = 49152
+[34m0.00.155.505[0m [32mI [0mllama_model_loader: - kv  19:                 llama.rope.dimension_count u32              = 64
+[34m0.00.155.506[0m [32mI [0mllama_model_loader: - kv  20:            tokenizer.ggml.add_space_prefix bool             = false
+[34m0.00.155.506[0m [32mI [0mllama_model_loader: - kv  21:               tokenizer.ggml.add_bos_token bool             = false
+[34m0.00.155.507[0m [32mI [0mllama_model_loader: - kv  22:                       tokenizer.ggml.model str              = gpt2
+[34m0.00.155.508[0m [32mI [0mllama_model_loader: - kv  23:                         tokenizer.ggml.pre str              = smollm
+[34m0.00.155.514[0m [32mI [0mllama_model_loader: - kv  24:                      tokenizer.ggml.tokens arr[str,49152]   = ["<|endoftext|>", "<|im_start|>", "<|...
+[34m0.00.155.518[0m [32mI [0mllama_model_loader: - kv  25:                  tokenizer.ggml.token_type arr[i32,49152]   = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, ...
+[34m0.00.155.522[0m [32mI [0mllama_model_loader: - kv  26:                      tokenizer.ggml.merges arr[str,48900]   = ["Ġ t", "Ġ a", "i n", "h e", "Ġ Ġ...
+[34m0.00.155.523[0m [32mI [0mllama_model_loader: - kv  27:                tokenizer.ggml.bos_token_id u32              = 1
+[34m0.00.155.524[0m [32mI [0mllama_model_loader: - kv  28:                tokenizer.ggml.eos_token_id u32              = 2
+[34m0.00.155.524[0m [32mI [0mllama_model_loader: - kv  29:            tokenizer.ggml.unknown_token_id u32              = 0
+[34m0.00.155.525[0m [32mI [0mllama_model_loader: - kv  30:            tokenizer.ggml.padding_token_id u32              = 0
+[34m0.00.155.528[0m [32mI [0mllama_model_loader: - kv  31:                    tokenizer.chat_template str              = {% for message in messages %}{% if lo...
+[34m0.00.155.529[0m [32mI [0mllama_model_loader: - kv  32:               general.quantization_version u32              = 2
+[34m0.00.155.530[0m [32mI [0mllama_model_loader: - type  f32:   65 tensors
+[34m0.00.155.531[0m [32mI [0mllama_model_loader: - type q5_0:  176 tensors
+[34m0.00.155.531[0m [32mI [0mllama_model_loader: - type q8_0:   17 tensors
+[34m0.00.155.532[0m [32mI [0mllama_model_loader: - type q4_K:   16 tensors
+[34m0.00.155.532[0m [32mI [0mllama_model_loader: - type q6_K:   16 tensors
+[34m0.00.155.534[0m [32mI [0mprint_info: file format = GGUF V3 (latest)
+[34m0.00.155.535[0m [32mI [0mprint_info: file type   = Q4_K - Medium
+[34m0.00.155.536[0m [32mI [0mprint_info: file size   = 256.35 MiB (5.94 BPW) 
+[34m0.00.192.150[0m [32mI [0mload: 0 unused tokens
+[34m0.00.203.644[0m [32mI [0mload: printing all EOG tokens:
+[34m0.00.203.654[0m [32mI [0mload:   - 0 ('<|endoftext|>')
+[34m0.00.203.655[0m [32mI [0mload:   - 2 ('<|im_end|>')
+[34m0.00.203.656[0m [32mI [0mload:   - 4 ('<reponame>')
+[34m0.00.203.773[0m [32mI [0mload: special tokens cache size = 17
+[34m0.00.213.929[0m [32mI [0mload: token to piece cache size = 0.3170 MB
+[34m0.00.213.949[0m [32mI [0mprint_info: arch                  = llama
+[34m0.00.213.950[0m [32mI [0mprint_info: vocab_only            = 0
+[34m0.00.213.950[0m [32mI [0mprint_info: no_alloc              = 0
+[34m0.00.213.977[0m [32mI [0mprint_info: n_ctx_train           = 8192
+[34m0.00.213.978[0m [32mI [0mprint_info: n_embd_inp            = 960
+[34m0.00.213.978[0m [32mI [0mprint_info: n_embd                = 960
+[34m0.00.213.979[0m [32mI [0mprint_info: n_embd_out            = 960
+[34m0.00.213.979[0m [32mI [0mprint_info: n_layer               = 32
+[34m0.00.213.980[0m [32mI [0mprint_info: n_layer_all           = 32
+[34m0.00.213.992[0m [32mI [0mprint_info: n_head                = 15
+[34m0.00.213.995[0m [32mI [0mprint_info: n_head_kv             = 5
+[34m0.00.213.995[0m [32mI [0mprint_info: n_rot                 = 64
+[34m0.00.213.996[0m [32mI [0mprint_info: n_swa                 = 0
+[34m0.00.213.996[0m [32mI [0mprint_info: is_swa_any            = 0
+[34m0.00.213.997[0m [32mI [0mprint_info: non_causal_type       = 0
+[34m0.00.213.997[0m [32mI [0mprint_info: n_embd_head_k         = 64
+[34m0.00.213.998[0m [32mI [0mprint_info: n_embd_head_v         = 64
+[34m0.00.214.000[0m [32mI [0mprint_info: n_gqa                 = 3
+[34m0.00.214.002[0m [32mI [0mprint_info: n_embd_k_gqa          = 320
+[34m0.00.214.003[0m [32mI [0mprint_info: n_embd_v_gqa          = 320
+[34m0.00.214.005[0m [32mI [0mprint_info: f_norm_eps            = 0.0e+00
+[34m0.00.214.005[0m [32mI [0mprint_info: f_norm_rms_eps        = 1.0e-05
+[34m0.00.214.006[0m [32mI [0mprint_info: f_clamp_kqv           = 0.0e+00
+[34m0.00.214.006[0m [32mI [0mprint_info: f_max_alibi_bias      = 0.0e+00
+[34m0.00.214.007[0m [32mI [0mprint_info: f_logit_scale         = 0.0e+00
+[34m0.00.214.008[0m [32mI [0mprint_info: f_attn_scale          = 0.0e+00
+[34m0.00.214.008[0m [32mI [0mprint_info: f_attn_value_scale    = 0.0000
+[34m0.00.214.010[0m [32mI [0mprint_info: n_ff                  = 2560
+[34m0.00.214.011[0m [32mI [0mprint_info: n_expert              = 0
+[34m0.00.214.011[0m [32mI [0mprint_info: n_expert_used         = 0
+[34m0.00.214.014[0m [32mI [0mprint_info: n_expert_groups       = 0
+[34m0.00.214.014[0m [32mI [0mprint_info: n_group_used          = 0
+[34m0.00.214.015[0m [32mI [0mprint_info: causal attn           = 1
+[34m0.00.214.016[0m [32mI [0mprint_info: pooling type          = -1
+[34m0.00.214.016[0m [32mI [0mprint_info: rope type             = 0
+[34m0.00.214.017[0m [32mI [0mprint_info: rope scaling          = linear
+[34m0.00.214.017[0m [32mI [0mprint_info: freq_base_train       = 100000.0
+[34m0.00.214.018[0m [32mI [0mprint_info: freq_scale_train      = 1
+[34m0.00.214.019[0m [32mI [0mprint_info: n_ctx_orig_yarn       = 8192
+[34m0.00.214.019[0m [32mI [0mprint_info: rope_yarn_log_mul     = 0.0000
+[34m0.00.214.020[0m [32mI [0mprint_info: rope_finetuned        = unknown
+[34m0.00.214.021[0m [32mI [0mprint_info: model type            = 3B
+[34m0.00.214.022[0m [32mI [0mprint_info: model params          = 361.82 M
+[34m0.00.214.022[0m [32mI [0mprint_info: general.name          = SmolLM2 360M Instruct
+[34m0.00.214.023[0m [32mI [0mprint_info: vocab type            = BPE
+[34m0.00.214.024[0m [32mI [0mprint_info: n_vocab               = 49152
+[34m0.00.214.024[0m [32mI [0mprint_info: n_merges              = 48900
+[34m0.00.214.025[0m [32mI [0mprint_info: BOS token             = 1 '<|im_start|>'
+[34m0.00.214.026[0m [32mI [0mprint_info: EOS token             = 2 '<|im_end|>'
+[34m0.00.214.026[0m [32mI [0mprint_info: EOT token             = 2 '<|im_end|>'
+[34m0.00.214.027[0m [32mI [0mprint_info: UNK token             = 0 '<|endoftext|>'
+[34m0.00.214.027[0m [32mI [0mprint_info: PAD token             = 0 '<|endoftext|>'
+[34m0.00.214.028[0m [32mI [0mprint_info: LF token              = 198 'Ċ'
+[34m0.00.214.028[0m [32mI [0mprint_info: FIM REP token         = 4 '<reponame>'
+[34m0.00.214.029[0m [32mI [0mprint_info: EOG token             = 0 '<|endoftext|>'
+[34m0.00.214.029[0m [32mI [0mprint_info: EOG token             = 2 '<|im_end|>'
+[34m0.00.214.030[0m [32mI [0mprint_info: EOG token             = 4 '<reponame>'
+[34m0.00.214.030[0m [32mI [0mprint_info: max token length      = 162
+[34m0.00.214.031[0m [32mI [0mload_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+[34m0.00.277.730[0m [32mI [0mload_tensors: offloading 0 repeating layers to GPU
+[34m0.00.277.738[0m [32mI [0mload_tensors: offloaded 0/33 layers to GPU
+[34m0.00.277.742[0m [32mI [0mload_tensors:   CPU_Mapped model buffer size =    76.93 MiB
+[34m0.00.277.743[0m [32mI [0mload_tensors:   CPU_Mapped model buffer size =     4.84 MiB
+[34m0.00.277.744[0m [32mI [0mload_tensors:   CPU_Mapped model buffer size =    11.72 MiB
+[34m0.00.277.746[0m [32mI [0mload_tensors:   CPU_Mapped model buffer size =     4.84 MiB
+[34m0.00.277.747[0m [32mI [0mload_tensors:   CPU_Mapped model buffer size =    11.72 MiB
+[34m0.00.277.748[0m [32mI [0mload_tensors:   CPU_Mapped model buffer size =     4.84 MiB
+[34m0.00.277.749[0m [32mI [0mload_tensors:   CPU_Mapped model buffer size =    11.72 MiB
+[34m0.00.277.750[0m [32mI [0mload_tensors:   CPU_Mapped model buffer size =     4.84 MiB
+[34m0.00.277.750[0m [32mI [0mload_tensors:   CPU_Mapped model buffer size =    11.72 MiB
+[34m0.00.277.751[0m [32mI [0mload_tensors:   CPU_Mapped model buffer size =     4.84 MiB
+[34m0.00.277.752[0m [32mI [0mload_tensors:   CPU_Mapped model buffer size =    11.72 MiB
+[34m0.00.277.753[0m [32mI [0mload_tensors:   CPU_Mapped model buffer size =     4.84 MiB
+[34m0.00.277.754[0m [32mI [0mload_tensors:   CPU_Mapped model buffer size =    11.72 MiB
+[34m0.00.277.755[0m [32mI [0mload_tensors:   CPU_Mapped model buffer size =     4.84 MiB
+[34m0.00.277.756[0m [32mI [0mload_tensors:   CPU_Mapped model buffer size =    11.72 MiB
+[34m0.00.277.757[0m [32mI [0mload_tensors:   CPU_Mapped model buffer size =     4.84 MiB
+[34m0.00.277.759[0m [32mI [0mload_tensors:   CPU_Mapped model buffer size =    37.60 MiB
+[34m0.00.277.760[0m [32mI [0mload_tensors:   CPU_REPACK model buffer size =    21.09 MiB
+[34m0.00.317.538[0m [32mI [0mcmn  common_init_: added <|endoftext|> logit bias = -inf
+[34m0.00.317.548[0m [32mI [0mcmn  common_init_: added <|im_end|> logit bias = -inf
+[34m0.00.317.550[0m [32mI [0mcmn  common_init_: added <reponame> logit bias = -inf
+[34m0.00.318.325[0m [32mI [0mllama_context: constructing llama_context
+[34m0.00.318.340[0m [32mI [0mllama_context: n_seq_max             = 1
+[34m0.00.318.341[0m [32mI [0mllama_context: n_ctx                 = 2048
+[34m0.00.318.342[0m [32mI [0mllama_context: n_ctx_seq             = 2048
+[34m0.00.318.342[0m [32mI [0mllama_context: n_batch               = 64
+[34m0.00.318.343[0m [32mI [0mllama_context: n_ubatch              = 64
+[34m0.00.318.344[0m [32mI [0mllama_context: causal_attn           = 1
+[34m0.00.318.345[0m [32mI [0mllama_context: flash_attn            = auto
+[34m0.00.318.346[0m [32mI [0mllama_context: kv_unified            = false
+[34m0.00.318.349[0m [32mI [0mllama_context: freq_base             = 100000.0
+[34m0.00.318.350[0m [32mI [0mllama_context: freq_scale            = 1
+[34m0.00.318.351[0m [32mI [0mllama_context: n_rs_seq              = 0
+[34m0.00.318.352[0m [32mI [0mllama_context: rs_replay             = false
+[34m0.00.318.352[0m [32mI [0mllama_context: n_outputs_max         = 1
+[34m0.00.318.353[0m [32mI [0mllama_context: n_outputs_max_per_seq = 1
+[34m0.00.318.355[0m [32mI [0mllama_context: n_ctx_seq (2048) < n_ctx_train (8192) -- the full capacity of the model will not be utilized
+[34m0.00.318.639[0m [32mI [0mllama_context:        CPU  output buffer size =     0.19 MiB
+[34m0.00.382.920[0m [32mI [0mllama_kv_cache:        CPU KV buffer size =    80.00 MiB
+[34m0.00.382.951[0m [32mI [0mllama_kv_cache: size =   80.00 MiB (  2048 cells,  32 layers,  1/1 seqs), K (f16):   40.00 MiB, V (f16):   40.00 MiB
+[34m0.00.382.955[0m [32mI [0mllama_kv_cache: n_rot_k = 0, n_embd_head_k_all = 64
+[34m0.00.382.956[0m [32mI [0mllama_kv_cache: n_rot_v = 0, n_embd_head_k_all = 64
+[34m0.00.382.967[0m [32mI [0msched_reserve: reserving ...
+[34m0.00.386.425[0m [32mI [0mresolve_fused_ops: Flash Attention enabled
+[34m0.00.386.435[0m [32mI [0mresolve_fused_ops: resolving fused DeepSeek V4 HC support:
+[34m0.00.388.049[0m [32mI [0mresolve_fused_ops: fused DeepSeek V4 HC pre enabled
+[34m0.00.389.428[0m [32mI [0mresolve_fused_ops: fused DeepSeek V4 HC comb enabled
+[34m0.00.390.723[0m [32mI [0mresolve_fused_ops: fused DeepSeek V4 HC post enabled
+[34m0.00.396.112[0m [32mI [0msched_reserve:        CPU compute buffer size =     3.30 MiB
+[34m0.00.396.132[0m [32mI [0msched_reserve: graph (pp bs=64, tg bs=1): nodes = 1001 / 1001, splits = 285 / 1, input objects = 4 / 4, input tensors = 9 / 9
+[34m0.00.396.137[0m [32mI [0msched_reserve: reserve took 13.16 ms, sched copies = 1
+[34m0.00.396.184[0m [32mI [0mcmn          init: llama threadpool init, n_threads = 2
+[34m0.00.396.283[0m [32mI [0mcmn  common_init_: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+[34m0.00.507.896[0m [32mI [0msrv    load_model: initializing, n_slots = 1, n_ctx_slot = 2048, kv_unified = 'false'
+[34m0.00.507.935[0m [32mI [0mspec common_specu: no implementations specified for speculative decoding
+[34m0.00.507.937[0m [32mI [0mslot   load_model: id  0 | task -1 | new slot, n_ctx = 2048
+[34m0.00.507.950[0m [32mI [0msrv    load_model: prompt cache is enabled, size limit: 8192 MiB
+[34m0.00.507.951[0m [32mI [0msrv    load_model: use `--cache-ram 0` to disable the prompt cache
+[34m0.00.507.952[0m [32mI [0msrv    load_model: for more info see https://github.com/ggml-org/llama.cpp/pull/16391
+[34m0.00.507.953[0m [32mI [0msrv    load_model: context checkpoints enabled, max = 32, min spacing = 8192
+[34m0.00.507.985[0m [32mI [0msrv          init: idle slots will be saved to prompt cache upon starting a new task
+[34m0.00.510.803[0m [32mI [0msrv          init: init: chat template, example_format: '<|im_start|>system
+You are a helpful assistant<|im_end|>
+<|im_start|>user
+Hello<|im_end|>
+<|im_start|>assistant
+Hi there<|im_end|>
+<|im_start|>user
+How are you?<|im_end|>
+<|im_start|>assistant
+'
+[34m0.00.510.937[0m [32mI [0msrv          init: init: chat template, thinking = 0
+[34m0.00.510.974[0m [32mI [0msrv          init: preserve_reasoning kwarg: not supported by template
+[34m0.00.511.006[0m [32mI [0msrv  server_run_i: model loaded
+[34m0.00.511.090[0m [32mI [0msrv  server_on_li: listening on http://127.0.0.1:49699
+[34m0.00.511.144[0m [32mI [0msrv  update_slots: all slots are idle
+[34m0.00.616.418[0m [32mI [0msrv  server_strea: conv_id= (empty=1)
+[34m0.00.621.002[0m [32mI [0mslot       select: id  0 | task -1 |  - skipping, slot is empty
+[34m0.00.621.009[0m [32mI [0mslot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+[34m0.00.621.018[0m [32mI [0msrv  update_promp: updating prompt cache
+[34m0.00.621.025[0m [32mI [0msrv   find_better:  - looking for better prompt, base f_keep = -1.000, f_sim = 0.000
+[34m0.00.621.030[0m [32mI [0msrv        update:  - cache state: 0 prompts, 0.000 MiB (limits: 8192.000 MiB, 2048 tokens, 8589934592 est)
+[34m0.00.621.032[0m [32mI [0msrv  update_promp: prompt cache update took 0.01 ms
+[34m0.00.621.102[0m [32mI [0mslot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> ?top-p -> min-p -> ?xtc -> temp-ext -> greedy 
+[34m0.00.621.116[0m [32mI [0mslot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 40, top_p = 1.000, min_p = 0.050, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 0.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+[34m0.00.621.119[0m [32mI [0mslot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+[34m0.00.621.146[0m [32mI [0mslot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 2048, n_keep = 0, task.n_tokens = 1187
+[34m0.00.621.175[0m [32mI [0mslot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+[34m0.01.564.058[0m [32mI [0mslot   operator(): id  0 | task 0 | cached n_tokens = 64, memory_seq_rm [64, end)
+[34m0.02.161.343[0m [32mI [0mslot   operator(): id  0 | task 0 | cached n_tokens = 128, memory_seq_rm [128, end)
+[34m0.02.675.314[0m [32mI [0mslot   operator(): id  0 | task 0 | cached n_tokens = 192, memory_seq_rm [192, end)
+[34m0.03.218.804[0m [32mI [0mslot   operator(): id  0 | task 0 | cached n_tokens = 256, memory_seq_rm [256, end)
+[34m0.03.835.491[0m [32mI [0mslot print_timing: id  0 | task 0 | prompt processing, n_tokens =    320, progress = 0.27, t =   3.21 s / 99.55 tokens per second
+[34m0.03.835.500[0m [32mI [0mslot   operator(): id  0 | task 0 | cached n_tokens = 320, memory_seq_rm [320, end)
+[34m0.04.411.893[0m [32mI [0mslot print_timing: id  0 | task 0 | prompt processing, n_tokens =    384, progress = 0.32, t =   3.79 s / 101.30 tokens per second
+[34m0.04.411.899[0m [32mI [0mslot   operator(): id  0 | task 0 | cached n_tokens = 384, memory_seq_rm [384, end)
+[34m0.05.050.989[0m [32mI [0mslot print_timing: id  0 | task 0 | prompt processing, n_tokens =    448, progress = 0.38, t =   4.43 s / 101.13 tokens per second
+[34m0.05.051.038[0m [32mI [0mslot   operator(): id  0 | task 0 | cached n_tokens = 448, memory_seq_rm [448, end)
+[34m0.05.753.910[0m [32mI [0mslot print_timing: id  0 | task 0 | prompt processing, n_tokens =    512, progress = 0.43, t =   5.13 s / 99.75 tokens per second
+[34m0.05.753.914[0m [32mI [0mslot   operator(): id  0 | task 0 | cached n_tokens = 512, memory_seq_rm [512, end)
+[34m0.06.377.894[0m [32mI [0mslot print_timing: id  0 | task 0 | prompt processing, n_tokens =    576, progress = 0.49, t =   5.76 s / 100.06 tokens per second
+[34m0.06.377.899[0m [32mI [0mslot   operator(): id  0 | task 0 | cached n_tokens = 576, memory_seq_rm [576, end)
+[34m0.07.139.875[0m [32mI [0mslot print_timing: id  0 | task 0 | prompt processing, n_tokens =    640, progress = 0.54, t =   6.52 s / 98.18 tokens per second
+[34m0.07.139.882[0m [32mI [0mslot   operator(): id  0 | task 0 | cached n_tokens = 640, memory_seq_rm [640, end)
+[34m0.07.813.879[0m [32mI [0mslot print_timing: id  0 | task 0 | prompt processing, n_tokens =    704, progress = 0.59, t =   7.19 s / 97.88 tokens per second
+[34m0.07.813.885[0m [32mI [0mslot   operator(): id  0 | task 0 | cached n_tokens = 704, memory_seq_rm [704, end)
+[34m0.08.516.104[0m [32mI [0mslot print_timing: id  0 | task 0 | prompt processing, n_tokens =    768, progress = 0.65, t =   7.89 s / 97.28 tokens per second
+[34m0.08.516.109[0m [32mI [0mslot   operator(): id  0 | task 0 | cached n_tokens = 768, memory_seq_rm [768, end)
+[34m0.09.306.574[0m [32mI [0mslot print_timing: id  0 | task 0 | prompt processing, n_tokens =    832, progress = 0.70, t =   8.69 s / 95.79 tokens per second
+[34m0.09.306.581[0m [32mI [0mslot   operator(): id  0 | task 0 | cached n_tokens = 832, memory_seq_rm [832, end)
+[34m0.10.171.121[0m [32mI [0mslot print_timing: id  0 | task 0 | prompt processing, n_tokens =    896, progress = 0.75, t =   9.55 s / 93.82 tokens per second
+[34m0.10.171.127[0m [32mI [0mslot   operator(): id  0 | task 0 | cached n_tokens = 896, memory_seq_rm [896, end)
+[34m0.11.061.292[0m [32mI [0mslot print_timing: id  0 | task 0 | prompt processing, n_tokens =    960, progress = 0.81, t =  10.44 s / 91.95 tokens per second
+[34m0.11.061.297[0m [32mI [0mslot   operator(): id  0 | task 0 | cached n_tokens = 960, memory_seq_rm [960, end)
+[34m0.11.872.853[0m [32mI [0mslot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1024, progress = 0.86, t =  11.25 s / 91.01 tokens per second
+[34m0.11.872.858[0m [32mI [0mslot   operator(): id  0 | task 0 | cached n_tokens = 1024, memory_seq_rm [1024, end)
+[34m0.12.913.480[0m [32mI [0mslot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1088, progress = 0.92, t =  12.29 s / 88.51 tokens per second
+[34m0.12.913.489[0m [32mI [0mslot   operator(): id  0 | task 0 | cached n_tokens = 1088, memory_seq_rm [1088, end)
+[34m0.13.932.361[0m [32mI [0mslot print_timing: id  0 | task 0 | prompt processing, n_tokens =   1152, progress = 0.97, t =  13.31 s / 86.54 tokens per second
+[34m0.13.932.368[0m [32mI [0mslot   operator(): id  0 | task 0 | cached n_tokens = 1152, memory_seq_rm [1152, end)
+[34m0.13.933.039[0m [32mI [0mslot init_sampler: id  0 | task 0 | init sampler, took 0.66 ms, tokens: text = 1187, total = 1187
+[34m0.22.354.373[0m [32mI [0mslot print_timing: id  0 | task 0 | n_gen =    100, tg =  14.15 t/s, tg_3s =  14.29 t/s
+[34m0.25.418.317[0m [32mI [0mslot print_timing: id  0 | task 0 | n_gen =    141, tg =  13.91 t/s, tg_3s =  13.38 t/s
+[34m0.28.430.201[0m [32mI [0mslot print_timing: id  0 | task 0 | n_gen =    179, tg =  13.62 t/s, tg_3s =  12.62 t/s
+[34m0.29.271.713[0m [32mI [0mslot print_timing: id  0 | task 0 | prompt eval time =   14735.95 ms /  1187 tokens (   12.41 ms per token,    80.55 tokens per second)
+[34m0.29.271.718[0m [32mI [0mslot print_timing: id  0 | task 0 |        eval time =   13914.60 ms /   192 tokens (   72.85 ms per token,    13.73 tokens per second)
+[34m0.29.271.721[0m [32mI [0mslot print_timing: id  0 | task 0 |       total time =   28650.54 ms /  1379 tokens
+[34m0.29.271.722[0m [32mI [0mslot print_timing: id  0 | task 0 |    graphs reused =        203
+[34m0.29.271.723[0m [32mI [0mslot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+[34m0.29.271.800[0m [32mI [0mslot      release: id  0 | task 0 | stop processing: n_tokens = 1378, truncated = 0
+[34m0.29.271.810[0m [32mI [0msrv  update_slots: all slots are idle
+[34m0.29.272.605[0m [32mI [0msrv    operator(): operator(): cleaning up before exit...
+[34m0.29.272.837[0m [32mI [0mcommon_memory_breakdown_print: | memory breakdown [MiB] | total   free    self   model   context   compute    unaccounted |
+[34m0.29.272.842[0m [32mI [0mcommon_memory_breakdown_print: |   - Host               |                  318 =   235 +      80 +       3                |
+[34m0.29.272.843[0m [32mI [0mcommon_memory_breakdown_print: |   - CPU_REPACK         |                   21 =    21 +       0 +       0                |

@@ -1,0 +1,28 @@
+{
+  "schema_version": "day29-m3-progress",
+  "updated_at_utc": "2026-12-10T16:44:19Z",
+  "plan_sha256": "946f6034d1e87d2c10e91ae9e2dfee8b8acea9d3a3c8f9e6adacedeeedc41ee8",
+  "cells_total": 120,
+  "cells": {
+    "completed_valid": 20,
+    "guard_interrupted": 0,
+    "timeout": 0,
+    "failed": 0,
+    "interrupted": 0,
+    "context_overflow": 5,
+    "not_started": 95,
+    "data_integrity_error": 0
+  },
+  "attempts": {
+    "total": 22,
+    "completed_valid": 20,
+    "guard_interrupted": 2,
+    "timeout": 0,
+    "failed": 0,
+    "interrupted": 0,
+    "context_overflow_rows": 4,
+    "termination_failed": 0
+  },
+  "termination_failed_attempts": 0,
+  "last_run_id": "C03_q04_fetched_at"
+}

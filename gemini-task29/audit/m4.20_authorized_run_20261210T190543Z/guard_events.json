@@ -1,0 +1,40 @@
+{
+  "guard_stopped": false,
+  "stopped_reason": null,
+  "attempts": {
+    "total": 94,
+    "completed_valid": 94,
+    "guard_interrupted": 0,
+    "timeout": 0,
+    "failed": 0,
+    "interrupted": 0,
+    "context_overflow_rows": 26,
+    "termination_failed": 0
+  },
+  "cells": {
+    "guard_interrupted": 0,
+    "timeout": 0,
+    "failed": 0,
+    "interrupted": 0,
+    "termination_failed_attempts": 0
+  },
+  "rows_with_guard_violations": [],
+  "rows_with_stop_requested": [],
+  "rows_with_termination": [],
+  "pre_sample_ok": {
+    "true": 94
+  },
+  "post_sample_ok": {
+    "true": 94
+  },
+  "external_signal": {
+    "false": 94
+  },
+  "stop_reasons": {
+    "max_tokens": 38,
+    "eos": 56
+  },
+  "exit_codes": {
+    "0": 94
+  }
+}

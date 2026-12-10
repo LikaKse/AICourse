@@ -1,0 +1,347 @@
+{
+  "schema_version": "day29-m4.9-plan-manifest",
+  "created_at_utc": "2026-12-10T17:09:27Z",
+  "plan_path": "results/m4.9_plan_20261210T170825Z/plan.json",
+  "plan_sha256": "a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651",
+  "plan_version": "day29-m4.9",
+  "counts": {
+    "cells": 120,
+    "planned": 94,
+    "context_overflow": 26
+  },
+  "tokenizer_calls": 72,
+  "unique_prompt_texts_per_tokenizer": 36,
+  "model_tokenizer_pairs": 3,
+  "max_input_tokens": 2129,
+  "min_input_tokens": 250,
+  "max_total_required": 2321,
+  "output_reserve": 192,
+  "overflow_cells": [
+    {
+      "run_id": "C01_q01_mcp_servers",
+      "model": "smollm2-360m-instruct-q4_k_m",
+      "context": 1024,
+      "prompt": "P1",
+      "question": "q01_mcp_servers",
+      "top_k": 1,
+      "input_tokens": 967,
+      "budget": 832,
+      "total_required": 1159
+    },
+    {
+      "run_id": "C01_q02_tool_routing",
+      "model": "smollm2-360m-instruct-q4_k_m",
+      "context": 1024,
+      "prompt": "P1",
+      "question": "q02_tool_routing",
+      "top_k": 1,
+      "input_tokens": 865,
+      "budget": 832,
+      "total_required": 1057
+    },
+    {
+      "run_id": "C01_q03_task_errors",
+      "model": "smollm2-360m-instruct-q4_k_m",
+      "context": 1024,
+      "prompt": "P1",
+      "question": "q03_task_errors",
+      "top_k": 5,
+      "input_tokens": 1550,
+      "budget": 832,
+      "total_required": 1742
+    },
+    {
+      "run_id": "C01_q04_fetched_at",
+      "model": "smollm2-360m-instruct-q4_k_m",
+      "context": 1024,
+      "prompt": "P1",
+      "question": "q04_fetched_at",
+      "top_k": 5,
+      "input_tokens": 1661,
+      "budget": 832,
+      "total_required": 1853
+    },
+    {
+      "run_id": "C01_q05_memory_layers",
+      "model": "smollm2-360m-instruct-q4_k_m",
+      "context": 1024,
+      "prompt": "P1",
+      "question": "q05_memory_layers",
+      "top_k": 1,
+      "input_tokens": 986,
+      "budget": 832,
+      "total_required": 1178
+    },
+    {
+      "run_id": "C02_q01_mcp_servers",
+      "model": "smollm2-360m-instruct-q4_k_m",
+      "context": 1024,
+      "prompt": "P2",
+      "question": "q01_mcp_servers",
+      "top_k": 1,
+      "input_tokens": 1225,
+      "budget": 832,
+      "total_required": 1417
+    },
+    {
+      "run_id": "C02_q02_tool_routing",
+      "model": "smollm2-360m-instruct-q4_k_m",
+      "context": 1024,
+      "prompt": "P2",
+      "question": "q02_tool_routing",
+      "top_k": 1,
+      "input_tokens": 1123,
+      "budget": 832,
+      "total_required": 1315
+    },
+    {
+      "run_id": "C02_q03_task_errors",
+      "model": "smollm2-360m-instruct-q4_k_m",
+      "context": 1024,
+      "prompt": "P2",
+      "question": "q03_task_errors",
+      "top_k": 5,
+      "input_tokens": 1808,
+      "budget": 832,
+      "total_required": 2000
+    },
+    {
+      "run_id": "C02_q04_fetched_at",
+      "model": "smollm2-360m-instruct-q4_k_m",
+      "context": 1024,
+      "prompt": "P2",
+      "question": "q04_fetched_at",
+      "top_k": 5,
+      "input_tokens": 1919,
+      "budget": 832,
+      "total_required": 2111
+    },
+    {
+      "run_id": "C02_q05_memory_layers",
+      "model": "smollm2-360m-instruct-q4_k_m",
+      "context": 1024,
+      "prompt": "P2",
+      "question": "q05_memory_layers",
+      "top_k": 1,
+      "input_tokens": 1244,
+      "budget": 832,
+      "total_required": 1436
+    },
+    {
+      "run_id": "C02_q08_content_text",
+      "model": "smollm2-360m-instruct-q4_k_m",
+      "context": 1024,
+      "prompt": "P2",
+      "question": "q08_content_text",
+      "top_k": 1,
+      "input_tokens": 852,
+      "budget": 832,
+      "total_required": 1044
+    },
+    {
+      "run_id": "C02_q09_demo_observations",
+      "model": "smollm2-360m-instruct-q4_k_m",
+      "context": 1024,
+      "prompt": "P2",
+      "question": "q09_demo_observations",
+      "top_k": 1,
+      "input_tokens": 970,
+      "budget": 832,
+      "total_required": 1162
+    },
+    {
+      "run_id": "C02_q10_model_payload",
+      "model": "smollm2-360m-instruct-q4_k_m",
+      "context": 1024,
+      "prompt": "P2",
+      "question": "q10_model_payload",
+      "top_k": 1,
+      "input_tokens": 875,
+      "budget": 832,
+      "total_required": 1067
+    },
+    {
+      "run_id": "C03_q02_tool_routing",
+      "model": "smollm2-360m-instruct-q4_k_m",
+      "context": 2048,
+      "prompt": "P1",
+      "question": "q02_tool_routing",
+      "top_k": 3,
+      "input_tokens": 1871,
+      "budget": 1856,
+      "total_required": 2063
+    },
+    {
+      "run_id": "C04_q01_mcp_servers",
+      "model": "smollm2-360m-instruct-q4_k_m",
+      "context": 2048,
+      "prompt": "P2",
+      "question": "q01_mcp_servers",
+      "top_k": 3,
+      "input_tokens": 1881,
+      "budget": 1856,
+      "total_required": 2073
+    },
+    {
+      "run_id": "C04_q02_tool_routing",
+      "model": "smollm2-360m-instruct-q4_k_m",
+      "context": 2048,
+      "prompt": "P2",
+      "question": "q02_tool_routing",
+      "top_k": 3,
+      "input_tokens": 2129,
+      "budget": 1856,
+      "total_required": 2321
+    },
+    {
+      "run_id": "C04_q04_fetched_at",
+      "model": "smollm2-360m-instruct-q4_k_m",
+      "context": 2048,
+      "prompt": "P2",
+      "question": "q04_fetched_at",
+      "top_k": 5,
+      "input_tokens": 1919,
+      "budget": 1856,
+      "total_required": 2111
+    },
+    {
+      "run_id": "C04_q05_memory_layers",
+      "model": "smollm2-360m-instruct-q4_k_m",
+      "context": 2048,
+      "prompt": "P2",
+      "question": "q05_memory_layers",
+      "top_k": 3,
+      "input_tokens": 1933,
+      "budget": 1856,
+      "total_required": 2125
+    },
+    {
+      "run_id": "C05_q03_task_errors",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "context": 1024,
+      "prompt": "P1",
+      "question": "q03_task_errors",
+      "top_k": 5,
+      "input_tokens": 940,
+      "budget": 832,
+      "total_required": 1132
+    },
+    {
+      "run_id": "C05_q04_fetched_at",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "context": 1024,
+      "prompt": "P1",
+      "question": "q04_fetched_at",
+      "top_k": 5,
+      "input_tokens": 1171,
+      "budget": 832,
+      "total_required": 1363
+    },
+    {
+      "run_id": "C06_q03_task_errors",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "context": 1024,
+      "prompt": "P2",
+      "question": "q03_task_errors",
+      "top_k": 5,
+      "input_tokens": 1062,
+      "budget": 832,
+      "total_required": 1254
+    },
+    {
+      "run_id": "C06_q04_fetched_at",
+      "model": "qwen2.5-0.5b-instruct-q4_k_m",
+      "context": 1024,
+      "prompt": "P2",
+      "question": "q04_fetched_at",
+      "top_k": 5,
+      "input_tokens": 1293,
+      "budget": 832,
+      "total_required": 1485
+    },
+    {
+      "run_id": "C09_q03_task_errors",
+      "model": "qwen2.5-0.5b-instruct-q8_0",
+      "context": 1024,
+      "prompt": "P1",
+      "question": "q03_task_errors",
+      "top_k": 5,
+      "input_tokens": 940,
+      "budget": 832,
+      "total_required": 1132
+    },
+    {
+      "run_id": "C09_q04_fetched_at",
+      "model": "qwen2.5-0.5b-instruct-q8_0",
+      "context": 1024,
+      "prompt": "P1",
+      "question": "q04_fetched_at",
+      "top_k": 5,
+      "input_tokens": 1171,
+      "budget": 832,
+      "total_required": 1363
+    },
+    {
+      "run_id": "C10_q03_task_errors",
+      "model": "qwen2.5-0.5b-instruct-q8_0",
+      "context": 1024,
+      "prompt": "P2",
+      "question": "q03_task_errors",
+      "top_k": 5,
+      "input_tokens": 1062,
+      "budget": 832,
+      "total_required": 1254
+    },
+    {
+      "run_id": "C10_q04_fetched_at",
+      "model": "qwen2.5-0.5b-instruct-q8_0",
+      "context": 1024,
+      "prompt": "P2",
+      "question": "q04_fetched_at",
+      "top_k": 5,
+      "input_tokens": 1293,
+      "budget": 832,
+      "total_required": 1485
+    }
+  ],
+  "input_sha256": {
+    "day22_dataset": "6ed2da16f19f77809d38b85fbfd02576fd5644bd136df9be2bb6b7bd6d16b6e6",
+    "day28_retrieval": "e18a9278f68053997323986bd4a243b433d58a813e5ca4728926997461d64b75",
+    "eval_rubric": "9ae44cd78441433c46af28b0277d66f21f9a41e65dab73fa565491d95270f33d",
+    "prompt_builder": "5b1fce3de814fee0bf532211b47f36505810e6a175de82470a550bc687a1a41f",
+    "planner": "6089d4f0ce46b6d84d8bf2fa518560dc7917dc8ce384561eca5e6ce0bfb347c3"
+  },
+  "tokenizer": {
+    "path": "/Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/llama-tokenize",
+    "sha256": "1df3bd475272f1bb7395ff103616f989fb66346f4a33c1bf39ff32d94799c9ea",
+    "build": "b13044",
+    "commit": "d9fdc03b8f4b7848a272fe296297f2e7c38ff630",
+    "command": [
+      "/Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/llama-tokenize",
+      "-m",
+      "<model.gguf>",
+      "-f",
+      "<prompt.txt>",
+      "--ids"
+    ]
+  },
+  "model_sha256": {
+    "qwen2.5-0.5b-instruct-q4_k_m": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "qwen2.5-0.5b-instruct-q8_0": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+    "smollm2-360m-instruct-q4_k_m": "16c7f1667fea34bacad196a57b548effcb37614db4ab5677a20c8c7b823b9e63"
+  },
+  "verification": {
+    "errors": [],
+    "ok": true,
+    "cells_total": 120,
+    "unique_run_ids": 120,
+    "fit": 94,
+    "overflow": 26,
+    "fit_plus_overflow": 120,
+    "duplicates": 0,
+    "synthetic_run_rows": 0,
+    "runs_jsonl_present": false,
+    "inference_started": false,
+    "matrix_run_started": false
+  }
+}

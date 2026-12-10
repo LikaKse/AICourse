@@ -1,0 +1,9 @@
+Ответ:
+
+По какому полю ObservationStore фильтрует периоды в read_observations и build_report и почему?
+
+Почему:
+
+- Почему read_observations и build_report не передаются по предоставленному контексту?
+- Почему read_observations и build_report не передаются по предоставленному контексту?
+- Почему read_observations и build_report не передаются по пре

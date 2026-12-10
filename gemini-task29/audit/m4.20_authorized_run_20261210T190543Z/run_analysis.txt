@@ -1,0 +1,30 @@
+run_dir /Users/ksevskayanzela/work/AICourse/gemini-task29/results/m419_ready_20261210T190107Z
+journal_rows 120 unique 120
+row_status Counter({'completed_valid': 94, 'context_overflow': 26})
+exit_codes Counter({0: 94, None: 26})
+stop_reasons Counter({'eos': 56, 'max_tokens': 38, None: 26})
+failure_reasons Counter({None: 120})
+guard_violations 0 []
+guard_stop_or_termination 0 []
+termination_statuses Counter({None: 120})
+summary_counts {'cells_total': 120, 'planned': 94, 'completed_valid': 94, 'guard_interrupted': 0, 'timeout': 0, 'failed': 0, 'interrupted': 0, 'context_overflow': 26, 'not_started': 0, 'data_integrity_error': 0, 'termination_failed_attempts': 0, 'guard_stopped': False, 'stopped_reason': None}
+summary_attempts {'total': 94, 'completed_valid': 94, 'guard_interrupted': 0, 'timeout': 0, 'failed': 0, 'interrupted': 0, 'context_overflow_rows': 26, 'termination_failed': 0}
+quality {'quality_evaluated': 94, 'quality_usable': 1, 'quality_complete': 1, 'quality_not_computed': 0, 'quality_accuracy': 0.0106, 'execution_valid': 94, 'factual_correct': 30}
+progress {'completed_valid': 94, 'guard_interrupted': 0, 'timeout': 0, 'failed': 0, 'interrupted': 0, 'context_overflow': 26, 'not_started': 0, 'data_integrity_error': 0} {'total': 94, 'completed_valid': 94, 'guard_interrupted': 0, 'timeout': 0, 'failed': 0, 'interrupted': 0, 'context_overflow_rows': 26, 'termination_failed': 0} C12_q10_model_payload
+preflight_ok True violations []
+started 2026-12-10T19:06:20Z finished 2026-12-10T19:25:12Z
+planned_in_journal 94 planned_missing []
+overflow_in_journal 26 overflow_missing []
+extra_ids []
+planned_rows Counter({'completed_valid': 94})
+missing_artifacts 0 []
+bad_metrics 0 []
+empty_answers 0 []
+nonempty_stderr 94 [('C01_q06_profile_b', 24240), ('C01_q07_intent', 23838), ('C01_q08_content_text', 24521), ('C01_q09_demo_observations', 25204), ('C01_q10_model_payload', 25130)]
+answer_chars_min_max 12 713
+stdout_chars_min_max 1098 2067
+wall_s_sum 1104.88
+wall_s_min_max 3.183 36.922
+models Counter({'qwen2.5-0.5b-instruct-q4_k_m': 36, 'qwen2.5-0.5b-instruct-q8_0': 36, 'smollm2-360m-instruct-q4_k_m': 22})
+prompt_ids Counter({'P1': 50, 'P2': 44})
+contexts Counter({2048: 55, 1024: 39})

@@ -1,0 +1,1 @@
+По полю `period_start` и `period_end` фильтрует периоды в read_observations и build_report, так как они фильтруют по `fetched_at` — времени получения данных приложением.

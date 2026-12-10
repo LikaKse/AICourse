@@ -1,0 +1,203 @@
+{
+  "schema_version": "day29-m4.14-independent-readiness",
+  "created_at_utc": "2026-12-10T18:07:34Z",
+  "status": "NEEDS_CORRECTION",
+  "findings": [
+    {
+      "id": "plan_hash_toctou",
+      "priority": "P1",
+      "title": "TOCTOU between plan SHA check and plan parsing",
+      "evidence": "test_plan_hash_toctou_does_not_accept_swapped_plan failed: a plan containing 95 planned / 25 overflow was accepted after the original file was swapped following the SHA check; expected 94/26.",
+      "cause": "load_verified_plan hashes the file, then separately reads/parses it without re-hashing the bytes actually parsed.",
+      "impact": "A local race can replace a plan after validation; an overflow cell can be reclassified as planned and potentially launched while source SHA/run_meta still bind the original bytes.",
+      "locations": [
+        "matrix.py:304 load_verified_plan",
+        "matrix.py:317 models.sha256_file",
+        "matrix.py:323 target.read_text"
+      ]
+    },
+    {
+      "id": "concurrent_resume",
+      "priority": "P2",
+      "title": "No run-directory lock; concurrent resume is unsafe",
+      "evidence": "test_concurrent_resume_does_not_double_execute failed with errors [FileNotFoundError, 0]. One process crashed on the shared preflight.json.tmp; the other completed. No lock or lease exists.",
+      "cause": "_atomic_write_json uses a shared <target>.tmp name; run_matrix has no lock/lease around validation, journal append, checkpoint writes or spawn. _read_jsonl_strict/jsonl append are not locked.",
+      "impact": "Concurrent --resume/--run can crash, partially write metadata, or race toward duplicate journal rows and double execution. Fresh run dirs use second-resolution utc_stamp and an exists/mkdir race.",
+      "locations": [
+        "matrix.py:576 _atomic_write_json",
+        "matrix.py:583 tmp.open",
+        "matrix.py:1116 run_dir.exists",
+        "matrix.py:1244 run_dir.mkdir",
+        "matrix.py:1308 jsonl.open",
+        "matrix.py:1391 jsonl.open"
+      ]
+    },
+    {
+      "id": "symlink_journal",
+      "priority": "P2",
+      "title": "Symlinked runs.jsonl is followed and written outside the run directory",
+      "evidence": "test_symlinked_journal_cannot_write_outside_run_dir failed: resume returned 0 and the external target file grew from 0 to 609 bytes through the symlink.",
+      "cause": "run_matrix does not reject symlinks for runs.jsonl (or other run files) and opens it with ordinary append mode.",
+      "impact": "A crafted run directory can redirect journal appends outside the allowed run directory (path traversal / artifact overwrite).",
+      "locations": [
+        "matrix.py:1308 jsonl.open(\"a\")",
+        "matrix.py:1391 jsonl.open(\"a\")",
+        "matrix.py:_read_jsonl_strict"
+      ]
+    },
+    {
+      "id": "initial_preflight_exception",
+      "priority": "P3",
+      "title": "Initial preflight exception has no stopped marker",
+      "evidence": "Code inspection and M4.14 guard tests: per-cell exceptions write stopped.json; an exception in the initial preflight returns 4 before the run directory exists and therefore has no stopped marker.",
+      "cause": "The initial preflight is outside the run-directory checkpoint lifecycle.",
+      "impact": "Operator diagnosis is less clear, but no spawn or false success row occurs.",
+      "locations": [
+        "matrix.py:1206 initial preflight"
+      ]
+    },
+    {
+      "id": "generated_plan_no_manifest",
+      "priority": "P3",
+      "title": "--plan/--refresh output has no manifest",
+      "evidence": "M4.13 enforced a manifest for --run/--resume, but --plan and --refresh only write plan JSON; a newly generated plan cannot be run until a sibling manifest is created separately.",
+      "cause": "Plan generation/refresh does not emit manifest.json.",
+      "impact": "Workflow friction; fail-closed, not a launch bypass.",
+      "locations": [
+        "matrix.py:--plan branch",
+        "matrix.py:--refresh branch"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "manifest_missing_explicit",
+      "result": "PASS",
+      "detail": "Missing manifest with explicit SHA rejected."
+    },
+    {
+      "id": "manifest_corrupt_mismatch",
+      "result": "PASS",
+      "detail": "Corrupt and mismatched manifest rejected."
+    },
+    {
+      "id": "duplicate_run_id",
+      "result": "PASS",
+      "detail": "Duplicate run_id at end of 40-line journal rejected before writes."
+    },
+    {
+      "id": "artifact_without_row",
+      "result": "PASS",
+      "detail": "answer/metrics without journal row fail closed; bytes preserved."
+    },
+    {
+      "id": "guard_per_cell",
+      "result": "PASS",
+      "detail": "Per-cell guard order and overflow non-spawn verified."
+    },
+    {
+      "id": "guard_exception",
+      "result": "PASS",
+      "detail": "Preflight exception writes stopped.json, no row/spawn, re-raises."
+    },
+    {
+      "id": "sigint",
+      "result": "PASS",
+      "detail": "KeyboardInterrupt writes stopped.json, no row/spawn, re-raises."
+    },
+    {
+      "id": "progress_derived",
+      "result": "PASS",
+      "detail": "Corrupt progress regenerated; journal unchanged."
+    },
+    {
+      "id": "path_scope",
+      "result": "PASS",
+      "detail": "write_plan/run_matrix outside project refused."
+    },
+    {
+      "id": "plan_hash_toctou",
+      "result": "FAIL",
+      "detail": "TOCTOU swapped plan accepted (P1)."
+    },
+    {
+      "id": "concurrent_resume",
+      "result": "FAIL",
+      "detail": "Concurrent resume race (P2)."
+    },
+    {
+      "id": "symlink_journal",
+      "result": "FAIL",
+      "detail": "Symlinked journal writes outside run dir (P2)."
+    },
+    {
+      "id": "protected_hashes",
+      "result": "PASS",
+      "detail": "Before/after protected and code hashes identical."
+    },
+    {
+      "id": "existing_suites",
+      "result": "PASS",
+      "detail": "232 offline, 32 M4.11, 32 M4.12, 14 M4.13 all OK; M4.14 18 tests: 15 pass, 3 fail."
+    }
+  ],
+  "tests": {
+    "all_offline": {
+      "total": 232,
+      "result": "OK",
+      "exit_code": 0,
+      "elapsed_s": 3.842
+    },
+    "m411_safety": {
+      "total": 32,
+      "result": "OK",
+      "exit_code": 0,
+      "elapsed_s": 0.867
+    },
+    "m412_regression": {
+      "total": 32,
+      "result": "OK",
+      "exit_code": 0,
+      "elapsed_s": 5.037
+    },
+    "m413_regression": {
+      "total": 14,
+      "result": "OK",
+      "exit_code": 0,
+      "elapsed_s": 0.458
+    },
+    "m414_independent": {
+      "total": 18,
+      "passed": 15,
+      "failed": 3,
+      "result": "FAILED",
+      "exit_code": 1,
+      "elapsed_s": 3.898
+    }
+  },
+  "protected_hashes": {
+    "results/m4.9_plan_20261210T170825Z/plan.json": "a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651",
+    "results/m4.9_plan_20261210T170825Z/manifest.json": "a38fe88e8f0aaf5ae7d10abe9c58763d51156a78de420c55bd64e5276566dc42",
+    "results/m3_plan.json": "e6fd61b42f9cfdb9f6eda21578755b1dc26882498902fe3edef92e11a9b08ae8",
+    "results/m3_matrix_20261210T140607Z/runs.jsonl": "e8b4a27d40ae31705a14a8ce82d5af54602e1c0a8cdf67bd5d65da6e47530bab",
+    "results/m3_matrix_20261210T140607Z/progress.json": "ad973b8e4e0f2485a02ac5666806f61c52fd43b5fd3b49600f6612004c3ce584",
+    "results/m3_matrix_20261210T140607Z/resume_meta.json": "50038e5ad978b4b37de4637fa38ede1dedb3d48fa4e7f9553c7aa56e80b8d926"
+  },
+  "code_hashes": {
+    "matrix.py": "e09005ec93deac2ce5a278b2ddda6a2d0a605170a824691208490982dfc0a3ae",
+    "README.md": "f7ee3e1e5c132475684586d65779bb18ec5c16e11065d6b19d2ded240ec06778",
+    "DEMO.md": "fe897ad9ddcc80a6d80a3bc9e4736d75e0e049336decacc621f060f631696158",
+    "tests/test_matrix_accounting.py": "ddf3597e6797fe18dd0f6c03edc527428f42178c7b9156e156ce2bce56fa0f5e",
+    "tests/test_m411_safety.py": "02d24dfdc023db70bfc852bd77f9554c9f76e8b2b12a1e1ca087d70b753bf5ab"
+  },
+  "no_real_runs": {
+    "matrix_run": false,
+    "matrix_resume": false,
+    "smoke": false,
+    "llama_cli": false,
+    "llama_tokenize": false,
+    "inference": false,
+    "evaluator": false,
+    "aggregate": false
+  }
+}

@@ -1,0 +1,54 @@
+
+
+Loading model... |-\|/-\|/-\ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : /Users/ksevskayanzela/work/AICourse/gemini-task27/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q4_k_m.gguf
+ftype      : Q4_K - Medium
+modalities : text
+using custom system prompt
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+[1m[32m
+> Контекст:
+[S1]
+source: gemini-task12/results/personalization/report.md
+section: Профиль B
+lines: 86-88
+
+## Профиль B
+
+Предпочтения: length: подробно, code: не показывать, style: формальный.
+
+Вопрос: Какие настройки у профиля B в отчёте персонализации?
+
+Ответ:
+[0m[S1]source: gemini-task12/results/personalization/report.md
+section: Профиль B
+lines: 86-88
+
+## Профиль B
+
+Предпочтения: length: подробно, code: не показывать, style: формальный.
+
+Вопрос: Какие настройки у профиля B в отчёте персонализации?
+[35m
+[ Prompt: 123.6 t/s | Generation: 26.0 t/s ]
+[0m
+
+Exiting...

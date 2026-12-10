@@ -1,0 +1,72 @@
+Контекст:
+[S1]
+source: gemini-task17/mcp_client.py
+section: _content_text
+lines: 89-99
+
+def _content_text(result: Any) -> str:
+    chunks: list[str] = []
+    for block in getattr(result, "content", None) or []:
+        if isinstance(block, TextContent) or getattr(block, "type", None) == "text":
+            chunks.append(block.text)
+        elif hasattr(block, "model_dump"):
+            chunks.append(json.dumps(block.model_dump(mode="json"), ensure_ascii=False, default=str))
+        else:
+            chunks.append(str(block))
+    text = "\n".join(chunks)
+    return text if text.strip() else ""
+
+[S2]
+source: gemini-task17/mcp_client.py
+section: MCPCallResult
+lines: 63-78
+
+@dataclass(frozen=True)
+class MCPCallResult:
+    tool: str
+    content: str
+    structured: Any
+    is_error: bool
+
+    def to_model_payload(self) -> dict:
+        if self.is_error:
+            return {"error": self.content or f"MCP-инструмент {self.tool} завершился с ошибкой."}
+        payload: dict[str, Any] = {"source": "mcp", "tool": self.tool}
+        if self.structured is not None:
+            payload["result"] = self.structured
+        elif self.content:
+            payload["result"] = self.content
+        return payload
+
+[S3]
+source: gemini-task17/mcp_client.py
+section: TaskMCPClient
+lines: 234-255
+
+        try:
+            raw = await self._with_timeout(
+                self._session.call_tool(name, args),
+                self.call_timeout,
+                f"tools/call {name}",
+            )
+        except MCPError:
+            raise
+        except Exception as exc:
+            raise MCPToolError(f"Ошибка MCP-вызова {name}: {type(exc).__name__}: {exc}") from exc
+
+        content = _content_text(raw)
+        structured = getattr(raw, "structured_content", None)
+        is_error = bool(getattr(raw, "is_error", False))
+        result = MCPCallResult(tool=name, content=content, structured=structured, is_error=is_error)
+        if is_error:
+            logger.warning("MCP инструмент %s вернул ошибку: %s", name, _preview(content))
+        else:
+            logger.info("MCP результат %s: %s", name, _preview(structured if structured is not None else content))
+        return result
+
+    async def call_tool_for_model(self, name: str, arguments: dict[str, Any]) -> dict:
+
+
+Вопрос: Как _content_text в mcp_client.py собирает текст из result.content?
+
+Ответ:

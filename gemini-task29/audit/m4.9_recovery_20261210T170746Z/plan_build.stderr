@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<stdin>", line 22, in <module>
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/matrix.py", line 149, in build_plan
+    cache[key] = count_tokens(path, text, work_dir)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<stdin>", line 15, in counted
+RuntimeError: non-tokenizer binary: /Users/ksevskayanzela/work/AICourse/gemini-task29/models/smollm2-360m/SmolLM2-360M-Instruct-Q4_K_M.gguf

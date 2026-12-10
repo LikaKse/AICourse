@@ -1,0 +1,16 @@
+M4.17_GIT_DIFF_STAT_UTC=2026-12-10T18:48:15Z
+branch: main
+--- git status --short
+?? gemini-task29/
+--- git diff --stat (tracked files)
+--- git diff --check
+exit=0
+--- untracked project note
+gemini-task29/ is untracked in this repository; M4.17 changes are inside it.
+--- changed files vs M4.17 baseline (hashes)
+matrix.py  3085be72a7b9049532462e4fa015a6f205d169fedfb2cf8eb322e193cae2d7d7
+smoke.py  65a464e4d3735c8103cdb7abff417fc2a835f37201ac6fe11bdb405ca0ef3e27
+safeio.py  390c740f4076aa8598c32cd6c2e0cf5dff394a764d9bb8f05012881bc0955c39
+README.md  436653c0076eb46e4cbbeb41f331c3ecf44463d04b47ccd9e6c2750830692592
+tests/test_m417_security.py  894b2b20b43761b340541f62c59114db9062ac1adb70a5c483745f13f31dc521
+tests/test_m417_concurrency.py  e27981a7e5979d6c540401a4a643b43ce851eb30468446e77807407510e4fb50

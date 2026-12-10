@@ -1,0 +1,5 @@
+{
+  "stage": "guard",
+  "run_id": "C01_q02_tool_routing",
+  "reason": "low_free_pages"
+}

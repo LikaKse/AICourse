@@ -1,0 +1,18 @@
+.refusing to overwrite /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpxv1rpytv/run
+.resume refused: run directory is locked: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp9fdvrbs9/run
+....REFUSED: plan SHA-256 mismatch: expected a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651, got 0fd75c4ddc45152db37a6d38465d7997e8f48b75ffdb23b853578b12eef95896
+....resume refused: symlink component rejected: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpxb2kdw7x/run/C01/C01_q01/answer.txt
+resume refused: symlink component rejected: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpd9k6mcgu/run/C01/C01_q01/metrics.json
+.resume refused: unsafe run file runs.jsonl: symlink component rejected: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp05in2c6g/run/runs.jsonl
+resume refused: unsafe run file progress.json: symlink component rejected: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp2z81yqk5/run/progress.json
+resume refused: unsafe run file run_meta.json: symlink component rejected: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpjmeas1a3/run/run_meta.json
+resume refused: unsafe run file preflight.json: symlink component rejected: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpw42c5fmn/run/preflight.json
+resume refused: unsafe run file stopped.json: symlink component rejected: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpxk574ld7/run/stopped.json
+resume refused: unsafe run file summary.json: symlink component rejected: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmppjxbl61t/run/summary.json
+resume refused: unsafe run file plan.json: symlink component rejected: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmphhscr1vh/run/plan.json
+.resume refused: symlink directory rejected: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp5ej6y111/run/C01
+.
+----------------------------------------------------------------------
+Ran 13 tests in 0.275s
+
+OK

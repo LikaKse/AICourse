@@ -1,0 +1,14 @@
+[matrix] C01_q02_tool_routing smollm2-360m-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=648
+[matrix] C01_q03_task_errors smollm2-360m-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=615
+[matrix] C01_q04_fetched_at smollm2-360m-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=443
+[matrix] C01_q05_memory_layers smollm2-360m-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=769
+[matrix] C01_q06_profile_b smollm2-360m-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=310
+[matrix] C01_q07_intent smollm2-360m-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=250
+[matrix] C01_q08_content_text smollm2-360m-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=377
+[matrix] C01_q09_demo_observations smollm2-360m-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=495
+[matrix] C01_q10_model_payload smollm2-360m-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=400
+[matrix] C02_q04_fetched_at smollm2-360m-instruct-q4_k_m ctx=1024 P2 top1 prompt_tokens_plan=772
+[matrix] C02_q06_profile_b smollm2-360m-instruct-q4_k_m ctx=1024 P2 top1 prompt_tokens_plan=639
+[matrix] C02_q07_intent smollm2-360m-instruct-q4_k_m ctx=1024 P2 top1 prompt_tokens_plan=579
+[matrix] C02_q08_content_text smollm2-360m-instruct-q4_k_m ctx=1024 P2 top1 prompt_tokens_plan=706
+[matrix] C02_q09_demo_observations smollm2-360m-instruct-q4_k_m ctx=1024 P2 top1 prompt_tokens_plan=824

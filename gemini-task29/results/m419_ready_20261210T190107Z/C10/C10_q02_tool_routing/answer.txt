@@ -1,0 +1,4 @@
+```text
+<server_alias>__mcp_search
+<server_alias>__mcp_get_item
+```

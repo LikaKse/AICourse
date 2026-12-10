@@ -1,0 +1,8 @@
+M4.20_AUTHORIZED_RUN
+started_at_utc=2026-12-10T19:06:14Z
+working_directory=/Users/ksevskayanzela/work/AICourse/gemini-task29
+plan=results/m4.9_plan_20261210T170825Z/plan.json
+plan_sha256=a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651
+canonical_sha256=b5ef957290beab3cc959dd05a2d36bd9eaa57126180c9df11af2b7e35ade544b
+run_directory=results/m419_ready_20261210T190107Z
+command=PYTHONDONTWRITEBYTECODE=1 python3 -B matrix.py --run --approved --plan-path results/m4.9_plan_20261210T170825Z/plan.json --plan-sha256 a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651 --resume results/m419_ready_20261210T190107Z

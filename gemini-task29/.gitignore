@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+models/**/*.gguf
+models/**/*.part
+results/*.tmp

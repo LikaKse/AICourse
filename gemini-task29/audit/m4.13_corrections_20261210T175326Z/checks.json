@@ -1,0 +1,164 @@
+{
+  "schema_version": "day29-m4.13-corrections",
+  "created_at_utc": "2026-12-10T17:55:53Z",
+  "status": "CORRECTIONS_COMPLETE",
+  "corrections": [
+    {
+      "id": "P2-manifest",
+      "status": "FIXED",
+      "detail": "expected_plan_sha256() always requires a valid sibling manifest; explicit SHA must equal it."
+    },
+    {
+      "id": "P2-duplicate",
+      "status": "FIXED",
+      "detail": "_read_jsonl_strict() rejects duplicate run_id before resume proceeds."
+    },
+    {
+      "id": "P2-unbound-artifacts",
+      "status": "FIXED",
+      "detail": "run_matrix() resume rejects answer/metrics artifacts without a journal row before any write."
+    },
+    {
+      "id": "P3-preflight-exception",
+      "status": "FIXED",
+      "detail": "Per-cell preflight exceptions write stopped.json and re-raise the original cause."
+    },
+    {
+      "id": "P3-sigint",
+      "status": "FIXED",
+      "detail": "Direct KeyboardInterrupt writes stopped.json and re-raises; main installs SIGINT stop handler."
+    },
+    {
+      "id": "P3-progress",
+      "status": "FIXED",
+      "detail": "progress.json is explicitly derived; resume regenerates it from runs.jsonl and does not trust it."
+    }
+  ],
+  "checks": [
+    {
+      "id": "manifest_required",
+      "result": "PASS",
+      "detail": "Missing sibling manifest fails closed even with explicit --plan-sha256; explicit SHA must agree with manifest; corrupt/mismatched manifest fails."
+    },
+    {
+      "id": "duplicate_run_id",
+      "result": "PASS",
+      "detail": "_read_jsonl_strict rejects duplicate run_id anywhere, including the end of a 50-line journal, before resume writes or spawns."
+    },
+    {
+      "id": "unbound_artifacts",
+      "result": "PASS",
+      "detail": "Resume rejects answer.txt and/or metrics.json without a journal row; journal and artifacts remain byte-identical; no spawn."
+    },
+    {
+      "id": "preflight_exception",
+      "result": "PASS",
+      "detail": "Per-cell preflight exception writes stopped.json stage=preflight_exception, no row, no spawn, then re-raises the original exception."
+    },
+    {
+      "id": "sigint",
+      "result": "PASS",
+      "detail": "Simulated SIGINT writes stopped.json stage=sigint, no false success row, no retry, then re-raises KeyboardInterrupt. SIGINT is also wired into the main stop handler."
+    },
+    {
+      "id": "progress_derived",
+      "result": "PASS",
+      "detail": "progress.json documented and tested as a derived cache; corrupt progress is regenerated from validated runs.jsonl without journal change."
+    },
+    {
+      "id": "all_offline_tests",
+      "result": "PASS",
+      "detail": "232 tests OK, exit 0."
+    },
+    {
+      "id": "m411_safety_tests",
+      "result": "PASS",
+      "detail": "32 tests OK, exit 0."
+    },
+    {
+      "id": "m412_regression_tests",
+      "result": "PASS",
+      "detail": "32 tests OK, exit 0."
+    },
+    {
+      "id": "m413_regression_tests",
+      "result": "PASS",
+      "detail": "14 tests OK, exit 0."
+    },
+    {
+      "id": "protected_hashes",
+      "result": "PASS",
+      "detail": "M4.9 plan/manifest and historical files match baseline values byte-for-byte."
+    },
+    {
+      "id": "no_real_runs",
+      "result": "PASS",
+      "detail": "No matrix run/resume, smoke, llama-cli, llama-tokenize, inference, E5, evaluator or aggregate was executed; all tests mocked."
+    }
+  ],
+  "findings": [],
+  "tests": {
+    "all_offline": {
+      "total": 232,
+      "result": "OK",
+      "exit_code": 0,
+      "elapsed_s": 3.795
+    },
+    "m411_safety": {
+      "total": 32,
+      "result": "OK",
+      "exit_code": 0,
+      "elapsed_s": 0.751
+    },
+    "m412_regression": {
+      "total": 32,
+      "result": "OK",
+      "exit_code": 0,
+      "elapsed_s": 5.211
+    },
+    "m413_regression": {
+      "total": 14,
+      "result": "OK",
+      "exit_code": 0,
+      "elapsed_s": 0.306
+    }
+  },
+  "baseline_protected": {
+    "results/m4.9_plan_20261210T170825Z/plan.json": "a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651",
+    "results/m4.9_plan_20261210T170825Z/manifest.json": "a38fe88e8f0aaf5ae7d10abe9c58763d51156a78de420c55bd64e5276566dc42",
+    "results/m3_plan.json": "e6fd61b42f9cfdb9f6eda21578755b1dc26882498902fe3edef92e11a9b08ae8",
+    "results/m3_matrix_20261210T140607Z/runs.jsonl": "e8b4a27d40ae31705a14a8ce82d5af54602e1c0a8cdf67bd5d65da6e47530bab",
+    "results/m3_matrix_20261210T140607Z/progress.json": "ad973b8e4e0f2485a02ac5666806f61c52fd43b5fd3b49600f6612004c3ce584",
+    "results/m3_matrix_20261210T140607Z/resume_meta.json": "50038e5ad978b4b37de4637fa38ede1dedb3d48fa4e7f9553c7aa56e80b8d926"
+  },
+  "final_protected": {
+    "results/m4.9_plan_20261210T170825Z/plan.json": "a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651",
+    "results/m4.9_plan_20261210T170825Z/manifest.json": "a38fe88e8f0aaf5ae7d10abe9c58763d51156a78de420c55bd64e5276566dc42",
+    "results/m3_plan.json": "e6fd61b42f9cfdb9f6eda21578755b1dc26882498902fe3edef92e11a9b08ae8",
+    "results/m3_matrix_20261210T140607Z/runs.jsonl": "e8b4a27d40ae31705a14a8ce82d5af54602e1c0a8cdf67bd5d65da6e47530bab",
+    "results/m3_matrix_20261210T140607Z/progress.json": "ad973b8e4e0f2485a02ac5666806f61c52fd43b5fd3b49600f6612004c3ce584",
+    "results/m3_matrix_20261210T140607Z/resume_meta.json": "50038e5ad978b4b37de4637fa38ede1dedb3d48fa4e7f9553c7aa56e80b8d926"
+  },
+  "code_hashes": {
+    "matrix.py": "e09005ec93deac2ce5a278b2ddda6a2d0a605170a824691208490982dfc0a3ae",
+    "README.md": "f7ee3e1e5c132475684586d65779bb18ec5c16e11065d6b19d2ded240ec06778",
+    "tests/test_matrix_accounting.py": "ddf3597e6797fe18dd0f6c03edc527428f42178c7b9156e156ce2bce56fa0f5e",
+    "tests/test_m411_safety.py": "02d24dfdc023db70bfc852bd77f9554c9f76e8b2b12a1e1ca087d70b753bf5ab",
+    "DEMO.md": "fe897ad9ddcc80a6d80a3bc9e4736d75e0e049336decacc621f060f631696158"
+  },
+  "changed_files": [
+    "matrix.py",
+    "README.md",
+    "audit/m4.13_corrections_20261210T175326Z/regression_m413.py"
+  ],
+  "no_real_runs": {
+    "matrix_run": false,
+    "matrix_resume": false,
+    "smoke": false,
+    "llama_cli": false,
+    "llama_tokenize": false,
+    "inference": false,
+    "evaluator": false,
+    "aggregate": false
+  }
+}

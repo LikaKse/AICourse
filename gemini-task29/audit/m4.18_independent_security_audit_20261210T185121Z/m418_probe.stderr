@@ -1,0 +1,58 @@
+test_cross_process_lock_and_crash_release (__main__.ConcurrencyF6.test_cross_process_lock_and_crash_release) ... /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='UTF-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='UTF-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_two_fresh_runs_single_owner_runtime (__main__.ConcurrencyF6.test_two_fresh_runs_single_owner_runtime) ... refused: could not lock run directory: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp4oydw3dt/run
+ok
+test_two_resumes_single_owner_runtime (__main__.ConcurrencyF6.test_two_resumes_single_owner_runtime) ... resume refused: run directory is locked: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpm1s9rtfk/run
+ok
+test_append_blocks_while_directory_lock_is_held (__main__.DescriptorF2.test_append_blocks_while_directory_lock_is_held) ... ok
+test_concurrent_symlink_churn_never_escapes (__main__.DescriptorF2.test_concurrent_symlink_churn_never_escapes) ... ok
+test_directory_flock_supported_on_macos (__main__.DescriptorF2.test_directory_flock_supported_on_macos) ... ok
+test_mixed_append_and_atomic_write_do_not_deadlock (__main__.DescriptorF2.test_mixed_append_and_atomic_write_do_not_deadlock) ... ok
+test_parent_symlink_rejected (__main__.DescriptorF2.test_parent_symlink_rejected) ... ok
+test_source_uses_descriptor_primitives (__main__.DescriptorF2.test_source_uses_descriptor_primitives) ... ok
+test_swap_after_walk_cannot_redirect (__main__.DescriptorF2.test_swap_after_walk_cannot_redirect) ... ok
+test_swap_before_replace_cannot_redirect (__main__.DescriptorF2.test_swap_before_replace_cannot_redirect) ... ok
+test_swap_before_temp_creation_cannot_redirect (__main__.DescriptorF2.test_swap_before_temp_creation_cannot_redirect) ... ok
+test_symlink_final_and_non_regular_rejected (__main__.DescriptorF2.test_symlink_final_and_non_regular_rejected) ... ok
+test_same_second_stopped_files_are_unique (__main__.EvidenceF4.test_same_second_stopped_files_are_unique) ... ok
+test_same_second_summary_files_are_unique (__main__.EvidenceF4.test_same_second_summary_files_are_unique) ... ok
+test_lock_file_symlink_and_hardlink_are_refused (__main__.FreshLockF3.test_lock_file_symlink_and_hardlink_are_refused) ... ok
+test_lock_is_held_before_every_init_write (__main__.FreshLockF3.test_lock_is_held_before_every_init_write) ... ok
+test_lockonly_leftover_adopted (__main__.FreshLockF3.test_lockonly_leftover_adopted) ... ok
+test_plan_leftover_adopted_and_rebound (__main__.FreshLockF3.test_plan_leftover_adopted_and_rebound) ... ok
+test_resume_and_fresh_cannot_share_the_dir (__main__.FreshLockF3.test_resume_and_fresh_cannot_share_the_dir) ... ok
+test_run_meta_leftover_is_not_adopted_but_resume_works (__main__.FreshLockF3.test_run_meta_leftover_is_not_adopted_but_resume_works) ... ok
+test_runs_or_unrelated_leftover_not_adopted (__main__.FreshLockF3.test_runs_or_unrelated_leftover_not_adopted) ... ok
+test_symlinked_run_dir_outside_project_is_refused (__main__.FreshLockF3.test_symlinked_run_dir_outside_project_is_refused) ... ok
+test_two_fresh_runs_single_owner (__main__.FreshLockF3.test_two_fresh_runs_single_owner) ... refused: could not lock run directory: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpc_tdyyf0/run
+ok
+test_append_hardlink_is_refused_and_external_inode_unchanged (__main__.HardLinksF1.test_append_hardlink_is_refused_and_external_inode_unchanged) ... ok
+test_atomic_json_hardlink_is_refused (__main__.HardLinksF1.test_atomic_json_hardlink_is_refused) ... ok
+test_atomic_json_never_exposes_partial_content (__main__.HardLinksF1.test_atomic_json_never_exposes_partial_content) ... ok
+test_concurrent_appends_do_not_lose_rows (__main__.HardLinksF1.test_concurrent_appends_do_not_lose_rows) ... ok
+test_hardlink_created_during_append_is_refused (__main__.HardLinksF1.test_hardlink_created_during_append_is_refused) ... ok
+test_hardlink_created_during_write_does_not_modify_external (__main__.HardLinksF1.test_hardlink_created_during_write_does_not_modify_external) ... ok
+test_interrupted_write_preserves_old_target (__main__.HardLinksF1.test_interrupted_write_preserves_old_target) ... ok
+test_mode_is_preserved (__main__.HardLinksF1.test_mode_is_preserved) ... ok
+test_replace_failure_preserves_old_target_and_cleans_temp (__main__.HardLinksF1.test_replace_failure_preserves_old_target_and_cleans_temp) ... ok
+test_resume_hardlinked_answer_refused_before_spawn (__main__.HardLinksF1.test_resume_hardlinked_answer_refused_before_spawn) ... ok
+test_resume_hardlinked_journal_refused_before_spawn (__main__.HardLinksF1.test_resume_hardlinked_journal_refused_before_spawn) ... ok
+test_smoke_artifacts_reject_hardlink (__main__.HardLinksF1.test_smoke_artifacts_reject_hardlink) ... ok
+test_write_hardlink_is_refused_and_external_inode_unchanged (__main__.HardLinksF1.test_write_hardlink_is_refused_and_external_inode_unchanged) ... ok
+test_concurrent_writers_one_winner (__main__.PlanRaceF5.test_concurrent_writers_one_winner) ... ok
+test_existing_plan_is_untouched (__main__.PlanRaceF5.test_existing_plan_is_untouched) ... ok
+test_link_failure_cleans_temp (__main__.PlanRaceF5.test_link_failure_cleans_temp) ... ok
+test_symlink_target_refused (__main__.PlanRaceF5.test_symlink_target_refused) ... ok
+test_advisory_lock_can_be_defeated_by_unlinking_the_lock_file (__main__.ResidualObservations.test_advisory_lock_can_be_defeated_by_unlinking_the_lock_file) ... ok
+test_rename_of_open_parent_moves_data_but_does_not_escape_to_symlink (__main__.ResidualObservations.test_rename_of_open_parent_moves_data_but_does_not_escape_to_symlink) ... ok
+test_stale_temp_is_not_auto_cleaned (__main__.ResidualObservations.test_stale_temp_is_not_auto_cleaned) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 1.654s
+
+OK

@@ -1,0 +1,39 @@
+[matrix] completed_valid=0 overflow=26 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp9e54zka3/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=0 overflow=0 stopped={'stage': 'failed', 'run_id': 'C01_q01', 'reason': 'failed', 'termination': {}}
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpqqfba7_r/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpbtsy8cs9/run
+[matrix] completed_valid=0 overflow=0 stopped={'stage': 'preflight', 'run_id': 'C01_q01', 'config_id': 'C01', 'violations': ['swap_free'], 'checks': []}
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpumg7milc/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped={'stage': 'preflight', 'run_id': 'C01_q02', 'config_id': 'C01', 'violations': ['available_mib'], 'checks': []}
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmppjtc_d2m/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpim002f6c/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp96ayj9nq/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpg3rqu9t9/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp9vsnmvti/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpg6gx0844/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpv_8hh12m/run
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpv_8hh12m/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmps88wdn4k/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp_sh8oc8d/run

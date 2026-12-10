@@ -1,0 +1,164 @@
+{
+  "schema_version": "day29-m4.10-readiness-audit",
+  "created_at_utc": "2026-12-10T17:14:01Z",
+  "status": "NEEDS_CORRECTION",
+  "checks": [
+    {
+      "id": "config_vs_plan",
+      "result": "PASS",
+      "detail": "12 configs x 10 questions = 120; 0 missing/extra/mapping errors; 10 cells per config; 40 per model; 60 per context; 60 P1 / 60 P2."
+    },
+    {
+      "id": "cell_integrity",
+      "result": "PASS",
+      "detail": "120 unique run_ids; top_k formula correct for all 120; prompt_tokens_measured present; 0 duplicates."
+    },
+    {
+      "id": "overflow_handling",
+      "result": "PASS",
+      "detail": "26 overflow cells all have status=context_overflow, reason, prompt_tokens>budget, total_required>context. Fresh-run branch skips spawn and appends a context_overflow row; resume branch intentionally does not synthesize missing overflow rows."
+    },
+    {
+      "id": "model_sha",
+      "result": "PASS",
+      "detail": "All 3 GGUF sizes and SHA-256 match config, plan and actual files."
+    },
+    {
+      "id": "tokenizer_sha",
+      "result": "PASS",
+      "detail": "llama-tokenize SHA-256 matches pinned config and plan: 1df3bd475272f1bb7395ff103616f989fb66346f4a33c1bf39ff32d94799c9ea."
+    },
+    {
+      "id": "output_reserve_budget",
+      "result": "PASS",
+      "detail": "All cells reserve=192; budget=context-192; total=prompt+192; status matches arithmetic. Fit max total_required: 977 @1024, 2000 @2048; no cell at exact context limit."
+    },
+    {
+      "id": "plan_manifest_integrity",
+      "result": "PASS",
+      "detail": "plan file SHA matches manifest; manifest input hashes match current dataset/retrieval/rubric/prompts/matrix."
+    },
+    {
+      "id": "default_plan_selection",
+      "result": "FAIL",
+      "detail": "matrix.py --run/--resume without a run dir loads results/m3_plan.json (historical plan: 115 fit / 5 overflow). There is no --plan-path/--plan-file option. It would launch 21 cells that the M4.9 plan correctly marks as context_overflow."
+    },
+    {
+      "id": "resume_bootstrap",
+      "result": "FAIL",
+      "detail": "--resume requires an existing runs.jsonl and plan.json; a fresh M4.9 plan directory cannot be started via resume (_read_jsonl_strict raises missing runs.jsonl)."
+    },
+    {
+      "id": "resume_checkpoint_mechanics",
+      "result": "PARTIAL",
+      "detail": "Append-only runs.jsonl + fsync, atomic progress, summary/stopped protection, plan-hash and identity checks pass. Gaps: CLI plan-hash check compares a file to itself; rows are not validated against their plan_sha256/prompt_sha256, so replacing plan.json in an existing dir can mix old rows with a new plan."
+    },
+    {
+      "id": "guard_before_each_launch",
+      "result": "FAIL",
+      "detail": "Preflight runs at matrix start and when config_id changes (per 10-cell config). smoke.run_one performs only collect_memory + process scan before spawn; start thresholds are not evaluated before each cell. Runtime evaluate runs after spawn every 0.5s."
+    },
+    {
+      "id": "auto_retry",
+      "result": "PASS",
+      "detail": "Single pass over cells; break on any non-completed status, guard stop, timeout or external signal. No retry loop, no automatic resume; demo.sh does not run matrix."
+    },
+    {
+      "id": "historical_conflicts",
+      "result": "PARTIAL",
+      "detail": "Historical plan/matrix hashes unchanged. Fresh run dirs are timestamped and overwrite-refused. Hazard: --plan/--refresh write results/m3_plan.json; new plan reuses historical run_ids, so manual plan.json substitution into a historical dir is not row-level guarded."
+    },
+    {
+      "id": "current_preflight",
+      "result": "PASS",
+      "detail": "exit 0, violations=[], available_mib=8212.195, swap_free_mb=934.5, pressure=1."
+    },
+    {
+      "id": "offline_tests",
+      "result": "PASS",
+      "detail": "116 tests OK, exit 0 (matrix_accounting, memory_guard, prompts, security, config, smoke_guard, termination)."
+    }
+  ],
+  "findings": [
+    {
+      "severity": "P1",
+      "id": "plan_not_wired",
+      "summary": "M4.9 plan is not reachable from the sanctioned matrix CLI. --run uses results/m3_plan.json; --resume cannot bootstrap a fresh plan dir.",
+      "impact": "Running matrix --run --approved would use the historical plan and launch 21 cells that M4.9 classifies as context_overflow.",
+      "locations": [
+        "matrix.py:43 PLAN_PATH",
+        "matrix.py:250 load_plan",
+        "matrix.py:1089",
+        "matrix.py:1124",
+        "matrix.py:790-806"
+      ]
+    },
+    {
+      "severity": "P1",
+      "id": "guard_not_per_cell",
+      "summary": "Memory start-threshold guard is per-config, not before every cell.",
+      "impact": "Cells 2..10 within a config can spawn after memory degrades; only post-spawn runtime guard would catch it.",
+      "locations": [
+        "matrix.py:822",
+        "matrix.py:923",
+        "smoke.py:450",
+        "smoke.py:461",
+        "smoke.py:566",
+        "smoke.py:605"
+      ]
+    },
+    {
+      "severity": "P2",
+      "id": "resume_row_hash_gap",
+      "summary": "Resume does not validate each row plan_sha256/prompt_sha256 against the current plan; CLI plan-hash check is file-to-itself.",
+      "impact": "Manual replacement of plan.json in a run dir could treat old rows as valid for a new plan; aggregate may later reject inconsistent prompt hashes.",
+      "locations": [
+        "matrix.py:311",
+        "matrix.py:395-411",
+        "matrix.py:805"
+      ]
+    },
+    {
+      "severity": "P2",
+      "id": "historical_write_hazard",
+      "summary": "--plan and --refresh write the default historical results/m3_plan.json; new plan reuses historical run_ids.",
+      "impact": "A manual workaround could overwrite a historical plan or mix rows; normal fresh-run path uses a separate timestamped dir.",
+      "locations": [
+        "matrix.py:241-247",
+        "matrix.py:1089-1100"
+      ]
+    }
+  ],
+  "preflight": {
+    "ok": true,
+    "violations": [],
+    "available_mib": 8212.195,
+    "free_pages": 723927,
+    "swap_used_mb": 89.5,
+    "swap_free_mb": 934.5,
+    "pressure_level": 1,
+    "memory_free_percent": 74
+  },
+  "offline_tests": {
+    "modules": 7,
+    "tests": 116,
+    "result": "OK",
+    "exit_code": 0
+  },
+  "hashes": {
+    "plan_file": "a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651",
+    "plan_canonical": "b5ef957290beab3cc959dd05a2d36bd9eaa57126180c9df11af2b7e35ade544b",
+    "manifest": "a38fe88e8f0aaf5ae7d10abe9c58763d51156a78de420c55bd64e5276566dc42",
+    "tokenizer_binary": "1df3bd475272f1bb7395ff103616f989fb66346f4a33c1bf39ff32d94799c9ea",
+    "models": {
+      "qwen2.5-0.5b-instruct-q4_k_m": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "qwen2.5-0.5b-instruct-q8_0": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+      "smollm2-360m-instruct-q4_k_m": "16c7f1667fea34bacad196a57b548effcb37614db4ab5677a20c8c7b823b9e63"
+    },
+    "historical_m3_plan": "e6fd61b42f9cfdb9f6eda21578755b1dc26882498902fe3edef92e11a9b08ae8",
+    "historical_runs_jsonl": "e8b4a27d40ae31705a14a8ce82d5af54602e1c0a8cdf67bd5d65da6e47530bab",
+    "historical_progress": "ad973b8e4e0f2485a02ac5666806f61c52fd43b5fd3b49600f6612004c3ce584",
+    "historical_resume_meta": "50038e5ad978b4b37de4637fa38ede1dedb3d48fa4e7f9553c7aa56e80b8d926",
+    "plan_file_sha": "a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651"
+  }
+}

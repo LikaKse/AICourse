@@ -1,0 +1,9 @@
+[S1]source: gemini-task12/results/personalization/report.md
+section: Профиль B
+lines: 86-88
+
+## Профиль B
+
+Предпочтения: length: подробно, code: не показывать, style: формальный.
+
+Вопрос: Какие настройки у профиля B в отчёте персонализации?

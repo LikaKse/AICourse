@@ -1,0 +1,721 @@
+{
+  "run_id": "C03_q10_model_payload",
+  "started_at_utc": "2026-12-10T19:10:49Z",
+  "model_key": "smollm2-360m-instruct-q4_k_m",
+  "model_sha256": "16c7f1667fea34bacad196a57b548effcb37614db4ab5677a20c8c7b823b9e63",
+  "context_size": 2048,
+  "prompt_id": "P1",
+  "question_id": "q10_model_payload",
+  "top_k": 3,
+  "eval_version": "day29-m4.6-v1",
+  "rubric_sha256": "9ae44cd78441433c46af28b0277d66f21f9a41e65dab73fa565491d95270f33d",
+  "prompt_sha256": "e6362954dab488400550dd01109b9190117fbc327b7b760f0fca74185fdb0681",
+  "system_prompt_sha256": "fe79fd9ca6f26acc9a4f3df7f7ae0445f1f259b5970f01e27abdd602c9d1283f",
+  "user_prompt_sha256": "f3a43cb37ed0e99dcf8286c3ce2948d5f38d1f0ac4c8c3cad6b56e99ebde1141",
+  "command": [
+    "/Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/llama-cli",
+    "-m",
+    "/Users/ksevskayanzela/work/AICourse/gemini-task29/models/smollm2-360m/SmolLM2-360M-Instruct-Q4_K_M.gguf",
+    "-f",
+    "/Users/ksevskayanzela/work/AICourse/gemini-task29/results/m419_ready_20261210T190107Z/C03/C03_q10_model_payload/prompt_user.txt",
+    "-sys",
+    "Ты — RAG-ассистент. Отвечай по-русски и только по предоставленному контексту.\nСначала сформулируй самостоятельный ответ своими словами; не копируй evidence\nдословно и не выдавай только список меток или фрагментов.\nКаждое фактическое утверждение сопровождай ссылкой в едином формате [S1]…[S5].\nКороткая цитата допустима только как подтверждение, но не заменяет ответ.\nЕсли доказательств недостаточно, ответь: «По имеющемуся контексту ответить нельзя».",
+    "-n",
+    "192",
+    "-c",
+    "2048",
+    "-t",
+    "2",
+    "-b",
+    "64",
+    "--seed",
+    "42",
+    "--temp",
+    "0.0",
+    "--top-p",
+    "1.0",
+    "--log-verbosity",
+    "4",
+    "--no-display-prompt",
+    "--single-turn",
+    "--perf",
+    "--show-timings",
+    "-ngl",
+    "0"
+  ],
+  "env": [
+    "HOME",
+    "LANG",
+    "LC_ALL",
+    "PATH",
+    "TZ"
+  ],
+  "params": {
+    "max_output_tokens": 192,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "seed": 42,
+    "threads": 2,
+    "batch_size": 64,
+    "context_size": 2048,
+    "timeout_s": 120.0
+  },
+  "exit_code": 0,
+  "status": "completed_valid",
+  "failure_reason": null,
+  "stop_reason": "max_tokens",
+  "guard": {
+    "stop_reason": null,
+    "violations": [],
+    "pre_sample_ok": true,
+    "post_sample_ok": true,
+    "observability_warning": [],
+    "stop_requested": false,
+    "external_signal": false,
+    "termination": null,
+    "samples": [
+      {
+        "t_s": 0.005,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 62259,
+          "available_mib": 5839.785,
+          "inactive_pages": 1426862,
+          "speculative_pages": 5864,
+          "compressed_pages": 487345,
+          "file_backed_pages": 695215,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 0.533,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 24967,
+          "available_mib": 5739.871,
+          "inactive_pages": 1438572,
+          "speculative_pages": 5868,
+          "compressed_pages": 487345,
+          "file_backed_pages": 695221,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 1.063,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 21639,
+          "available_mib": 5732.961,
+          "inactive_pages": 1440130,
+          "speculative_pages": 5869,
+          "compressed_pages": 487345,
+          "file_backed_pages": 695234,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 1.607,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 23622,
+          "available_mib": 5737.77,
+          "inactive_pages": 1439383,
+          "speculative_pages": 5864,
+          "compressed_pages": 487345,
+          "file_backed_pages": 695241,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 2.138,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 23671,
+          "available_mib": 5738.016,
+          "inactive_pages": 1439397,
+          "speculative_pages": 5864,
+          "compressed_pages": 487345,
+          "file_backed_pages": 695241,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 2.671,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 23578,
+          "available_mib": 5738.004,
+          "inactive_pages": 1439487,
+          "speculative_pages": 5864,
+          "compressed_pages": 487345,
+          "file_backed_pages": 695241,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 3.198,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 22985,
+          "available_mib": 5736.289,
+          "inactive_pages": 1439637,
+          "speculative_pages": 5868,
+          "compressed_pages": 487345,
+          "file_backed_pages": 695246,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 3.727,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 26180,
+          "available_mib": 5743.691,
+          "inactive_pages": 1438327,
+          "speculative_pages": 5878,
+          "compressed_pages": 487345,
+          "file_backed_pages": 695245,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 4.256,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 26147,
+          "available_mib": 5743.484,
+          "inactive_pages": 1438307,
+          "speculative_pages": 5878,
+          "compressed_pages": 487345,
+          "file_backed_pages": 695245,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 4.785,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 25608,
+          "available_mib": 5743.145,
+          "inactive_pages": 1438300,
+          "speculative_pages": 6337,
+          "compressed_pages": 487345,
+          "file_backed_pages": 695706,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 5.312,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 25563,
+          "available_mib": 5742.98,
+          "inactive_pages": 1438295,
+          "speculative_pages": 6345,
+          "compressed_pages": 487345,
+          "file_backed_pages": 695714,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 5.86,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 25921,
+          "available_mib": 5744.0,
+          "inactive_pages": 1438175,
+          "speculative_pages": 6368,
+          "compressed_pages": 487345,
+          "file_backed_pages": 695755,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 6.388,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 25863,
+          "available_mib": 5743.664,
+          "inactive_pages": 1438142,
+          "speculative_pages": 6373,
+          "compressed_pages": 487329,
+          "file_backed_pages": 695763,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 6.916,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 25598,
+          "available_mib": 5743.094,
+          "inactive_pages": 1438261,
+          "speculative_pages": 6373,
+          "compressed_pages": 487297,
+          "file_backed_pages": 695763,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 7.442,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 25501,
+          "available_mib": 5742.918,
+          "inactive_pages": 1438313,
+          "speculative_pages": 6373,
+          "compressed_pages": 487297,
+          "file_backed_pages": 695763,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 7.972,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 25486,
+          "available_mib": 5742.891,
+          "inactive_pages": 1438321,
+          "speculative_pages": 6373,
+          "compressed_pages": 487297,
+          "file_backed_pages": 695763,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 8.499,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 25293,
+          "available_mib": 5742.328,
+          "inactive_pages": 1438369,
+          "speculative_pages": 6374,
+          "compressed_pages": 487297,
+          "file_backed_pages": 695764,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 9.024,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 24970,
+          "available_mib": 5742.473,
+          "inactive_pages": 1438729,
+          "speculative_pages": 6374,
+          "compressed_pages": 487297,
+          "file_backed_pages": 695767,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 9.55,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 25033,
+          "available_mib": 5743.016,
+          "inactive_pages": 1438805,
+          "speculative_pages": 6374,
+          "compressed_pages": 487297,
+          "file_backed_pages": 695767,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 10.076,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 25031,
+          "available_mib": 5742.84,
+          "inactive_pages": 1438762,
+          "speculative_pages": 6374,
+          "compressed_pages": 487297,
+          "file_backed_pages": 695767,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 10.603,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 25514,
+          "available_mib": 5744.664,
+          "inactive_pages": 1438746,
+          "speculative_pages": 6374,
+          "compressed_pages": 487297,
+          "file_backed_pages": 695764,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 11.13,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 25134,
+          "available_mib": 5743.16,
+          "inactive_pages": 1438741,
+          "speculative_pages": 6374,
+          "compressed_pages": 487297,
+          "file_backed_pages": 695764,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 11.657,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 25423,
+          "available_mib": 5743.777,
+          "inactive_pages": 1438590,
+          "speculative_pages": 6394,
+          "compressed_pages": 487297,
+          "file_backed_pages": 695787,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 12.186,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 25399,
+          "available_mib": 5743.25,
+          "inactive_pages": 1438480,
+          "speculative_pages": 6393,
+          "compressed_pages": 487297,
+          "file_backed_pages": 695787,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 12.711,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 25574,
+          "available_mib": 5744.023,
+          "inactive_pages": 1438503,
+          "speculative_pages": 6393,
+          "compressed_pages": 487297,
+          "file_backed_pages": 695788,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 13.24,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 25262,
+          "available_mib": 5742.777,
+          "inactive_pages": 1438496,
+          "speculative_pages": 6393,
+          "compressed_pages": 487297,
+          "file_backed_pages": 695791,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 13.767,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 25759,
+          "available_mib": 5744.652,
+          "inactive_pages": 1438479,
+          "speculative_pages": 6393,
+          "compressed_pages": 487297,
+          "file_backed_pages": 695788,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 14.293,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 25759,
+          "available_mib": 5744.676,
+          "inactive_pages": 1438485,
+          "speculative_pages": 6393,
+          "compressed_pages": 487297,
+          "file_backed_pages": 695788,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      },
+      {
+        "t_s": 14.817,
+        "ok": true,
+        "errors": [],
+        "sample": {
+          "page_size": 4096,
+          "free_pages": 25780,
+          "available_mib": 5745.246,
+          "inactive_pages": 1438610,
+          "speculative_pages": 6393,
+          "compressed_pages": 487297,
+          "file_backed_pages": 695791,
+          "swap_used_mb": 119.0,
+          "swap_free_mb": 905.0,
+          "pressure_level": 1,
+          "memory_free_percent": 69
+        }
+      }
+    ],
+    "baseline": {
+      "page_size": 4096,
+      "free_pages": 62770,
+      "available_mib": 5842.031,
+      "inactive_pages": 1426926,
+      "speculative_pages": 5864,
+      "compressed_pages": 487345,
+      "file_backed_pages": 695212,
+      "swap_used_mb": 119.0,
+      "swap_free_mb": 905.0,
+      "pressure_level": 1,
+      "memory_free_percent": 69
+    }
+  },
+  "wall_s": 15.345,
+  "ttft_ms": 9286.609,
+  "ttft_candidate_ms": 9286.609,
+  "ttft_method": "truncated_echo",
+  "ttft_invalid_reason": null,
+  "ttft_minus_prefill_ms": 505.219,
+  "first_stdout_ms": 59.875,
+  "prompt_tokens": 1214,
+  "completion_tokens": 192,
+  "prompt_eval_ms": 8781.39,
+  "eval_ms": 6056.72,
+  "prompt_tokens_per_s": 138.25,
+  "generation_tokens_per_s": 31.54,
+  "timings_source": "stderr_print_timing",
+  "peak_rss_kb": 418416,
+  "swap_before_mb": 119.0,
+  "swap_after_mb": 119.0,
+  "swap_delta_mb": 0.0,
+  "memory_before": {
+    "page_size": 4096,
+    "free_pages": 62770,
+    "available_mib": 5842.031,
+    "inactive_pages": 1426926,
+    "speculative_pages": 5864,
+    "compressed_pages": 487345,
+    "file_backed_pages": 695212,
+    "swap_used_mb": 119.0,
+    "swap_free_mb": 905.0,
+    "pressure_level": 1,
+    "memory_free_percent": 69
+  },
+  "memory_after": {
+    "page_size": 4096,
+    "free_pages": 63316,
+    "available_mib": 5844.543,
+    "inactive_pages": 1426494,
+    "speculative_pages": 6393,
+    "compressed_pages": 487297,
+    "file_backed_pages": 695791,
+    "swap_used_mb": 119.0,
+    "swap_free_mb": 905.0,
+    "pressure_level": 1,
+    "memory_free_percent": 69
+  },
+  "answer": "Ответ:\n\n@dataclass(frozen=True)\nclass MCPCallResult:\n    tool: str\n    content: str\n    structured: Any\n    is_error: bool\n\n    def to_model_payload(self) -> dict:\n        if self.is_error:\n            return {\"error\": self.content or f\"MCP-инструмент {self.tool} завершился с ошибкой.\"}\n        payload: dict[str, Any] = {\"source\": \"mcp\", \"tool\": self.tool}\n        if self.structured is not None:\n            payload[\"result\"] = self.structured\n        elif self.content:\n            payload[\"result\"] = self.content\n        return payload\n\nКак получается, при is_error=True:\n\n@",
+  "answer_chars": 580,
+  "quality": {
+    "eval_version": "day29-m4.6-v1",
+    "question_id": "q10_model_payload",
+    "prompt_id": "P1",
+    "execution_validity": true,
+    "required_facts_total": 6,
+    "required_facts_covered": [
+      "error",
+      "source",
+      "tool",
+      "error_true",
+      "false_branch",
+      "result"
+    ],
+    "required_facts_missing": [],
+    "forbidden_claims": [],
+    "manual_review_flags": [],
+    "abstained": false,
+    "abstention_correct": true,
+    "is_correct": true,
+    "evidence_copy_suspected": true,
+    "evidence_copy_coverage": 0.9104,
+    "evidence_copy_covered_chars": 437,
+    "evidence_copy_longest_chars": 437,
+    "required_facts_coverage": 1.0,
+    "additional_facts_total": 2,
+    "additional_facts_covered": [
+      "structured_fallback"
+    ],
+    "additional_facts_missing": [
+      "error_from_content"
+    ],
+    "additional_coverage": 0.5,
+    "completeness": 0.5,
+    "factual_correctness": true,
+    "quality_usable": false,
+    "quality_complete": false,
+    "evidence_grounding": "unverified_no_citations",
+    "evidence_support": true,
+    "evidence_required_missing": [],
+    "truncation": true,
+    "citation_only_or_fragment": false,
+    "citations": [],
+    "citations_required": true,
+    "citation_compliance": false,
+    "expected_abstained": false,
+    "needs_manual_review": true,
+    "manual_review_reasons": [
+      "evidence_copy_suspected",
+      "truncated",
+      "additional_facts_missing",
+      "citation_missing"
+    ]
+  },
+  "artifacts": {
+    "command": "results/m419_ready_20261210T190107Z/C03/C03_q10_model_payload/command.txt",
+    "stdout": "results/m419_ready_20261210T190107Z/C03/C03_q10_model_payload/stdout.txt",
+    "stderr": "results/m419_ready_20261210T190107Z/C03/C03_q10_model_payload/stderr.txt",
+    "answer": "results/m419_ready_20261210T190107Z/C03/C03_q10_model_payload/answer.txt",
+    "metrics": "results/m419_ready_20261210T190107Z/C03/C03_q10_model_payload/metrics.json"
+  }
+}

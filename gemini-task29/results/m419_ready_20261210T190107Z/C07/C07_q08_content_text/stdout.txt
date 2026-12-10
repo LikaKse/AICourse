@@ -1,0 +1,47 @@
+
+
+Loading model... |-\|/-\| 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : /Users/ksevskayanzela/work/AICourse/gemini-task27/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q4_k_m.gguf
+ftype      : Q4_K - Medium
+modalities : text
+using custom system prompt
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+[1m[32m
+> Контекст:
+[S1]
+source: gemini-task17/mcp_client.py
+section: _content_text
+lines: 89-99
+
+def _content_text(result: Any) -> str:
+    chunks: list[str] = []
+    for block in getattr(result, "content", None) or []:
+        if isinstance(block, TextContent) or getattr(block, "type", None) == "text":
+            chunks.append(block.text)
+        elif hasattr(block, "model_dump"):
+            chunks.append(json.dumps(block.model_dump(mode="json"), ensure_ascii=False, default=str))
+        else: ... (truncated)
+[0m[lines: 89-99] [S1] [S2] [S3]
+[35m
+[ Prompt: 118.6 t/s | Generation: 24.6 t/s ]
+[0m
+
+Exiting...

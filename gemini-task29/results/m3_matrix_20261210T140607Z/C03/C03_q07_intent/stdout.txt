@@ -1,0 +1,91 @@
+
+
+Loading model... |-\|/ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : /Users/ksevskayanzela/work/AICourse/gemini-task29/models/smollm2-360m/SmolLM2-360M-Instruct-Q4_K_M.gguf
+ftype      : Q4_K - Medium
+modalities : text
+using custom system prompt
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+[1m[32m
+> Контекст:
+[S1]
+source: gemini-task20/flow_agent.py
+section: Intent
+lines: 26-30
+
+@dataclass(frozen=True)
+class Intent:
+    context: bool
+    catalog: bool
+    notes: bool
+
+[S2]
+source: gemini-task20/flow_agent.py
+section: FlowAgent
+lines: 246-271
+
+            status=status,
+            result=result_ if result_ is not None else result.structured,
+            reason=reason,
+        )
+
+    def _requested_done(self, intent: Intent, state: AgentState) -> bool:
+        checks = []
+        if  ... (truncated)
+[0m@dataclass(frozen=True)
+class Intent:
+    context: bool
+    catalog: bool
+    notes: bool
+
+[S4]
+source: gemini-task20/flow_agent.py
+section: Action
+lines: 94-98
+
+@dataclass(frozen=True)
+class Action:
+    key: str
+    public_name: str
+    args: dict
+
+[S5]
+source: gemini-task20/flow_agent.py
+section: FlowAgent
+lines: 246-271
+
+@dataclass(frozen=True)
+class Intent:
+    context: bool
+    catalog: bool
+    notes: bool
+
+[S6]
+source: gemini-task20/flow_agent.py
+section: Action
+lines: 94-98
+
+@dataclass(frozen=True)
+[35m
+[ Prompt: 126.2 t/s | Generation: 15.5 t/s ]
+[0m
+
+Exiting...

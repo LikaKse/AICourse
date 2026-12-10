@@ -1,0 +1,13 @@
+{
+  "stage": "external_signal",
+  "run_id": "C03_q07_intent",
+  "reason": "interrupted",
+  "termination": {
+    "status": "terminated",
+    "pgid": 7061,
+    "term_sent": true,
+    "kill_sent": false,
+    "remaining": [],
+    "detail": "only zombies remain: [7061]"
+  }
+}

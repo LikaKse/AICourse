@@ -1,0 +1,165 @@
+test_concurrent_atomic_writes_use_unique_temp_files (__main__.LockSemantics.test_concurrent_atomic_writes_use_unique_temp_files) ... ok
+test_lock_file_is_regular_and_not_unlinked (__main__.LockSemantics.test_lock_file_is_regular_and_not_unlinked) ... ok
+test_lock_released_after_normal_completion (__main__.LockSemantics.test_lock_released_after_normal_completion) ... ok
+test_lock_released_on_exception (__main__.LockSemantics.test_lock_released_on_exception) ... ok
+test_lock_released_on_guard_failure (__main__.LockSemantics.test_lock_released_on_guard_failure) ... ok
+test_lock_released_on_keyboard_interrupt (__main__.LockSemantics.test_lock_released_on_keyboard_interrupt) ... ok
+test_resume_blocks_fresh_run_in_same_directory (__main__.LockSemantics.test_resume_blocks_fresh_run_in_same_directory) ... ok
+test_second_resume_refused_before_journal_read (__main__.LockSemantics.test_second_resume_refused_before_journal_read) ... ok
+test_simulated_process_death_releases_lock (__main__.LockSemantics.test_simulated_process_death_releases_lock) ... ok
+test_symlinked_lock_file_refuses_resume_without_spawn (__main__.LockSemantics.test_symlinked_lock_file_refuses_resume_without_spawn) ... ok
+test_timestamp_collision_refused_without_changes (__main__.LockSemantics.test_timestamp_collision_refused_without_changes) ... ok
+test_two_fresh_runs_single_owner (__main__.LockSemantics.test_two_fresh_runs_single_owner) ... refused: could not lock run directory: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpzlgb3321/run
+ok
+test_two_resumes_single_owner_and_single_journal_row (__main__.LockSemantics.test_two_resumes_single_owner_and_single_journal_row) ... resume refused: run directory is locked: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp8oocvmk5/run
+ok
+test_f1_hardlink_append_escapes_the_run_root (__main__.ObservationResidualRisk.test_f1_hardlink_append_escapes_the_run_root) ... ERROR
+test_f1_hardlink_write_escapes_the_run_root (__main__.ObservationResidualRisk.test_f1_hardlink_write_escapes_the_run_root) ... ERROR
+test_f1_matrix_journal_append_escapes_run_root (__main__.ObservationResidualRisk.test_f1_matrix_journal_append_escapes_run_root) ... resume refused: unsafe run file runs.jsonl: hard-linked target rejected: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpmt87yma2/run/runs.jsonl
+FAIL
+test_f2_directory_swap_before_open_writes_outside (__main__.ObservationResidualRisk.test_f2_directory_swap_before_open_writes_outside) ... 
+  test_f2_directory_swap_before_open_writes_outside (__main__.ObservationResidualRisk.test_f2_directory_swap_before_open_writes_outside) (writer='write') ... FAIL
+  test_f2_directory_swap_before_open_writes_outside (__main__.ObservationResidualRisk.test_f2_directory_swap_before_open_writes_outside) (writer='append') ... FAIL
+  test_f2_directory_swap_before_open_writes_outside (__main__.ObservationResidualRisk.test_f2_directory_swap_before_open_writes_outside) (writer='atomic') ... FAIL
+test_f4_same_second_resume_summary_is_overwritten (__main__.ObservationResidualRisk.test_f4_same_second_resume_summary_is_overwritten) ... FAIL
+test_explicit_sha_conflict_is_rejected (__main__.PlanSnapshot.test_explicit_sha_conflict_is_rejected) ... ok
+test_hash_and_parse_consume_the_same_snapshot (__main__.PlanSnapshot.test_hash_and_parse_consume_the_same_snapshot) ... ok
+test_historical_plan_is_rejected (__main__.PlanSnapshot.test_historical_plan_is_rejected) ... ok
+test_manifest_target_mismatch_is_rejected (__main__.PlanSnapshot.test_manifest_target_mismatch_is_rejected) ... ok
+test_missing_manifest_is_rejected_even_with_explicit_sha (__main__.PlanSnapshot.test_missing_manifest_is_rejected_even_with_explicit_sha) ... ok
+test_plan_symlink_escaping_project_is_rejected (__main__.PlanSnapshot.test_plan_symlink_escaping_project_is_rejected) ... ok
+test_refusal_never_reaches_run_matrix_or_spawn (__main__.PlanSnapshot.test_refusal_never_reaches_run_matrix_or_spawn) ... ok
+test_swap_before_read_is_rejected (__main__.PlanSnapshot.test_swap_before_read_is_rejected) ... ok
+test_swap_during_read_is_rejected (__main__.PlanSnapshot.test_swap_during_read_is_rejected) ... ok
+test_swap_immediately_after_read_preserves_loaded_plan (__main__.PlanSnapshot.test_swap_immediately_after_read_preserves_loaded_plan) ... ok
+test_symlinked_manifest_is_rejected (__main__.PlanSnapshot.test_symlinked_manifest_is_rejected) ... ok
+test_truncated_snapshot_is_rejected (__main__.PlanSnapshot.test_truncated_snapshot_is_rejected) ... ok
+test_wrong_manifest_sha_is_rejected_without_side_effects (__main__.PlanSnapshot.test_wrong_manifest_sha_is_rejected_without_side_effects) ... ok
+test_counts (__main__.PlanValidation.test_counts) ... ok
+test_duplicate_run_id (__main__.PlanValidation.test_duplicate_run_id) ... ok
+test_extra_cell (__main__.PlanValidation.test_extra_cell) ... ok
+test_missing_cell (__main__.PlanValidation.test_missing_cell) ... ok
+test_model_sha_mismatch (__main__.PlanValidation.test_model_sha_mismatch) ... ok
+test_plan_counts_are_frozen (__main__.PlanValidation.test_plan_counts_are_frozen) ... ok
+test_plan_version (__main__.PlanValidation.test_plan_version) ... ok
+test_prompt_budget_mismatch (__main__.PlanValidation.test_prompt_budget_mismatch) ... ok
+test_prompt_tokens_measured_mismatch (__main__.PlanValidation.test_prompt_tokens_measured_mismatch) ... ok
+test_schema_version (__main__.PlanValidation.test_schema_version) ... ok
+test_status_overflow_mismatch (__main__.PlanValidation.test_status_overflow_mismatch) ... ok
+test_tokenizer_build_mismatch (__main__.PlanValidation.test_tokenizer_build_mismatch) ... ok
+test_top_k_mismatch (__main__.PlanValidation.test_top_k_mismatch) ... ok
+test_plan_has_no_duplicate_run_ids (__main__.Preservation.test_plan_has_no_duplicate_run_ids) ... ok
+test_protected_hashes (__main__.Preservation.test_protected_hashes) ... ok
+test_corrupt_progress_is_derived_not_trusted (__main__.ResumeInvariants.test_corrupt_progress_is_derived_not_trusted) ... ok
+test_duplicate_journal_run_id_refused_before_spawn (__main__.ResumeInvariants.test_duplicate_journal_run_id_refused_before_spawn) ... ok
+test_full_plan_94_spawns_and_26_overflow_rows (__main__.ResumeInvariants.test_full_plan_94_spawns_and_26_overflow_rows) ... ok
+test_per_cell_guard_is_called_and_stops_before_second_spawn (__main__.ResumeInvariants.test_per_cell_guard_is_called_and_stops_before_second_spawn) ... ok
+test_sigint_stop_event_records_stopped_and_never_spawns (__main__.ResumeInvariants.test_sigint_stop_event_records_stopped_and_never_spawns) ... ok
+test_unbound_artifact_refused_before_spawn (__main__.ResumeInvariants.test_unbound_artifact_refused_before_spawn) ... ok
+test_atomic_replace_and_append_round_trip (__main__.SafeioCoverage.test_atomic_replace_and_append_round_trip) ... ok
+test_atomic_write_over_hardlink_does_not_modify_external_inode (__main__.SafeioCoverage.test_atomic_write_over_hardlink_does_not_modify_external_inode) ... ERROR
+test_final_component_swap_to_symlink_is_blocked (__main__.SafeioCoverage.test_final_component_swap_to_symlink_is_blocked) ... FAIL
+test_nested_symlink_component_rejected (__main__.SafeioCoverage.test_nested_symlink_component_rejected) ... ok
+test_non_regular_targets_are_rejected (__main__.SafeioCoverage.test_non_regular_targets_are_rejected) ... ok
+test_outside_root_is_rejected (__main__.SafeioCoverage.test_outside_root_is_rejected) ... ok
+test_refusal_preserves_every_external_sentinel (__main__.SafeioCoverage.test_refusal_preserves_every_external_sentinel) ... ok
+test_symlink_to_outside_directory_rejected (__main__.SafeioCoverage.test_symlink_to_outside_directory_rejected) ... ok
+test_symlink_to_outside_file_rejected_for_all_critical_names (__main__.SafeioCoverage.test_symlink_to_outside_file_rejected_for_all_critical_names) ... ok
+test_traversal_is_rejected (__main__.SafeioCoverage.test_traversal_is_rejected) ... ok
+test_artifact_escape_outside_root_is_rejected (__main__.SmokeSafeio.test_artifact_escape_outside_root_is_rejected) ... ok
+test_artifact_parent_symlink_is_rejected (__main__.SmokeSafeio.test_artifact_parent_symlink_is_rejected) ... ok
+test_every_artifact_symlink_is_rejected (__main__.SmokeSafeio.test_every_artifact_symlink_is_rejected) ... ok
+test_existing_regular_artifact_is_replaced_only_on_explicit_write (__main__.SmokeSafeio.test_existing_regular_artifact_is_replaced_only_on_explicit_write) ... ok
+test_run_one_does_not_spawn_when_artifact_path_is_unsafe (__main__.SmokeSafeio.test_run_one_does_not_spawn_when_artifact_path_is_unsafe) ... ok
+
+======================================================================
+ERROR: test_f1_hardlink_append_escapes_the_run_root (__main__.ObservationResidualRisk.test_f1_hardlink_append_escapes_the_run_root)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/audit/m4.16_independent_readiness_20261210T182733Z/probe_m416.py", line 1017, in test_f1_hardlink_append_escapes_the_run_root
+    safeio.append_text(target, '{"run_id": "x"}\n', root=root)
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/safeio.py", line 385, in append_text
+    raise UnsafePathError(f"hard-linked target rejected: {target}")
+safeio.UnsafePathError: hard-linked target rejected: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpnuff9bao/run/runs.jsonl
+
+======================================================================
+ERROR: test_f1_hardlink_write_escapes_the_run_root (__main__.ObservationResidualRisk.test_f1_hardlink_write_escapes_the_run_root)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/audit/m4.16_independent_readiness_20261210T182733Z/probe_m416.py", line 1005, in test_f1_hardlink_write_escapes_the_run_root
+    safeio.write_text(target, "HARD-LINK", root=root)
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/safeio.py", line 356, in write_text
+    _atomic_replace_at(parent_fd, parts[-1], text.encode("utf-8"))
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/safeio.py", line 284, in _atomic_replace_at
+    _atomic_replace_at_locked(
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/safeio.py", line 311, in _atomic_replace_at_locked
+    raise UnsafePathError(f"hard-linked target rejected: {name}")
+safeio.UnsafePathError: hard-linked target rejected: answer.txt
+
+======================================================================
+ERROR: test_atomic_write_over_hardlink_does_not_modify_external_inode (__main__.SafeioCoverage.test_atomic_write_over_hardlink_does_not_modify_external_inode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/audit/m4.16_independent_readiness_20261210T182733Z/probe_m416.py", line 954, in test_atomic_write_over_hardlink_does_not_modify_external_inode
+    safeio.atomic_write_json(target, {"replaced": True}, root=root)
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/safeio.py", line 422, in atomic_write_json
+    _atomic_replace_at(parent_fd, parts[-1], data)
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/safeio.py", line 284, in _atomic_replace_at
+    _atomic_replace_at_locked(
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/safeio.py", line 311, in _atomic_replace_at_locked
+    raise UnsafePathError(f"hard-linked target rejected: {name}")
+safeio.UnsafePathError: hard-linked target rejected: progress.json
+
+======================================================================
+FAIL: test_f1_matrix_journal_append_escapes_run_root (__main__.ObservationResidualRisk.test_f1_matrix_journal_append_escapes_run_root)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/audit/m4.16_independent_readiness_20261210T182733Z/probe_m416.py", line 1039, in test_f1_matrix_journal_append_escapes_run_root
+    self.assertEqual(code, 0)
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_f2_directory_swap_before_open_writes_outside (__main__.ObservationResidualRisk.test_f2_directory_swap_before_open_writes_outside) (writer='write')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/audit/m4.16_independent_readiness_20261210T182733Z/probe_m416.py", line 1076, in test_f2_directory_swap_before_open_writes_outside
+    self.assertTrue(leaked.exists(), "gap did not reproduce")
+AssertionError: False is not true : gap did not reproduce
+
+======================================================================
+FAIL: test_f2_directory_swap_before_open_writes_outside (__main__.ObservationResidualRisk.test_f2_directory_swap_before_open_writes_outside) (writer='append')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/audit/m4.16_independent_readiness_20261210T182733Z/probe_m416.py", line 1076, in test_f2_directory_swap_before_open_writes_outside
+    self.assertTrue(leaked.exists(), "gap did not reproduce")
+AssertionError: False is not true : gap did not reproduce
+
+======================================================================
+FAIL: test_f2_directory_swap_before_open_writes_outside (__main__.ObservationResidualRisk.test_f2_directory_swap_before_open_writes_outside) (writer='atomic')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/audit/m4.16_independent_readiness_20261210T182733Z/probe_m416.py", line 1076, in test_f2_directory_swap_before_open_writes_outside
+    self.assertTrue(leaked.exists(), "gap did not reproduce")
+AssertionError: False is not true : gap did not reproduce
+
+======================================================================
+FAIL: test_f4_same_second_resume_summary_is_overwritten (__main__.ObservationResidualRisk.test_f4_same_second_resume_summary_is_overwritten)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/audit/m4.16_independent_readiness_20261210T182733Z/probe_m416.py", line 1095, in test_f4_same_second_resume_summary_is_overwritten
+    self.assertTrue(target.is_file())
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_final_component_swap_to_symlink_is_blocked (__main__.SafeioCoverage.test_final_component_swap_to_symlink_is_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/audit/m4.16_independent_readiness_20261210T182733Z/probe_m416.py", line 915, in test_final_component_swap_to_symlink_is_blocked
+    with self.assertRaises((safeio.UnsafePathError, OSError)):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'safeio.UnsafePathError'>, <class 'OSError'>) not raised
+
+----------------------------------------------------------------------
+Ran 67 tests in 5.102s
+
+FAILED (failures=6, errors=3)

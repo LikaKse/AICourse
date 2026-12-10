@@ -1,0 +1,54 @@
+# M4.17 test log
+
+All commands run from `gemini-task29`. Offline/mocked only. No real model,
+matrix, smoke, `llama-cli`, `llama-tokenize`, inference, GGUF, E5, evaluator or
+aggregate was executed.
+
+| # | Command | Tests | Exit | Result | Log |
+|---|---|---:|---:|---|---|
+| 1 | `PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -t .` | 259 | 0 | OK | `all_tests.*` |
+| 2 | `PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v tests.test_m411_safety` | 32 | 0 | OK | `m411_tests.*` |
+| 3 | `PYTHONPATH="$PWD" PYTHONDONTWRITEBYTECODE=1 python3 -B audit/m4.12_final_readiness_20261210T172647Z/regression_m412.py` | 32 | 0 | OK | `m412_tests.*` |
+| 4 | `PYTHONPATH="$PWD" PYTHONDONTWRITEBYTECODE=1 python3 -B audit/m4.13_corrections_20261210T175326Z/regression_m413.py` | 14 | 0 | OK | `m413_tests.*` |
+| 5 | `PYTHONPATH="$PWD" PYTHONDONTWRITEBYTECODE=1 python3 -B audit/m4.15_corrections_20261210T181636Z/regression_m414_locked.py` | 18 | 0 | OK | `m414_locked_tests.*` |
+| 6 | `PYTHONPATH="$PWD" PYTHONDONTWRITEBYTECODE=1 python3 -B audit/m4.15_.../regression_m415.py` (frozen) | 13 | 1 | 12 pass, 1 flaky (F6), preserved as evidence | `m415_frozen_tests.*` |
+| 7 | `PYTHONPATH="$PWD" PYTHONDONTWRITEBYTECODE=1 python3 -B audit/m4.17_.../regression_m415_fixed.py` | 13 | 0 | OK (corrected copy) | `m415_fixed_tests.*` |
+| 8 | `PYTHONPATH="$PWD" PYTHONDONTWRITEBYTECODE=1 python3 -B audit/m4.16_.../probe_m416.py` (frozen) | 67 | 1 | 58 pass, 9 expected inversions (F1/F2/F4 + 2 old implementation tests) | `m416_frozen_tests.*` |
+| 9 | `PYTHONPATH="$PWD" PYTHONDONTWRITEBYTECODE=1 python3 -B audit/m4.17_.../regression_m416_secure.py` | 67 | 0 | OK (corrected copy) | `m416_secure_tests.*` |
+| 10 | `PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v tests.test_m417_security tests.test_m417_concurrency` | 27 | 0 | OK | `m417_tests.*` |
+| 11 | `PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v tests.test_security` | 5 | 0 | OK (secret/env/cloud checks) | `no_secrets_tests.*` |
+
+The repository has no `tests/test_no_secrets.py`; the equivalent
+secret/env/cloud scan lives in `tests/test_security.py` and was run explicitly
+(5/5) and as part of discovery.
+
+## F6 stability
+
+| Scenario | Runs | Result | Evidence |
+|---|---:|---|---|
+| corrected M4.15 fresh-run test | 20 | 20 pass / 0 fail | `f6_stability_20x.txt` |
+| `tests.test_m417_concurrency` (fresh + resume) | 20 | 20 pass / 0 fail | `f6_stability_20x.txt` |
+| frozen M4.15 suite | 2 | 1 pass, 1 fail (`[2,'KeyError']`) — confirms the test-only flake | `m415_frozen_tests.*` |
+
+## Notes on frozen suites
+
+- `regression_m415.py` is a previous-stage artifact and was **not modified**.
+  Its `test_two_fresh_runs_same_dir_one_owner` uses per-thread nested
+  `mock.patch`; when the losing thread restores `smoke.run_one` first, the
+  winner calls the real function. The corrected copy moves the mock context
+  outside the worker threads and is stable 20/20.
+- `probe_m416.py` is also frozen. Its `ObservationResidualRisk` tests were
+  characterisation tests that passed **while the vulnerability existed**; they
+  now fail, which is the intended signal that F1/F2/F4 are closed. The two
+  other failures (`test_atomic_write_over_hardlink...`,
+  `test_final_component_swap...`) encoded the old implementation and are
+  replaced by secure expectations in `regression_m416_secure.py`.
+- `regression_m416_secure.py` runs every other acceptance test from the frozen
+  probe unchanged.
+
+## Hygiene
+
+- `git diff --check`: exit 0 (no tracked changes; `gemini-task29/` is untracked).
+- Whitespace scan of every changed/new file: clean.
+- `python -m py_compile` on changed modules: OK.
+- No `tmp*` directories or `.tmp` files left in the project.

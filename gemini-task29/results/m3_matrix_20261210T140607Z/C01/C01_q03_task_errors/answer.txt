@@ -1,0 +1,12 @@
+```bash
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+Проверяется:
+
+- HTTP-клиент JSONPlaceholder на `httpx2.MockTransport`: 200, 404, 500,
+  таймаут, невалидный JSON, неверный `task_id`;
+- регистрация `get_task`, входная схема `task_id: integer`, output schema;
+- вызов через in-memory MCP `Client`;
+- `ToolError` → MCP `is_error=True`;
+- lifecycle `TaskMCPClient`: список инструм

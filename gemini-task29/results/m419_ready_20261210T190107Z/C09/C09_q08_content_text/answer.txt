@@ -1,0 +1,16 @@
+[source: gemini-task17/mcp_client.py]
+section: _content_text
+lines: 89-99
+
+def _content_text(result: Any) -> str:
+    chunks: list[str] = []
+    for block in getattr(result, "content", None) or []:
+        if isinstance(block, TextContent) or getattr(block, "type", None) == "text":
+            chunks.append(block.text)
+        elif hasattr(block, "model_dump"):
+            chunks.append(json.dumps(block.model_dump(mode="json"), ensure_ascii=False, default=str))
+        else:
+            chunks.append(str(block))
+    text = "
+".join(chunks)
+    return text if text.strip() else ""

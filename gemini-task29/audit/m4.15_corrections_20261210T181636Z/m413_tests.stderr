@@ -1,0 +1,10 @@
+resume refused: data_integrity_error for C01_q02: artifacts without journal row: answer.txt
+.resume refused: data_integrity_error for C01_q02: artifacts without journal row: answer.txt, metrics.json
+.resume refused: data_integrity_error for C01_q02: artifacts without journal row: metrics.json
+.resume refused: missing plan binding in /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp6fe57vu5/run
+.resume refused: missing plan binding in /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpmfwzjflq/run
+..........
+----------------------------------------------------------------------
+Ran 14 tests in 0.466s
+
+OK

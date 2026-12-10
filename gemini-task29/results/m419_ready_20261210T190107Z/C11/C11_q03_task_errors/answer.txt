@@ -1,0 +1,9 @@
+[165] - 404 → `TaskNotFound` → MCP `ToolError`
+[141] - 5xx, сеть, таймаут, невалидный JSON → `TaskApiError` → MCP `ToolError`
+[165] - 500 → `TaskApiError` → MCP `ToolError`
+[141] - 404 → `TaskNotFound` → MCP `ToolError`
+[165] - 404 → `TaskNotFound` → MCP `ToolError`
+[141] - 404 → `TaskNotFound` → MCP `ToolError`
+[165] - 404 → `TaskNotFound` → MCP `ToolError`
+[141] - 404 → `TaskNotFound` → MCP `ToolError`
+[165] - 40

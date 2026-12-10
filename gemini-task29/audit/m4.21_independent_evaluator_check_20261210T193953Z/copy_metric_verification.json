@@ -1,0 +1,1510 @@
+{
+  "cells": 94,
+  "mismatches": 0,
+  "per_cell": [
+    {
+      "run_id": "C01_q06_profile_b",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.5714,
+        "evidence_copy_covered_chars": 144,
+        "evidence_copy_longest_chars": 72
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.5714,
+        "matched": 144,
+        "longest": 72
+      },
+      "match": true
+    },
+    {
+      "run_id": "C01_q07_intent",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.713,
+        "evidence_copy_covered_chars": 154,
+        "evidence_copy_longest_chars": 77
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.713,
+        "matched": 154,
+        "longest": 77
+      },
+      "match": true
+    },
+    {
+      "run_id": "C01_q08_content_text",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.8311,
+        "evidence_copy_covered_chars": 433,
+        "evidence_copy_longest_chars": 383
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.8311,
+        "matched": 433,
+        "longest": 383
+      },
+      "match": true
+    },
+    {
+      "run_id": "C01_q09_demo_observations",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.5866,
+        "evidence_copy_covered_chars": 166,
+        "evidence_copy_longest_chars": 99
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.5866,
+        "matched": 166,
+        "longest": 99
+      },
+      "match": true
+    },
+    {
+      "run_id": "C01_q10_model_payload",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.9064,
+        "evidence_copy_covered_chars": 436,
+        "evidence_copy_longest_chars": 436
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.9064,
+        "matched": 436,
+        "longest": 436
+      },
+      "match": true
+    },
+    {
+      "run_id": "C02_q06_profile_b",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.5714,
+        "evidence_copy_covered_chars": 144,
+        "evidence_copy_longest_chars": 72
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.5714,
+        "matched": 144,
+        "longest": 72
+      },
+      "match": true
+    },
+    {
+      "run_id": "C02_q07_intent",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.558,
+        "evidence_copy_covered_chars": 77,
+        "evidence_copy_longest_chars": 77
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.558,
+        "matched": 77,
+        "longest": 77
+      },
+      "match": true
+    },
+    {
+      "run_id": "C03_q01_mcp_servers",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.782,
+        "evidence_copy_covered_chars": 269,
+        "evidence_copy_longest_chars": 188
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.782,
+        "matched": 269,
+        "longest": 188
+      },
+      "match": true
+    },
+    {
+      "run_id": "C03_q03_task_errors",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.92,
+        "evidence_copy_covered_chars": 322,
+        "evidence_copy_longest_chars": 322
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.92,
+        "matched": 322,
+        "longest": 322
+      },
+      "match": true
+    },
+    {
+      "run_id": "C03_q04_fetched_at",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C03_q05_memory_layers",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.9831,
+        "evidence_copy_covered_chars": 291,
+        "evidence_copy_longest_chars": 291
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.9831,
+        "matched": 291,
+        "longest": 291
+      },
+      "match": true
+    },
+    {
+      "run_id": "C03_q06_profile_b",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.6483,
+        "evidence_copy_covered_chars": 188,
+        "evidence_copy_longest_chars": 164
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.6483,
+        "matched": 188,
+        "longest": 164
+      },
+      "match": true
+    },
+    {
+      "run_id": "C03_q07_intent",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.5458,
+        "evidence_copy_covered_chars": 256,
+        "evidence_copy_longest_chars": 79
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.5458,
+        "matched": 256,
+        "longest": 79
+      },
+      "match": true
+    },
+    {
+      "run_id": "C03_q08_content_text",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C03_q09_demo_observations",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C03_q10_model_payload",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.9104,
+        "evidence_copy_covered_chars": 437,
+        "evidence_copy_longest_chars": 437
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.9104,
+        "matched": 437,
+        "longest": 437
+      },
+      "match": true
+    },
+    {
+      "run_id": "C04_q03_task_errors",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.2442,
+        "evidence_copy_covered_chars": 63,
+        "evidence_copy_longest_chars": 32
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.2442,
+        "matched": 63,
+        "longest": 32
+      },
+      "match": true
+    },
+    {
+      "run_id": "C04_q06_profile_b",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.5503,
+        "evidence_copy_covered_chars": 164,
+        "evidence_copy_longest_chars": 164
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.5503,
+        "matched": 164,
+        "longest": 164
+      },
+      "match": true
+    },
+    {
+      "run_id": "C04_q07_intent",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C04_q08_content_text",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.7857,
+        "evidence_copy_covered_chars": 396,
+        "evidence_copy_longest_chars": 345
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.7857,
+        "matched": 396,
+        "longest": 345
+      },
+      "match": true
+    },
+    {
+      "run_id": "C04_q09_demo_observations",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.3263,
+        "evidence_copy_covered_chars": 93,
+        "evidence_copy_longest_chars": 31
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.3263,
+        "matched": 93,
+        "longest": 31
+      },
+      "match": true
+    },
+    {
+      "run_id": "C04_q10_model_payload",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.9866,
+        "evidence_copy_covered_chars": 515,
+        "evidence_copy_longest_chars": 515
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.9866,
+        "matched": 515,
+        "longest": 515
+      },
+      "match": true
+    },
+    {
+      "run_id": "C05_q01_mcp_servers",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.3215,
+        "evidence_copy_covered_chars": 118,
+        "evidence_copy_longest_chars": 60
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.3215,
+        "matched": 118,
+        "longest": 60
+      },
+      "match": true
+    },
+    {
+      "run_id": "C05_q02_tool_routing",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.9015,
+        "evidence_copy_covered_chars": 531,
+        "evidence_copy_longest_chars": 498
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.9015,
+        "matched": 531,
+        "longest": 498
+      },
+      "match": true
+    },
+    {
+      "run_id": "C05_q05_memory_layers",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.442,
+        "evidence_copy_covered_chars": 80,
+        "evidence_copy_longest_chars": 30
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.442,
+        "matched": 80,
+        "longest": 30
+      },
+      "match": true
+    },
+    {
+      "run_id": "C05_q06_profile_b",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C05_q07_intent",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C05_q08_content_text",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C05_q09_demo_observations",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C05_q10_model_payload",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C06_q01_mcp_servers",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.8536,
+        "evidence_copy_covered_chars": 309,
+        "evidence_copy_longest_chars": 132
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.8536,
+        "matched": 309,
+        "longest": 132
+      },
+      "match": true
+    },
+    {
+      "run_id": "C06_q02_tool_routing",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.4893,
+        "evidence_copy_covered_chars": 206,
+        "evidence_copy_longest_chars": 89
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.4893,
+        "matched": 206,
+        "longest": 89
+      },
+      "match": true
+    },
+    {
+      "run_id": "C06_q05_memory_layers",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.4903,
+        "evidence_copy_covered_chars": 76,
+        "evidence_copy_longest_chars": 28
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.4903,
+        "matched": 76,
+        "longest": 28
+      },
+      "match": true
+    },
+    {
+      "run_id": "C06_q06_profile_b",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.3544,
+        "evidence_copy_covered_chars": 84,
+        "evidence_copy_longest_chars": 84
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.3544,
+        "matched": 84,
+        "longest": 84
+      },
+      "match": true
+    },
+    {
+      "run_id": "C06_q07_intent",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C06_q08_content_text",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.9658,
+        "evidence_copy_covered_chars": 395,
+        "evidence_copy_longest_chars": 345
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.9658,
+        "matched": 395,
+        "longest": 345
+      },
+      "match": true
+    },
+    {
+      "run_id": "C06_q09_demo_observations",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 1.0,
+        "evidence_copy_covered_chars": 297,
+        "evidence_copy_longest_chars": 297
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 1.0,
+        "matched": 297,
+        "longest": 297
+      },
+      "match": true
+    },
+    {
+      "run_id": "C06_q10_model_payload",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.5476,
+        "evidence_copy_covered_chars": 115,
+        "evidence_copy_longest_chars": 78
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.5476,
+        "matched": 115,
+        "longest": 78
+      },
+      "match": true
+    },
+    {
+      "run_id": "C07_q01_mcp_servers",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.6328,
+        "evidence_copy_covered_chars": 398,
+        "evidence_copy_longest_chars": 60
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.6328,
+        "matched": 398,
+        "longest": 60
+      },
+      "match": true
+    },
+    {
+      "run_id": "C07_q02_tool_routing",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.279,
+        "evidence_copy_covered_chars": 149,
+        "evidence_copy_longest_chars": 33
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.279,
+        "matched": 149,
+        "longest": 33
+      },
+      "match": true
+    },
+    {
+      "run_id": "C07_q03_task_errors",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C07_q04_fetched_at",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.2367,
+        "evidence_copy_covered_chars": 40,
+        "evidence_copy_longest_chars": 40
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.2367,
+        "matched": 40,
+        "longest": 40
+      },
+      "match": true
+    },
+    {
+      "run_id": "C07_q05_memory_layers",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.2427,
+        "evidence_copy_covered_chars": 25,
+        "evidence_copy_longest_chars": 25
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.2427,
+        "matched": 25,
+        "longest": 25
+      },
+      "match": true
+    },
+    {
+      "run_id": "C07_q06_profile_b",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.9021,
+        "evidence_copy_covered_chars": 507,
+        "evidence_copy_longest_chars": 471
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.9021,
+        "matched": 507,
+        "longest": 471
+      },
+      "match": true
+    },
+    {
+      "run_id": "C07_q07_intent",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C07_q08_content_text",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C07_q09_demo_observations",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.8133,
+        "evidence_copy_covered_chars": 392,
+        "evidence_copy_longest_chars": 364
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.8133,
+        "matched": 392,
+        "longest": 364
+      },
+      "match": true
+    },
+    {
+      "run_id": "C07_q10_model_payload",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.3222,
+        "evidence_copy_covered_chars": 29,
+        "evidence_copy_longest_chars": 29
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.3222,
+        "matched": 29,
+        "longest": 29
+      },
+      "match": true
+    },
+    {
+      "run_id": "C08_q01_mcp_servers",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.9195,
+        "evidence_copy_covered_chars": 514,
+        "evidence_copy_longest_chars": 514
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.9195,
+        "matched": 514,
+        "longest": 514
+      },
+      "match": true
+    },
+    {
+      "run_id": "C08_q02_tool_routing",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.8403,
+        "evidence_copy_covered_chars": 505,
+        "evidence_copy_longest_chars": 290
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.8403,
+        "matched": 505,
+        "longest": 290
+      },
+      "match": true
+    },
+    {
+      "run_id": "C08_q03_task_errors",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C08_q04_fetched_at",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.7297,
+        "evidence_copy_covered_chars": 54,
+        "evidence_copy_longest_chars": 54
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.7297,
+        "matched": 54,
+        "longest": 54
+      },
+      "match": true
+    },
+    {
+      "run_id": "C08_q05_memory_layers",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.6929,
+        "evidence_copy_covered_chars": 167,
+        "evidence_copy_longest_chars": 60
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.6929,
+        "matched": 167,
+        "longest": 60
+      },
+      "match": true
+    },
+    {
+      "run_id": "C08_q06_profile_b",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.7792,
+        "evidence_copy_covered_chars": 441,
+        "evidence_copy_longest_chars": 356
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.7792,
+        "matched": 441,
+        "longest": 356
+      },
+      "match": true
+    },
+    {
+      "run_id": "C08_q07_intent",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C08_q08_content_text",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.7567,
+        "evidence_copy_covered_chars": 479,
+        "evidence_copy_longest_chars": 383
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.7567,
+        "matched": 479,
+        "longest": 383
+      },
+      "match": true
+    },
+    {
+      "run_id": "C08_q09_demo_observations",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.8357,
+        "evidence_copy_covered_chars": 300,
+        "evidence_copy_longest_chars": 300
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.8357,
+        "matched": 300,
+        "longest": 300
+      },
+      "match": true
+    },
+    {
+      "run_id": "C08_q10_model_payload",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.3043,
+        "evidence_copy_covered_chars": 56,
+        "evidence_copy_longest_chars": 29
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.3043,
+        "matched": 56,
+        "longest": 29
+      },
+      "match": true
+    },
+    {
+      "run_id": "C09_q01_mcp_servers",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.3215,
+        "evidence_copy_covered_chars": 118,
+        "evidence_copy_longest_chars": 60
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.3215,
+        "matched": 118,
+        "longest": 60
+      },
+      "match": true
+    },
+    {
+      "run_id": "C09_q02_tool_routing",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C09_q05_memory_layers",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C09_q06_profile_b",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C09_q07_intent",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C09_q08_content_text",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.8524,
+        "evidence_copy_covered_chars": 433,
+        "evidence_copy_longest_chars": 383
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.8524,
+        "matched": 433,
+        "longest": 383
+      },
+      "match": true
+    },
+    {
+      "run_id": "C09_q09_demo_observations",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C09_q10_model_payload",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.2727,
+        "evidence_copy_covered_chars": 24,
+        "evidence_copy_longest_chars": 24
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.2727,
+        "matched": 24,
+        "longest": 24
+      },
+      "match": true
+    },
+    {
+      "run_id": "C10_q01_mcp_servers",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.2383,
+        "evidence_copy_covered_chars": 102,
+        "evidence_copy_longest_chars": 34
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.2383,
+        "matched": 102,
+        "longest": 34
+      },
+      "match": true
+    },
+    {
+      "run_id": "C10_q02_tool_routing",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.3582,
+        "evidence_copy_covered_chars": 24,
+        "evidence_copy_longest_chars": 24
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.3582,
+        "matched": 24,
+        "longest": 24
+      },
+      "match": true
+    },
+    {
+      "run_id": "C10_q05_memory_layers",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.478,
+        "evidence_copy_covered_chars": 76,
+        "evidence_copy_longest_chars": 28
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.478,
+        "matched": 76,
+        "longest": 28
+      },
+      "match": true
+    },
+    {
+      "run_id": "C10_q06_profile_b",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C10_q07_intent",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C10_q08_content_text",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.9665,
+        "evidence_copy_covered_chars": 433,
+        "evidence_copy_longest_chars": 383
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.9665,
+        "matched": 433,
+        "longest": 383
+      },
+      "match": true
+    },
+    {
+      "run_id": "C10_q09_demo_observations",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.3034,
+        "evidence_copy_covered_chars": 27,
+        "evidence_copy_longest_chars": 27
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.3034,
+        "matched": 27,
+        "longest": 27
+      },
+      "match": true
+    },
+    {
+      "run_id": "C10_q10_model_payload",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.3611,
+        "evidence_copy_covered_chars": 52,
+        "evidence_copy_longest_chars": 27
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.3611,
+        "matched": 52,
+        "longest": 27
+      },
+      "match": true
+    },
+    {
+      "run_id": "C11_q01_mcp_servers",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.2823,
+        "evidence_copy_covered_chars": 94,
+        "evidence_copy_longest_chars": 60
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.2823,
+        "matched": 94,
+        "longest": 60
+      },
+      "match": true
+    },
+    {
+      "run_id": "C11_q02_tool_routing",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C11_q03_task_errors",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.8469,
+        "evidence_copy_covered_chars": 354,
+        "evidence_copy_longest_chars": 73
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.8469,
+        "matched": 354,
+        "longest": 73
+      },
+      "match": true
+    },
+    {
+      "run_id": "C11_q04_fetched_at",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C11_q05_memory_layers",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C11_q06_profile_b",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C11_q07_intent",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C11_q08_content_text",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C11_q09_demo_observations",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C11_q10_model_payload",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.2759,
+        "evidence_copy_covered_chars": 24,
+        "evidence_copy_longest_chars": 24
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.2759,
+        "matched": 24,
+        "longest": 24
+      },
+      "match": true
+    },
+    {
+      "run_id": "C12_q01_mcp_servers",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.25,
+        "evidence_copy_covered_chars": 112,
+        "evidence_copy_longest_chars": 49
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.25,
+        "matched": 112,
+        "longest": 49
+      },
+      "match": true
+    },
+    {
+      "run_id": "C12_q02_tool_routing",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C12_q03_task_errors",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 1.0,
+        "evidence_copy_covered_chars": 109,
+        "evidence_copy_longest_chars": 109
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 1.0,
+        "matched": 109,
+        "longest": 109
+      },
+      "match": true
+    },
+    {
+      "run_id": "C12_q04_fetched_at",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.1331,
+        "evidence_copy_covered_chars": 70,
+        "evidence_copy_longest_chars": 41
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.1331,
+        "matched": 70,
+        "longest": 41
+      },
+      "match": true
+    },
+    {
+      "run_id": "C12_q05_memory_layers",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.7683,
+        "evidence_copy_covered_chars": 388,
+        "evidence_copy_longest_chars": 359
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.7683,
+        "matched": 388,
+        "longest": 359
+      },
+      "match": true
+    },
+    {
+      "run_id": "C12_q06_profile_b",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.8103,
+        "evidence_copy_covered_chars": 487,
+        "evidence_copy_longest_chars": 404
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.8103,
+        "matched": 487,
+        "longest": 404
+      },
+      "match": true
+    },
+    {
+      "run_id": "C12_q07_intent",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.0,
+        "evidence_copy_covered_chars": 0,
+        "evidence_copy_longest_chars": 0
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.0,
+        "matched": 0,
+        "longest": 0
+      },
+      "match": true
+    },
+    {
+      "run_id": "C12_q08_content_text",
+      "stored": {
+        "evidence_copy_suspected": true,
+        "evidence_copy_coverage": 0.7567,
+        "evidence_copy_covered_chars": 479,
+        "evidence_copy_longest_chars": 383
+      },
+      "independent": {
+        "suspected": true,
+        "coverage": 0.7567,
+        "matched": 479,
+        "longest": 383
+      },
+      "match": true
+    },
+    {
+      "run_id": "C12_q09_demo_observations",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.2,
+        "evidence_copy_covered_chars": 53,
+        "evidence_copy_longest_chars": 27
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.2,
+        "matched": 53,
+        "longest": 27
+      },
+      "match": true
+    },
+    {
+      "run_id": "C12_q10_model_payload",
+      "stored": {
+        "evidence_copy_suspected": false,
+        "evidence_copy_coverage": 0.1984,
+        "evidence_copy_covered_chars": 25,
+        "evidence_copy_longest_chars": 25
+      },
+      "independent": {
+        "suspected": false,
+        "coverage": 0.1984,
+        "matched": 25,
+        "longest": 25
+      },
+      "match": true
+    }
+  ]
+}

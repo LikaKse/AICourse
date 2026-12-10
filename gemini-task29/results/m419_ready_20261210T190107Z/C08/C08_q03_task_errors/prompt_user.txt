@@ -1,0 +1,89 @@
+Контекст:
+[S1]
+source: gemini-task17/README.md
+section: Офлайн, без сети и Gemini
+lines: 240-258
+
+### Офлайн, без сети и Gemini
+
+```bash
+.venv/bin/python -m unittest discover -s tests -t . -v
+```
+
+Проверяется:
+
+- HTTP-клиент JSONPlaceholder на `httpx2.MockTransport`: 200, 404, 500,
+  таймаут, невалидный JSON, неверный `task_id`;
+- регистрация `get_task`, входная схема `task_id: integer`, output schema;
+- вызов через in-memory MCP `Client`;
+- `ToolError` → MCP `is_error=True`;
+- lifecycle `TaskMCPClient`: список инструментов, вызов, таймауты, ошибки,
+  закрытие сессии;
+- маршрутизация local/MCP;
+- fake Gemini → `get_task` → `FunctionResponse` → финальный ответ;
+- локальный `calculate` не сломан;
+- секретов нет в файлах.
+
+[S2]
+source: gemini-task17/mcp_client.py
+section: MCPError
+lines: 27-28
+
+class MCPError(Exception):
+    """Базовая ошибка MCP-клиента."""
+
+[S3]
+source: gemini-task17/README.md
+section: Агент и реестр
+lines: 165-189
+
+## Агент и реестр
+
+`ToolRegistry` объединяет локальные инструменты Дня 6 и MCP `get_task`.
+Модель видит один список `FunctionDeclaration` и сама выбирает инструмент.
+Реестр по имени определяет источник:
+
+- `local` → `local_tools.dispatch`;
+- `mcp` → `TaskMCPClient.call_tool_for_model`.
+
+MCP-результат передаётся модели как:
+
+```json
+{
+  "source": "mcp",
+  "tool": "get_task",
+  "result": {
+    "userId": 1,
+    "id": 5,
+    "title": "laboriosam mollitia et enim quasi adipisci quia provident illum",
+    "completed": false
+  }
+}
+```
+
+Ошибка инструмента возвращается как `{"error": "..."}`; цикл агента продолжается.
+
+[S4]
+source: gemini-task17/README.md
+section: MCP-сервер
+lines: 141-147
+
+`TaskApi`:
+
+- URL: `{TASKS_API_BASE}/todos/{task_id}`;
+- `TASKS_API_BASE` по умолчанию `https://jsonplaceholder.typicode.com`;
+- таймаут 10 секунд;
+- 404 → `TaskNotFound` → MCP `ToolError`;
+- 5xx, сеть, таймаут, невалидный JSON → `TaskApiError` → MCP `ToolError`.
+
+[S5]
+source: gemini-task17/mcp_client.py
+section: MCPTimeoutError
+lines: 35-36
+
+class MCPTimeoutError(MCPError):
+    """Истёк таймаут подключения или вызова."""
+
+Вопрос: Что происходит при 404 и при 5xx/сетевой ошибке в MCP-инструменте get_task Дня 17?
+
+Ответ:

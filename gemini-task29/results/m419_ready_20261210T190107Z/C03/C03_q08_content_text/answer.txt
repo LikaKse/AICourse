@@ -1,0 +1,19 @@
+Как _content_text в mcp_client.py собирает текст из result.content?
+
+Собирает текст из result.content?
+
+Собирает текст из result.content?
+
+Собирает текст из result.content?
+
+Собирает текст из result.content?
+
+Собирает текст из result.content?
+
+Собирает текст из result.content?
+
+Собирает текст из result.content?
+
+Собирает текст из result.content?
+
+Собирает

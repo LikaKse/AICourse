@@ -1,0 +1,62 @@
+
+
+Loading model... |-\|/-\| 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : /Users/ksevskayanzela/work/AICourse/gemini-task29/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q8_0.gguf
+ftype      : Q8_0
+modalities : text
+using custom system prompt
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+[1m[32m
+> Контекст:
+[S1]
+source: gemini-task20/flow_agent.py
+section: Intent
+lines: 26-30
+
+@dataclass(frozen=True)
+class Intent:
+    context: bool
+    catalog: bool
+    notes: bool
+
+[S2]
+source: gemini-task20/flow_agent.py
+section: FlowAgent
+lines: 246-271
+
+            status=status,
+            result=result_ if result_ is not None else result.structured,
+            reason=reason,
+        )
+
+    def _requested_done(self, intent: Intent, state: AgentState) -> bool:
+        checks = []
+        if  ... (truncated)
+[0m[S1]  
+[lines: 26-30]  
+[S2]  
+[lines: 246-271]  
+[lines: 94-98]
+[35m
+[ Prompt: 135.7 t/s | Generation: 30.3 t/s ]
+[0m
+
+Exiting...

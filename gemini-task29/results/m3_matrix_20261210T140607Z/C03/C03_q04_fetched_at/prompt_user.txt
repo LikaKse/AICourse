@@ -1,0 +1,100 @@
+Контекст:
+[S1]
+source: gemini-task18/storage.py
+section: ObservationStore
+lines: 132-157
+
+                source=row["source"],
+            )
+            for row in rows
+        ]
+
+    def build_report(self, period_start: str, period_end: str) -> Report:
+        start, end = self._period(period_start, period_end)
+        with self._lock, self._conn:
+            aggregate = self._conn.execute(
+                """
+                SELECT
+                    COUNT(*) AS record_count,
+                    AVG(temperature_c) AS temperature_avg,
+                    MIN(temperature_c) AS temperature_min,
+                    MAX(temperature_c) AS temperature_max,
+                    AVG(wind_speed_kmh) AS wind_speed_avg
+                FROM observations
+                WHERE fetched_at >= ? AND fetched_at <= ?
+                """,
+                (start, end),
+            ).fetchone()
+            ids = [
+                row["id"]
+                for row in self._conn.execute(
+                    """
+                    SELECT id FROM observations
+
+
+[S2]
+source: gemini-task18/storage.py
+section: ObservationStore
+lines: 179-203
+
+                    generated_at, start, end, record_count,
+                    temperature_avg, temperature_min, temperature_max, wind_speed_avg,
+                    json.dumps(ids),
+                ),
+            )
+            report_id = int(cursor.lastrowid)
+        return Report(
+            report_id=report_id,
+            generated_at=generated_at,
+            period_start=start,
+            period_end=end,
+            record_count=record_count,
+            temperature_avg=temperature_avg,
+            temperature_min=temperature_min,
+            temperature_max=temperature_max,
+            wind_speed_avg=wind_speed_avg,
+            observation_ids=ids,
+        )
+
+    def read_reports(self) -> list[Report]:
+        with self._lock:
+            rows = self._conn.execute(
+                """
+                SELECT id, generated_at, period_start, period_end, record_count,
+                       temperature_avg, temperature_min, temperature_max,
+
+
+[S3]
+source: gemini-task18/storage.py
+section: ObservationStore
+lines: 108-131
+
+        end = normalize_iso(period_end, "period_end")
+        if start > end:
+            raise ValueError("period_start не может быть позже period_end.")
+        return start, end
+
+    def read_observations(self, period_start: str, period_end: str) -> list[Observation]:
+        start, end = self._period(period_start, period_end)
+        with self._lock:
+            rows = self._conn.execute(
+                """
+                SELECT id, observed_at, fetched_at, temperature_c, wind_speed_kmh, source
+                FROM observations
+                WHERE fetched_at >= ? AND fetched_at <= ?
+                ORDER BY fetched_at, id
+                """,
+                (start, end),
+            ).fetchall()
+        return [
+            Observation(
+                id=row["id"],
+                observed_at=row["observed_at"],
+                fetched_at=row["fetched_at"],
+                temperature_c=row["temperature_c"],
+                wind_speed_kmh=row["wind_speed_kmh"],
+
+
+Вопрос: По какому полю ObservationStore фильтрует периоды в read_observations и build_report и почему?
+
+Ответ:

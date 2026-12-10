@@ -1,0 +1,330 @@
+{
+  "all_ok": true,
+  "checks": [
+    {
+      "name": "17_cases",
+      "ok": true,
+      "detail": 17
+    },
+    {
+      "name": "required_examples_present",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "mode_fields_C06_q06_profile_b",
+      "ok": true,
+      "detail": "four fields"
+    },
+    {
+      "name": "no_unqualified_quality_complete_C06_q06_profile_b",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "structure_standalone_present_C06_q06_profile_b",
+      "ok": true,
+      "detail": "both present"
+    },
+    {
+      "name": "mode_fields_C06_q02_tool_routing",
+      "ok": true,
+      "detail": "four fields"
+    },
+    {
+      "name": "no_unqualified_quality_complete_C06_q02_tool_routing",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "structure_standalone_present_C06_q02_tool_routing",
+      "ok": true,
+      "detail": "both present"
+    },
+    {
+      "name": "mode_fields_C06_q05_memory_layers",
+      "ok": true,
+      "detail": "four fields"
+    },
+    {
+      "name": "no_unqualified_quality_complete_C06_q05_memory_layers",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "structure_standalone_present_C06_q05_memory_layers",
+      "ok": true,
+      "detail": "both present"
+    },
+    {
+      "name": "mode_fields_C10_q05_memory_layers",
+      "ok": true,
+      "detail": "four fields"
+    },
+    {
+      "name": "no_unqualified_quality_complete_C10_q05_memory_layers",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "structure_standalone_present_C10_q05_memory_layers",
+      "ok": true,
+      "detail": "both present"
+    },
+    {
+      "name": "mode_fields_C06_q09_demo_observations",
+      "ok": true,
+      "detail": "four fields"
+    },
+    {
+      "name": "no_unqualified_quality_complete_C06_q09_demo_observations",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "structure_standalone_present_C06_q09_demo_observations",
+      "ok": true,
+      "detail": "both present"
+    },
+    {
+      "name": "mode_fields_C12_q03_task_errors",
+      "ok": true,
+      "detail": "four fields"
+    },
+    {
+      "name": "no_unqualified_quality_complete_C12_q03_task_errors",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "structure_standalone_present_C12_q03_task_errors",
+      "ok": true,
+      "detail": "both present"
+    },
+    {
+      "name": "mode_fields_C11_q01_mcp_servers",
+      "ok": true,
+      "detail": "four fields"
+    },
+    {
+      "name": "no_unqualified_quality_complete_C11_q01_mcp_servers",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "structure_standalone_present_C11_q01_mcp_servers",
+      "ok": true,
+      "detail": "both present"
+    },
+    {
+      "name": "mode_fields_C08_q03_task_errors",
+      "ok": true,
+      "detail": "four fields"
+    },
+    {
+      "name": "no_unqualified_quality_complete_C08_q03_task_errors",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "structure_standalone_present_C08_q03_task_errors",
+      "ok": true,
+      "detail": "both present"
+    },
+    {
+      "name": "mode_fields_C05_q01_mcp_servers",
+      "ok": true,
+      "detail": "four fields"
+    },
+    {
+      "name": "no_unqualified_quality_complete_C05_q01_mcp_servers",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "structure_standalone_present_C05_q01_mcp_servers",
+      "ok": true,
+      "detail": "both present"
+    },
+    {
+      "name": "mode_fields_C09_q01_mcp_servers",
+      "ok": true,
+      "detail": "four fields"
+    },
+    {
+      "name": "no_unqualified_quality_complete_C09_q01_mcp_servers",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "structure_standalone_present_C09_q01_mcp_servers",
+      "ok": true,
+      "detail": "both present"
+    },
+    {
+      "name": "mode_fields_C05_q02_tool_routing",
+      "ok": true,
+      "detail": "four fields"
+    },
+    {
+      "name": "no_unqualified_quality_complete_C05_q02_tool_routing",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "structure_standalone_present_C05_q02_tool_routing",
+      "ok": true,
+      "detail": "both present"
+    },
+    {
+      "name": "mode_fields_C07_q04_fetched_at",
+      "ok": true,
+      "detail": "four fields"
+    },
+    {
+      "name": "no_unqualified_quality_complete_C07_q04_fetched_at",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "structure_standalone_present_C07_q04_fetched_at",
+      "ok": true,
+      "detail": "both present"
+    },
+    {
+      "name": "mode_fields_C05_q05_memory_layers",
+      "ok": true,
+      "detail": "four fields"
+    },
+    {
+      "name": "no_unqualified_quality_complete_C05_q05_memory_layers",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "structure_standalone_present_C05_q05_memory_layers",
+      "ok": true,
+      "detail": "both present"
+    },
+    {
+      "name": "mode_fields_C03_q08_content_text",
+      "ok": true,
+      "detail": "four fields"
+    },
+    {
+      "name": "no_unqualified_quality_complete_C03_q08_content_text",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "structure_standalone_present_C03_q08_content_text",
+      "ok": true,
+      "detail": "both present"
+    },
+    {
+      "name": "mode_fields_C01_q07_intent",
+      "ok": true,
+      "detail": "four fields"
+    },
+    {
+      "name": "no_unqualified_quality_complete_C01_q07_intent",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "structure_standalone_present_C01_q07_intent",
+      "ok": true,
+      "detail": "both present"
+    },
+    {
+      "name": "mode_fields_C01_q08_content_text",
+      "ok": true,
+      "detail": "four fields"
+    },
+    {
+      "name": "no_unqualified_quality_complete_C01_q08_content_text",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "structure_standalone_present_C01_q08_content_text",
+      "ok": true,
+      "detail": "both present"
+    },
+    {
+      "name": "mode_fields_C10_q08_content_text",
+      "ok": true,
+      "detail": "four fields"
+    },
+    {
+      "name": "no_unqualified_quality_complete_C10_q08_content_text",
+      "ok": true,
+      "detail": "absent"
+    },
+    {
+      "name": "structure_standalone_present_C10_q08_content_text",
+      "ok": true,
+      "detail": "both present"
+    },
+    {
+      "name": "C06_q06_not_usable",
+      "ok": true,
+      "detail": "boilerplate false"
+    },
+    {
+      "name": "C06_q02_near_invalid",
+      "ok": true,
+      "detail": "near + invalid S5"
+    },
+    {
+      "name": "C06_q05_near",
+      "ok": true,
+      "detail": "near false"
+    },
+    {
+      "name": "C10_q05_near",
+      "ok": true,
+      "detail": "near false"
+    },
+    {
+      "name": "C06_q09_factual_vs_quality",
+      "ok": true,
+      "detail": "split"
+    },
+    {
+      "name": "C12_q03_factual_vs_quality",
+      "ok": true,
+      "detail": "split"
+    },
+    {
+      "name": "C11_strict_false_tolerant_pending",
+      "ok": true,
+      "detail": "strict false/tolerant pending"
+    },
+    {
+      "name": "C08_ungrounded",
+      "ok": true,
+      "detail": "ungrounded"
+    },
+    {
+      "name": "C05_q01_mcp_servers_mode_complete",
+      "ok": true,
+      "detail": "strict false/tolerant true"
+    },
+    {
+      "name": "C09_q01_mcp_servers_mode_complete",
+      "ok": true,
+      "detail": "strict false/tolerant true"
+    },
+    {
+      "name": "C10_q08_code_standalone_separation",
+      "ok": true,
+      "detail": "structure true/standalone false"
+    },
+    {
+      "name": "C01_q08_header_structure_false",
+      "ok": true,
+      "detail": "header/trunc false"
+    }
+  ]
+}

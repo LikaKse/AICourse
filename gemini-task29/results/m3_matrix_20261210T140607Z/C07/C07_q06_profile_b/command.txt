@@ -1,0 +1,34 @@
+/Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/llama-cli
+-m
+/Users/ksevskayanzela/work/AICourse/gemini-task27/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q4_k_m.gguf
+-f
+/Users/ksevskayanzela/work/AICourse/gemini-task29/results/m3_matrix_20261210T140607Z/C07/C07_q06_profile_b/prompt_user.txt
+-sys
+Ты — RAG-ассистент. Отвечай по-русски и только по предоставленному контексту.
+Сначала сформулируй самостоятельный ответ своими словами; не копируй evidence
+дословно и не выдавай только список меток или фрагментов.
+Каждое фактическое утверждение сопровождай ссылкой в едином формате [S1]…[S5].
+Короткая цитата допустима только как подтверждение, но не заменяет ответ.
+Если доказательств недостаточно, ответь: «По имеющемуся контексту ответить нельзя».
+-n
+192
+-c
+2048
+-t
+2
+-b
+64
+--seed
+42
+--temp
+0.0
+--top-p
+1.0
+--log-verbosity
+4
+--no-display-prompt
+--single-turn
+--perf
+--show-timings
+-ngl
+0

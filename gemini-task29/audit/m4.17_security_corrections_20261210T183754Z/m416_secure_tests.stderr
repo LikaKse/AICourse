@@ -1,0 +1,74 @@
+test_concurrent_atomic_writes_use_unique_temp_files (probe_m416_frozen.LockSemantics.test_concurrent_atomic_writes_use_unique_temp_files) ... ok
+test_lock_file_is_regular_and_not_unlinked (probe_m416_frozen.LockSemantics.test_lock_file_is_regular_and_not_unlinked) ... ok
+test_lock_released_after_normal_completion (probe_m416_frozen.LockSemantics.test_lock_released_after_normal_completion) ... ok
+test_lock_released_on_exception (probe_m416_frozen.LockSemantics.test_lock_released_on_exception) ... ok
+test_lock_released_on_guard_failure (probe_m416_frozen.LockSemantics.test_lock_released_on_guard_failure) ... ok
+test_lock_released_on_keyboard_interrupt (probe_m416_frozen.LockSemantics.test_lock_released_on_keyboard_interrupt) ... ok
+test_resume_blocks_fresh_run_in_same_directory (probe_m416_frozen.LockSemantics.test_resume_blocks_fresh_run_in_same_directory) ... ok
+test_second_resume_refused_before_journal_read (probe_m416_frozen.LockSemantics.test_second_resume_refused_before_journal_read) ... ok
+test_simulated_process_death_releases_lock (probe_m416_frozen.LockSemantics.test_simulated_process_death_releases_lock) ... ok
+test_symlinked_lock_file_refuses_resume_without_spawn (probe_m416_frozen.LockSemantics.test_symlinked_lock_file_refuses_resume_without_spawn) ... ok
+test_timestamp_collision_refused_without_changes (probe_m416_frozen.LockSemantics.test_timestamp_collision_refused_without_changes) ... ok
+test_two_fresh_runs_single_owner (probe_m416_frozen.LockSemantics.test_two_fresh_runs_single_owner) ... refused: could not lock run directory: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp3u1n1v7s/run
+ok
+test_two_resumes_single_owner_and_single_journal_row (probe_m416_frozen.LockSemantics.test_two_resumes_single_owner_and_single_journal_row) ... resume refused: run directory is locked: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpdro_q8yh/run
+ok
+test_explicit_sha_conflict_is_rejected (probe_m416_frozen.PlanSnapshot.test_explicit_sha_conflict_is_rejected) ... ok
+test_hash_and_parse_consume_the_same_snapshot (probe_m416_frozen.PlanSnapshot.test_hash_and_parse_consume_the_same_snapshot) ... ok
+test_historical_plan_is_rejected (probe_m416_frozen.PlanSnapshot.test_historical_plan_is_rejected) ... ok
+test_manifest_target_mismatch_is_rejected (probe_m416_frozen.PlanSnapshot.test_manifest_target_mismatch_is_rejected) ... ok
+test_missing_manifest_is_rejected_even_with_explicit_sha (probe_m416_frozen.PlanSnapshot.test_missing_manifest_is_rejected_even_with_explicit_sha) ... ok
+test_plan_symlink_escaping_project_is_rejected (probe_m416_frozen.PlanSnapshot.test_plan_symlink_escaping_project_is_rejected) ... ok
+test_refusal_never_reaches_run_matrix_or_spawn (probe_m416_frozen.PlanSnapshot.test_refusal_never_reaches_run_matrix_or_spawn) ... ok
+test_swap_before_read_is_rejected (probe_m416_frozen.PlanSnapshot.test_swap_before_read_is_rejected) ... ok
+test_swap_during_read_is_rejected (probe_m416_frozen.PlanSnapshot.test_swap_during_read_is_rejected) ... ok
+test_swap_immediately_after_read_preserves_loaded_plan (probe_m416_frozen.PlanSnapshot.test_swap_immediately_after_read_preserves_loaded_plan) ... ok
+test_symlinked_manifest_is_rejected (probe_m416_frozen.PlanSnapshot.test_symlinked_manifest_is_rejected) ... ok
+test_truncated_snapshot_is_rejected (probe_m416_frozen.PlanSnapshot.test_truncated_snapshot_is_rejected) ... ok
+test_wrong_manifest_sha_is_rejected_without_side_effects (probe_m416_frozen.PlanSnapshot.test_wrong_manifest_sha_is_rejected_without_side_effects) ... ok
+test_counts (probe_m416_frozen.PlanValidation.test_counts) ... ok
+test_duplicate_run_id (probe_m416_frozen.PlanValidation.test_duplicate_run_id) ... ok
+test_extra_cell (probe_m416_frozen.PlanValidation.test_extra_cell) ... ok
+test_missing_cell (probe_m416_frozen.PlanValidation.test_missing_cell) ... ok
+test_model_sha_mismatch (probe_m416_frozen.PlanValidation.test_model_sha_mismatch) ... ok
+test_plan_counts_are_frozen (probe_m416_frozen.PlanValidation.test_plan_counts_are_frozen) ... ok
+test_plan_version (probe_m416_frozen.PlanValidation.test_plan_version) ... ok
+test_prompt_budget_mismatch (probe_m416_frozen.PlanValidation.test_prompt_budget_mismatch) ... ok
+test_prompt_tokens_measured_mismatch (probe_m416_frozen.PlanValidation.test_prompt_tokens_measured_mismatch) ... ok
+test_schema_version (probe_m416_frozen.PlanValidation.test_schema_version) ... ok
+test_status_overflow_mismatch (probe_m416_frozen.PlanValidation.test_status_overflow_mismatch) ... ok
+test_tokenizer_build_mismatch (probe_m416_frozen.PlanValidation.test_tokenizer_build_mismatch) ... ok
+test_top_k_mismatch (probe_m416_frozen.PlanValidation.test_top_k_mismatch) ... ok
+test_plan_has_no_duplicate_run_ids (probe_m416_frozen.Preservation.test_plan_has_no_duplicate_run_ids) ... ok
+test_protected_hashes (probe_m416_frozen.Preservation.test_protected_hashes) ... ok
+test_corrupt_progress_is_derived_not_trusted (probe_m416_frozen.ResumeInvariants.test_corrupt_progress_is_derived_not_trusted) ... ok
+test_duplicate_journal_run_id_refused_before_spawn (probe_m416_frozen.ResumeInvariants.test_duplicate_journal_run_id_refused_before_spawn) ... ok
+test_full_plan_94_spawns_and_26_overflow_rows (probe_m416_frozen.ResumeInvariants.test_full_plan_94_spawns_and_26_overflow_rows) ... ok
+test_per_cell_guard_is_called_and_stops_before_second_spawn (probe_m416_frozen.ResumeInvariants.test_per_cell_guard_is_called_and_stops_before_second_spawn) ... ok
+test_sigint_stop_event_records_stopped_and_never_spawns (probe_m416_frozen.ResumeInvariants.test_sigint_stop_event_records_stopped_and_never_spawns) ... ok
+test_unbound_artifact_refused_before_spawn (probe_m416_frozen.ResumeInvariants.test_unbound_artifact_refused_before_spawn) ... ok
+test_atomic_replace_and_append_round_trip (probe_m416_frozen.SafeioCoverage.test_atomic_replace_and_append_round_trip) ... ok
+test_nested_symlink_component_rejected (probe_m416_frozen.SafeioCoverage.test_nested_symlink_component_rejected) ... ok
+test_non_regular_targets_are_rejected (probe_m416_frozen.SafeioCoverage.test_non_regular_targets_are_rejected) ... ok
+test_outside_root_is_rejected (probe_m416_frozen.SafeioCoverage.test_outside_root_is_rejected) ... ok
+test_refusal_preserves_every_external_sentinel (probe_m416_frozen.SafeioCoverage.test_refusal_preserves_every_external_sentinel) ... ok
+test_symlink_to_outside_directory_rejected (probe_m416_frozen.SafeioCoverage.test_symlink_to_outside_directory_rejected) ... ok
+test_symlink_to_outside_file_rejected_for_all_critical_names (probe_m416_frozen.SafeioCoverage.test_symlink_to_outside_file_rejected_for_all_critical_names) ... ok
+test_traversal_is_rejected (probe_m416_frozen.SafeioCoverage.test_traversal_is_rejected) ... ok
+test_artifact_escape_outside_root_is_rejected (probe_m416_frozen.SmokeSafeio.test_artifact_escape_outside_root_is_rejected) ... ok
+test_artifact_parent_symlink_is_rejected (probe_m416_frozen.SmokeSafeio.test_artifact_parent_symlink_is_rejected) ... ok
+test_every_artifact_symlink_is_rejected (probe_m416_frozen.SmokeSafeio.test_every_artifact_symlink_is_rejected) ... ok
+test_existing_regular_artifact_is_replaced_only_on_explicit_write (probe_m416_frozen.SmokeSafeio.test_existing_regular_artifact_is_replaced_only_on_explicit_write) ... ok
+test_run_one_does_not_spawn_when_artifact_path_is_unsafe (probe_m416_frozen.SmokeSafeio.test_run_one_does_not_spawn_when_artifact_path_is_unsafe) ... ok
+test_atomic_write_over_hardlink_is_rejected (__main__.SecureResidualRisk.test_atomic_write_over_hardlink_is_rejected) ... ok
+test_f1_hardlink_append_is_rejected (__main__.SecureResidualRisk.test_f1_hardlink_append_is_rejected) ... ok
+test_f1_hardlink_write_is_rejected (__main__.SecureResidualRisk.test_f1_hardlink_write_is_rejected) ... ok
+test_f1_matrix_journal_hardlink_is_refused_before_spawn (__main__.SecureResidualRisk.test_f1_matrix_journal_hardlink_is_refused_before_spawn) ... ok
+test_f2_directory_swap_writes_only_inside_the_verified_root (__main__.SecureResidualRisk.test_f2_directory_swap_writes_only_inside_the_verified_root) ... ok
+test_f4_same_second_resume_evidence_is_unique (__main__.SecureResidualRisk.test_f4_same_second_resume_evidence_is_unique) ... ok
+test_final_component_symlink_is_rejected (__main__.SecureResidualRisk.test_final_component_symlink_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 67 tests in 5.092s
+
+OK

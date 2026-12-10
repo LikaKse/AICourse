@@ -1,0 +1,73 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "observability",
+      "ok": true,
+      "detail": "all critical metrics present"
+    },
+    {
+      "name": "pressure",
+      "ok": true,
+      "detail": "level 1 (start requires 1)"
+    },
+    {
+      "name": "available_mib",
+      "ok": true,
+      "detail": "7829.164 MiB (start reserve 1536.0 MiB)"
+    },
+    {
+      "name": "swap_free",
+      "ok": true,
+      "detail": "934.5 MiB free (start minimum 512.0 MiB)"
+    },
+    {
+      "name": "swap_used",
+      "ok": true,
+      "detail": "89.5 MiB used (required for baseline)"
+    },
+    {
+      "name": "llama_processes",
+      "ok": true,
+      "detail": "no llama processes"
+    },
+    {
+      "name": "disk_free",
+      "ok": true,
+      "detail": "696077361152 bytes free (required 3585185056)"
+    }
+  ],
+  "violations": [],
+  "sample": {
+    "page_size": 4096,
+    "free_pages": 887923,
+    "available_mib": 7829.164,
+    "inactive_pages": 1103050,
+    "speculative_pages": 13293,
+    "compressed_pages": 355424,
+    "file_backed_pages": 970657,
+    "swap_used_mb": 89.5,
+    "swap_free_mb": 934.5,
+    "pressure_level": 1,
+    "memory_free_percent": 73
+  },
+  "sample_errors": [],
+  "sample_warnings": [],
+  "processes": [],
+  "zombies": [],
+  "process_error": null,
+  "thresholds": {
+    "start_reserve_mib": 1536.0,
+    "runtime_floor_mib": 512.0,
+    "max_swap_growth_mb": 512.0,
+    "min_swap_free_start_mb": 512.0,
+    "min_swap_free_runtime_mb": 128.0,
+    "start_pressure_level": 1,
+    "critical_pressure_level": 2,
+    "required_disk_bytes": 3585185056
+  },
+  "disk": {
+    "root": "/Users/ksevskayanzela/work/AICourse/gemini-task29",
+    "free_bytes": 696077361152
+  }
+}

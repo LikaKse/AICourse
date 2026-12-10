@@ -1,0 +1,7 @@
+@dataclass(frozen=True)
+class Intent:
+    context: bool
+    catalog: bool
+    notes: bool
+
+Вопрос: Какие поля входят в dataclass Intent в flow_agent.py?

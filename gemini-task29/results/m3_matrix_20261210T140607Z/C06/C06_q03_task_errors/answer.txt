@@ -1,0 +1,12 @@
+По имеющемуся контексту можно сказать:
+
+- HTTP-клиент JSONPlaceholder на `httpx2.MockTransport`: 200, 404, 500, таймаут, невалидный JSON, неверный `task_id`.
+- регистрация `get_task`, входная схема `task_id: integer`, output schema.
+- вызов через in-memory MCP `Client`.
+- `ToolError` → MCP `is_error=True`.
+- lifecycle `TaskMCPClient`: список инструментов, вызов, таймауты, ошибки, закрытие сессии.
+- маршрутизация local/MCP.
+- fake Gemini → `get_task` → `FunctionResponse` → финальный ответ.
+- локальный `calculate` не сломан.
+
+По имеющемуся контексту можно сказать

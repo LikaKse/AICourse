@@ -1,0 +1,63 @@
+
+
+Loading model... |-\|/-\|/-\| 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : /Users/ksevskayanzela/work/AICourse/gemini-task27/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q4_k_m.gguf
+ftype      : Q4_K - Medium
+modalities : text
+using custom system prompt
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+[1m[32m
+> Контекст:
+[S1]
+source: gemini-task20/README.md
+section: День 20. Orchestration MCP
+lines: 1-14
+
+# День 20. Orchestration MCP
+
+Один агент работает с тремя MCP-серверами:
+
+| Alias | Сервер | Инструменты |
+|---|---|---|
+| `catalog` | собственный Python | `search`, `get_item` |
+| `notes` | собственный Python | `search`, `get_note`, `summarize` |
+| `filesystem` | официальный `@modelcontextprotocol/server ... (truncated)
+[0m[С1]
+source: gemini-task20/README.md
+section: День 20. Orchestration MCP
+
+# День 20. Orchestration MCP
+
+Один агент работает с тремя MCP-серверами:
+
+| Alias | Сервер | Инструменты |
+|---|---|---|
+| `catalog` | собственный Python | `search`, `get_item` |
+| `notes` | собственный Python | `search`, `get_note`, `summarize` |
+| `filesystem` | официальный `@modelcontextprotocol/server-filesystem@2.4.0` | read-only инструменты, включая `read_text_file` |
+
+**Автоматическая оркестрация выполняется детерминированным кодом, а не LLM.**
+`FlowAgent` — state machine: след
+[35m
+[ Prompt: 110.4 t/s | Generation: 21.7 t/s ]
+[0m
+
+Exiting...

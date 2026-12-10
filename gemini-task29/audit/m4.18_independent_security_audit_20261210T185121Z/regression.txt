@@ -1,0 +1,94 @@
+M4.18 independent regression — all offline/mocked
+Run from gemini-task29 on macOS/APFS, Python 3.12.6.
+No real model, matrix, smoke, llama-cli, tokenize, inference, GGUF, E5,
+evaluator or aggregate was executed. No Guard limit was changed.
+
+Commands and results
+====================
+
+1) PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -t .
+   Ran 259 tests — OK — exit 0
+   log: all_tests.*
+
+2) PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v tests.test_m411_safety
+   Ran 32 tests — OK — exit 0
+   log: m411_tests.*
+
+3) PYTHONPATH="$PWD" PYTHONDONTWRITEBYTECODE=1 python3 -B \
+   audit/m4.12_final_readiness_20261210T172647Z/regression_m412.py
+   Ran 32 tests — OK — exit 0
+   log: m412_tests.*
+
+4) PYTHONPATH="$PWD" PYTHONDONTWRITEBYTECODE=1 python3 -B \
+   audit/m4.13_corrections_20261210T175326Z/regression_m413.py
+   Ran 14 tests — OK — exit 0
+   log: m413_tests.*
+
+5) PYTHONPATH="$PWD" PYTHONDONTWRITEBYTECODE=1 python3 -B \
+   audit/m4.15_corrections_20261210T181636Z/regression_m414_locked.py
+   Ran 18 tests — OK — exit 0
+   log: m414_locked_tests.*
+
+6) PYTHONPATH="$PWD" PYTHONDONTWRITEBYTECODE=1 python3 -B \
+   audit/m4.14_independent_readiness_20261210T180416Z/regression_m414.py
+   Ran 18 tests — 17 pass, 1 obsolete concurrency test fails — exit 1
+   (expected: original M4.14 test requires both owners to reach spawn)
+   log: m414_original_tests.*
+
+7) PYTHONPATH="$PWD" PYTHONDONTWRITEBYTECODE=1 python3 -B \
+   audit/m4.17_security_corrections_20261210T183754Z/regression_m415_fixed.py
+   Ran 13 tests — OK — exit 0
+   log: m415_fixed_tests.*
+
+8) PYTHONPATH="$PWD" PYTHONDONTWRITEBYTECODE=1 python3 -B \
+   audit/m4.15_corrections_20261210T181636Z/regression_m415.py   (frozen)
+   Ran 13 tests — 1 known test-only flake fails — exit 1
+   log: m415_frozen_tests.*
+   See concurrency_20x.txt: 11 pass / 9 fail, always [2, 'KeyError'].
+
+9) PYTHONPATH="$PWD" PYTHONDONTWRITEBYTECODE=1 python3 -B \
+   audit/m4.17_security_corrections_20261210T183754Z/regression_m416_secure.py
+   Ran 67 tests — OK — exit 0
+   log: m416_secure_tests.*
+
+10) PYTHONPATH="$PWD" PYTHONDONTWRITEBYTECODE=1 python3 -B \
+    audit/m4.16_independent_readiness_20261210T182733Z/probe_m416.py  (frozen)
+    Ran 67 tests — 58 pass, 9 expected failures — exit 1
+    (5 characterisation tests asserting the old vulnerable behaviour, plus 2
+    tests of the old implementation, which the secure copy replaces)
+    log: m416_frozen_tests.*
+
+11) PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v \
+    tests.test_m417_security tests.test_m417_concurrency
+    Ran 27 tests — OK — exit 0
+    log: m417_tests.*
+
+12) PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v tests.test_security
+    Ran 5 tests — OK — exit 0
+    (secret patterns, env files, cloud clients, read-only roots)
+    log: no_secrets_tests.*
+    Note: the repository has no tests/test_no_secrets.py; the equivalent
+    secret scan is tests.test_security (also included in discovery).
+
+13) PYTHONPATH="$PWD" PYTHONDONTWRITEBYTECODE=1 python3 -B \
+    audit/m4.18_independent_security_audit_20261210T185121Z/probe_m418.py
+    Ran 44 independent tests — OK — exit 0
+    log: m418_probe.*
+
+20-run concurrency evidence
+===========================
+frozen M4.15 fresh test:        11 pass / 9 fail
+corrected M4.15 copy:           20 pass / 0 fail
+tests.test_m417_concurrency:    20 pass / 0 fail
+probe_m418.ConcurrencyF6:       20 pass / 0 fail
+See concurrency_20x.txt.
+
+Hygiene
+=======
+- git diff --check: exit 0 (gemini-task29 is untracked; see git_state.txt).
+- No tmp* directories or project-level .tmp files.
+- Source/README/DEMO hashes unchanged during the audit (checksums_before ==
+  checksums_after for all 6 protected, 33 code/docs/tests and 203 previous
+  audit artifacts).
+- M4.9 plan/manifest, historical m3 plan/runs/progress/resume_meta unchanged.
+- No secrets found by tests.test_security.

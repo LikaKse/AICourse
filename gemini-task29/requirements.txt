@@ -1,0 +1,2 @@
+# Day29 uses only the Python 3.12 standard library.
+# No third-party packages, no torch/transformers, no network clients.

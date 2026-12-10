@@ -1,0 +1,19 @@
+M4.15 flake probe: LockAndConcurrency.test_two_fresh_runs_same_dir_one_owner (20 runs)
+2026-12-10T18:33:35Z
+pass=10 fail=10
+--- sample failure
+refusing to overwrite /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpqfcrr0f6/run
+[matrix] C01_q01 qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=10
+F
+======================================================================
+FAIL: test_two_fresh_runs_same_dir_one_owner (__main__.LockAndConcurrency.test_two_fresh_runs_same_dir_one_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/audit/m4.15_corrections_20261210T181636Z/regression_m415.py", line 283, in test_two_fresh_runs_same_dir_one_owner
+    self.assertIn(0, results)
+AssertionError: 0 not found in [2, 'KeyError']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.131s
+
+FAILED (failures=1)

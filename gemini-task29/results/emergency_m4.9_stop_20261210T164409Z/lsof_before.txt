@@ -1,0 +1,48 @@
+COMMAND    PID           USER   FD   TYPE             DEVICE  SIZE/OFF     NODE NAME
+Python    2033 ksevskayanzela  cwd    DIR                1,5       768 36229174 /Users/ksevskayanzela/work/AICourse/gemini-task29
+Python    2033 ksevskayanzela  txt    REG                1,5    151056  7969061 /Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python
+Python    2033 ksevskayanzela  txt    REG                1,5    251840  7969592 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload/math.cpython-312-darwin.so
+Python    2033 ksevskayanzela  txt    REG                1,5    155488  7969569 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload/_bisect.cpython-312-darwin.so
+Python    2033 ksevskayanzela  txt    REG                1,5    223824  7969550 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload/_hashlib.cpython-312-darwin.so
+Python    2033 ksevskayanzela  txt    REG                1,5    193200  7969546 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload/_blake2.cpython-312-darwin.so
+Python    2033 ksevskayanzela  txt    REG                1,5    192128  7969618 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload/_json.cpython-312-darwin.so
+Python    2033 ksevskayanzela  txt    REG                1,5    210944  7969593 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload/_sha2.cpython-312-darwin.so
+Python    2033 ksevskayanzela  txt    REG                1,5    156640  7969610 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload/_random.cpython-312-darwin.so
+Python    2033 ksevskayanzela  txt    REG                1,5    156176  7969575 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload/_posixsubprocess.cpython-312-darwin.so
+Python    2033 ksevskayanzela  txt    REG                1,5    196400  7969578 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload/select.cpython-312-darwin.so
+Python    2033 ksevskayanzela  txt    REG                1,5    152272  7969560 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload/_statistics.cpython-312-darwin.so
+Python    2033 ksevskayanzela  txt    REG                1,5    154576  7969562 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload/fcntl.cpython-312-darwin.so
+Python    2033 ksevskayanzela  txt    REG                1,5    345760  7969588 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload/_datetime.cpython-312-darwin.so
+Python    2033 ksevskayanzela  txt    REG                1,5    217264  7969565 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload/zlib.cpython-312-darwin.so
+Python    2033 ksevskayanzela  txt    REG                1,5    158656  7969584 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload/_bz2.cpython-312-darwin.so
+Python    2033 ksevskayanzela  txt    REG                1,5    219168  7969542 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload/_struct.cpython-312-darwin.so
+Python    2033 ksevskayanzela  txt    REG                1,5    831360  7969557 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload/_decimal.cpython-312-darwin.so
+Python    2033 ksevskayanzela  txt    REG                1,5    152864  7969600 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload/_opcode.cpython-312-darwin.so
+Python    2033 ksevskayanzela  txt    REG                1,5    156432  7969564 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload/termios.cpython-312-darwin.so
+Python    2033 ksevskayanzela  txt    REG                1,5    556240  7969579 /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/lib-dynload/_lzma.cpython-312-darwin.so
+Python    2033 ksevskayanzela  txt    REG                1,5   7860256  7969097 /Library/Frameworks/Python.framework/Versions/3.12/lib/libcrypto.3.dylib
+Python    2033 ksevskayanzela  txt    REG                1,5  15922304  7968833 /Library/Frameworks/Python.framework/Versions/3.12/Python
+Python    2033 ksevskayanzela    0r   CHR                3,2       0t0      314 /dev/null
+Python    2033 ksevskayanzela    1   PIPE 0x7dc46e0f6e49fd4e     16384          ->0xde1f7b559c147d19
+Python    2033 ksevskayanzela    2   PIPE 0x7dc46e0f6e49fd4e     16384          ->0xde1f7b559c147d19
+Python    2033 ksevskayanzela    3u   CHR               15,0    0t1742      583 /dev/ptmx
+Python    2033 ksevskayanzela    6   PIPE 0xd50e8427fe388d56     16384          ->0x7fbbab69eeb07962
+llama-cli 4256 ksevskayanzela  cwd    DIR                1,5       768 36229174 /Users/ksevskayanzela/work/AICourse/gemini-task29
+llama-cli 4256 ksevskayanzela  txt    REG                1,5     20744 36058916 /Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/llama-cli
+llama-cli 4256 ksevskayanzela  txt    REG                1,5     43216 36058956 /Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/libggml.1.2.0.dylib
+llama-cli 4256 ksevskayanzela  txt    REG                1,5     33688 36058930 /Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/libggml-blas.1.2.0.dylib
+llama-cli 4256 ksevskayanzela  txt    REG                1,5    237784 36058954 /Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/libllama-cli-impl.dylib
+llama-cli 4256 ksevskayanzela  txt    REG                1,5    239272 36058967 /Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/libggml-rpc.1.2.0.dylib
+llama-cli 4256 ksevskayanzela  txt    REG                1,5    771528 36058933 /Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/libggml-base.1.2.0.dylib
+llama-cli 4256 ksevskayanzela  txt    REG                1,5   2456032 36058948 /Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/libmtmd.1.1.1.dylib
+llama-cli 4256 ksevskayanzela  txt    REG                1,5   1645624 36058963 /Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/libggml-cpu.1.2.0.dylib
+llama-cli 4256 ksevskayanzela  txt    REG                1,5  10250688 36058924 /Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/libllama-server-impl.dylib
+llama-cli 4256 ksevskayanzela  txt    REG                1,5   4613608 36058947 /Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/libllama.1.1.1.dylib
+llama-cli 4256 ksevskayanzela  txt    REG                1,5   9075440 36058949 /Users/ksevskayanzela/work/AICourse/gemini-task26/runtime/llama-b13044-bin-macos-x64/libllama-common.1.1.1.dylib
+llama-cli 4256 ksevskayanzela  txt    REG                1,5 270590560 36229603 /Users/ksevskayanzela/work/AICourse/gemini-task29/models/smollm2-360m/SmolLM2-360M-Instruct-Q4_K_M.gguf
+llama-cli 4256 ksevskayanzela    0u   CHR                3,2       0t0      314 /dev/null
+llama-cli 4256 ksevskayanzela    1u   CHR               16,0    0t1692      681 /dev/ttys000
+llama-cli 4256 ksevskayanzela    2   PIPE 0x7fbbab69eeb07962     16384          ->0xd50e8427fe388d56
+llama-cli 4256 ksevskayanzela    3u  IPv4 0x663a144dde6e9a8c       0t0      TCP localhost:49699 (LISTEN)
+llama-cli 4256 ksevskayanzela    4u  IPv4  0x125ed1a5bc29415       0t0      TCP localhost:49706->localhost:49699 (ESTABLISHED)
+llama-cli 4256 ksevskayanzela    5u  IPv4 0x93e37d7c6c4ef930       0t0      TCP localhost:49699->localhost:49706 (ESTABLISHED)

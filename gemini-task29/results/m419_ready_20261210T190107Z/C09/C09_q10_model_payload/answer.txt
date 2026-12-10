@@ -1,0 +1,1 @@
+[MCPCallResult.to_model_payload]({"error": "MCP-инструмент tool завершился с ошибкой."})

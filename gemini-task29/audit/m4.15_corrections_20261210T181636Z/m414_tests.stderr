@@ -1,0 +1,28 @@
+.REFUSED: --plan requires explicit --plan-out
+REFUSED: --refresh requires explicit --plan-out
+.REFUSED: --run requires explicit --plan-path
+REFUSED: --run requires explicit --plan-path
+.resume refused: data_integrity_error for C01_q02: artifacts without journal row: answer.txt, metrics.json
+.resume refused: missing plan binding in /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpw_nmnepq/run
+..........resume refused: run directory is locked: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpk57fems7/run
+F..resume refused: unsafe run file runs.jsonl: symlink component rejected: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpwysu8sku/run/runs.jsonl
+.
+======================================================================
+FAIL: test_concurrent_resume_does_not_double_execute (__main__.SecurityM414.test_concurrent_resume_does_not_double_execute)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/audit/m4.14_independent_readiness_20261210T180416Z/regression_m414.py", line 370, in test_concurrent_resume_does_not_double_execute
+    self.assertEqual(errors, [], f"concurrent resume errors: {errors}")
+AssertionError: Lists differ: [2, KeyError('q01')] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+2
+
+- [2, KeyError('q01')]
++ [] : concurrent resume errors: [2, KeyError('q01')]
+
+----------------------------------------------------------------------
+Ran 18 tests in 6.577s
+
+FAILED (failures=1)

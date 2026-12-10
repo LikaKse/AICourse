@@ -1,0 +1,26 @@
+.refused: could not lock run directory: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmplw5g7244/run
+Fresume refused: run directory is locked: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp6evo6n1t/run
+....REFUSED: plan SHA-256 mismatch: expected a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651, got 0fd75c4ddc45152db37a6d38465d7997e8f48b75ffdb23b853578b12eef95896
+....resume refused: symlink component rejected: answer.txt
+resume refused: symlink component rejected: metrics.json
+.resume refused: unsafe run file runs.jsonl: symlink component rejected: runs.jsonl
+resume refused: unsafe run file progress.json: symlink component rejected: progress.json
+resume refused: unsafe run file run_meta.json: symlink component rejected: run_meta.json
+resume refused: unsafe run file preflight.json: symlink component rejected: preflight.json
+resume refused: unsafe run file stopped.json: symlink component rejected: stopped.json
+resume refused: unsafe run file summary.json: symlink component rejected: summary.json
+resume refused: unsafe run file plan.json: symlink component rejected: plan.json
+.resume refused: symlink directory rejected: C01
+.
+======================================================================
+FAIL: test_two_fresh_runs_same_dir_one_owner (__main__.LockAndConcurrency.test_two_fresh_runs_same_dir_one_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/audit/m4.15_corrections_20261210T181636Z/regression_m415.py", line 283, in test_two_fresh_runs_same_dir_one_owner
+    self.assertIn(0, results)
+AssertionError: 0 not found in [2, 'KeyError']
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.341s
+
+FAILED (failures=1)

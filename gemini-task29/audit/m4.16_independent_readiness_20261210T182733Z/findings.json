@@ -1,0 +1,172 @@
+{
+  "schema_version": "day29-m4.16-independent-audit",
+  "created_at_utc": "2026-12-10T18:35:00Z",
+  "audit_directory": "gemini-task29/audit/m4.16_independent_readiness_20261210T182733Z",
+  "status": "NEEDS_CORRECTION",
+  "p1_count": 0,
+  "p2_count": 2,
+  "p3_count": 4,
+  "summary": "M4.15 fixes are correct for plan snapshot TOCTOU, single-owner run locking, symlink path rejection and smoke artifact routing. No P1. Two P2 gaps remain in safeio: writable hard links escape the run root, and a directory-swap race between validation and open writes outside the run root. One M4.15 concurrency regression test is flaky because of its own per-thread mock nesting. Five independent characterisation probes reproduce F1/F2/F4; 62 acceptance probes pass.",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "P2",
+      "title": "Hard links bypass run-root confinement for write_text/append_text",
+      "status": "CONFIRMED",
+      "component": "safeio.py",
+      "evidence": [
+        "safeio.assert_safe_path() (safeio.py:34-63) rejects symlinks, non-regular targets and outside-root paths but never inspects st_nlink.",
+        "safeio.write_text() (safeio.py:152-168) and safeio.append_text() (safeio.py:171-187) open the validated path and write to the inode; a pre-existing hard link makes the external file the write target.",
+        "atomic_write_json() (safeio.py:190-208) is not affected because os.replace() swaps the directory entry instead of writing through the link."
+      ],
+      "impact": "A hard link planted in a run directory (for example runs.jsonl -> protected historical runs.jsonl, or answer.txt -> an arbitrary project file) makes a resume append or artifact write modify the external inode. Deterministic; requires local write access to the run directory, the same precondition as the symlink attacks fixed in M4.15.",
+      "reproduction": [
+        "probe_m416.ObservationResidualRisk.test_f1_hardlink_write_escapes_the_run_root",
+        "probe_m416.ObservationResidualRisk.test_f1_hardlink_append_escapes_the_run_root",
+        "probe_m416.ObservationResidualRisk.test_f1_matrix_journal_append_escapes_run_root"
+      ],
+      "suggested_fix": "On every writable target reject st_nlink > 1 before write, and re-check fstat().st_nlink == 1 on the opened fd; for journal creation use O_EXCL when the file must not pre-exist. Do not apply in this read-only audit."
+    },
+    {
+      "id": "F2",
+      "severity": "P2",
+      "title": "Check-then-open TOCTOU on directory components escapes the run root",
+      "status": "CONFIRMED",
+      "component": "safeio.py",
+      "evidence": [
+        "assert_safe_path() (safeio.py:34-63) validates directory components with path-based is_symlink()/resolve() checks, then write_text()/append_text()/atomic_write_json() open or mkstemp() the same path later.",
+        "No dirfd/openat() traversal or O_NOFOLLOW on intermediate components is used; O_NOFOLLOW only protects the final component.",
+        "A directory swapped for a symlink after ensure_dir() returns but before os.open()/mkstemp() redirects the write outside the run root."
+      ],
+      "impact": "An attacker able to race the process and write inside the run tree can create/overwrite files with artifact names in an arbitrary directory (for example a historical run directory). Requires winning a timing window; same-user precondition.",
+      "reproduction": [
+        "probe_m416.ObservationResidualRisk.test_f2_directory_swap_before_open_writes_outside (write, append, atomic variants)"
+      ],
+      "suggested_fix": "Traverse and open each component relative to a dirfd with O_NOFOLLOW | O_DIRECTORY, and perform the final create/open relative to the verified parent fd. Do not apply in this read-only audit."
+    },
+    {
+      "id": "F3",
+      "severity": "P3",
+      "title": "Fresh run directory is created before the run lock is acquired",
+      "status": "CONFIRMED",
+      "component": "matrix.py",
+      "evidence": [
+        "matrix._run_matrix_locked() calls run_dir.mkdir(mode=0o700) at matrix.py:1388 and acquires lock_holder at matrix.py:1394.",
+        "README.md:506 states the lock is acquired before fresh-run writes; mkdir is a filesystem write that precedes it."
+      ],
+      "impact": "No double spawn (mkdir is exclusive, and resume/fresh both require plan.json/run_meta.json which do not exist yet), but a process death between mkdir and the plan/run_meta writes leaves an empty timestamp directory that permanently refuses both fresh and resume for that path. Availability/wedge issue only.",
+      "reproduction": "Static review; concurrency probes confirm no double spawn.",
+      "suggested_fix": "Create the directory and acquire the lock atomically (for example mkdir then lock inside a single guarded helper, or create a lock file in the parent keyed by the run name before mkdir). Do not apply in this read-only audit."
+    },
+    {
+      "id": "F4",
+      "severity": "P3",
+      "title": "Same-second sequential resumes overwrite summary_resume/stopped_resume evidence",
+      "status": "CONFIRMED",
+      "component": "matrix.py",
+      "evidence": [
+        "matrix.py:1634-1638 chooses summary_resume_<utc_stamp>.json / stopped_resume_<utc_stamp>.json when a historical summary/stopped exists.",
+        "utc_stamp() has one-second resolution (matrix.py:63-64). Two resumes within the same second target the same file and the second atomic replace overwrites the first."
+      ],
+      "impact": "Loss of resume evidence, not of primary results (runs.jsonl is append-only and summary.json is never overwritten on resume).",
+      "reproduction": "probe_m416.ObservationResidualRisk.test_f4_same_second_resume_summary_is_overwritten",
+      "suggested_fix": "Use a monotonic/unique suffix (run id, pid, counter, or exclusive create). Do not apply in this read-only audit."
+    },
+    {
+      "id": "F5",
+      "severity": "P3",
+      "title": "write_plan exists-check is racy against os.replace",
+      "status": "CONFIRMED",
+      "component": "matrix.py",
+      "evidence": [
+        "matrix.write_plan() checks target.exists() at matrix.py:525-526, then calls safeio.atomic_write_json() at matrix.py:527, whose os.replace() overwrites any file created between the check and the replace."
+      ],
+      "impact": "Two writers of the same --plan-out in the same second can silently replace each other's plan. Requires concurrent invocation with an identical explicit output path; no historical path is reachable because is_historical_result_path() is checked first and existing targets are refused.",
+      "reproduction": "Static review.",
+      "suggested_fix": "Create the final plan with O_EXCL (or link a unique temp with link(2) and fail on EEXIST) instead of check-then-replace. Do not apply in this read-only audit."
+    },
+    {
+      "id": "F6",
+      "severity": "P3",
+      "title": "M4.15 fresh-run concurrency test is flaky due to per-thread mock nesting",
+      "status": "CONFIRMED",
+      "component": "audit/m4.15_corrections_20261210T181636Z/regression_m415.py",
+      "evidence": [
+        "test_two_fresh_runs_same_dir_one_owner starts three mock.patch contexts separately inside each worker thread (regression_m415.py:271-279).",
+        "When the losing thread exits its patch context first, it restores the original smoke.run_one while the winning thread is still running, so the winner can call the real run_one (KeyError 'q01').",
+        "20 isolated runs: 10 passed, 10 failed with results [2, 'KeyError']. The same test passed in the logged single suite run."
+      ],
+      "impact": "Audit-test reliability only; it does not indicate a runtime locking defect. The corrected M4.14 single-owner test and the M4.16 probes use a single shared patch context and are stable (20/20 and 10/10).",
+      "reproduction": "m415_flake_probe.txt (20-run probe with sample failure).",
+      "suggested_fix": "Move the mock.patch contexts outside the worker threads (one shared context) or use a patch per thread that does not overlap. Do not apply in this read-only audit."
+    }
+  ],
+  "passed_checks": {
+    "plan_snapshot": [
+      "Manifest SHA is compared with the exact byte snapshot that is hashed.",
+      "The parser receives the same decoded snapshot, not a re-read file.",
+      "Swap before read, during read, after read and during parse are rejected or cannot change the loaded plan.",
+      "Manifest/plan mismatch, missing manifest, wrong explicit SHA, manifest target mismatch and symlinked manifest fail closed.",
+      "Plan schema, version, counts, duplicate/missing/extra cells, overflow/status, top_k, token budgets, model SHA and tokenizer fields are validated.",
+      "Every refusal returns 2 before run_matrix/spawn and preserves the source plan bytes."
+    ],
+    "run_lock": [
+      "Two concurrent resumes: exactly one owner; second returns 2; one spawn; one journal row.",
+      "Two concurrent fresh runs: exactly one owner; second returns 2; one spawn; one journal row.",
+      "Resume in progress refuses a fresh attempt without touching the journal.",
+      "Busy lock is refused before journal read (corrupt journal reports locked, not invalid JSON).",
+      "Lock released on normal completion, exception, guard failure, SIGINT and simulated process death.",
+      "Timestamp collision refuses without changes; atomic JSON temp names are unique under 24-way concurrency."
+    ],
+    "safeio": [
+      "All 7 critical run files and 7 smoke artifacts reject symlinks to external files.",
+      "Symlinked directories, nested symlink components, .. traversal and outside-root paths are rejected.",
+      "Directories/FIFOs as writable targets are rejected.",
+      "Final-component swap to a symlink is blocked by O_NOFOLLOW.",
+      "Atomic replace works and append preserves order; external sentinels survive every refusal."
+    ],
+    "smoke": [
+      "RunArtifacts routes every artifact through safeio.write_text.",
+      "Artifact symlinks, parent-directory symlinks and root escape are rejected.",
+      "run_one raises on an unsafe artifact path before subprocess.Popen is called."
+    ],
+    "invariants": [
+      "Duplicate journal run_id refused before spawn.",
+      "Artifacts without a journal row refused before spawn.",
+      "Per-cell Memory Guard runs and stops before the next spawn.",
+      "SIGINT stop event records stopped.json external_signal, code 130, no spawn, no summary.",
+      "Corrupt progress.json is derived, not trusted.",
+      "Full 120-cell plan: 94 mocked spawns, 26 overflow rows, zero overflow spawns, summary 94/26."
+    ],
+    "old_m414_test": "Original test required both concurrent resumes to reach the mocked spawn barrier, which is incompatible with single-owner locking; the corrected test asserts one owner, second returns 2, one spawn, one journal row, and is not hiding a defect."
+  },
+  "test_results": {
+    "all_offline": {"command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -t .", "tests": 232, "exit_code": 0, "result": "OK"},
+    "m411_safety": {"command": "PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest -v tests.test_m411_safety", "tests": 32, "exit_code": 0, "result": "OK"},
+    "m412_regression": {"tests": 32, "exit_code": 0, "result": "OK"},
+    "m413_regression": {"tests": 14, "exit_code": 0, "result": "OK"},
+    "m414_locked_regression": {"tests": 18, "exit_code": 0, "result": "OK"},
+    "m415_regression": {"tests": 13, "exit_code": 0, "result": "OK"},
+    "m416_independent_probe": {"tests": 67, "acceptance": 62, "characterisation": 5, "exit_code": 0, "result": "OK"},
+    "m414_original": {"tests": 18, "exit_code": 1, "result": "17 passed, 1 expected obsolete concurrency test fails (no product failure)"}
+  },
+  "protected_hashes": {
+    "results/m4.9_plan_20261210T170825Z/plan.json": "a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651",
+    "results/m4.9_plan_20261210T170825Z/manifest.json": "a38fe88e8f0aaf5ae7d10abe9c58763d51156a78de420c55bd64e5276566dc42",
+    "results/m3_plan.json": "e6fd61b42f9cfdb9f6eda21578755b1dc26882498902fe3edef92e11a9b08ae8",
+    "results/m3_matrix_20261210T140607Z/runs.jsonl": "e8b4a27d40ae31705a14a8ce82d5af54602e1c0a8cdf67bd5d65da6e47530bab",
+    "results/m3_matrix_20261210T140607Z/progress.json": "ad973b8e4e0f2485a02ac5666806f61c52fd43b5fd3b49600f6612004c3ce584",
+    "results/m3_matrix_20261210T140607Z/resume_meta.json": "50038e5ad978b4b37de4637fa38ede1dedb3d48fa4e7f9553c7aa56e80b8d926"
+  },
+  "preservation": {
+    "checksums_before_equals_after": true,
+    "protected_files_changed": false,
+    "code_tests_docs_changed": false
+  },
+  "limitations": [
+    "Crash recovery is simulated by closing the lock fd (kernel releases flock on fd close); no experiment process was spawned.",
+    "The directory-swap race is reproduced deterministically by swapping the directory in the documented validation-to-open window; no live racing process was used.",
+    "The run lock remains advisory and protects cooperating Day29 processes only.",
+    "No matrix/resume/smoke/llama/inference/GGUF/E5/evaluator/aggregate was executed; no git add/commit/push was performed."
+  ]
+}

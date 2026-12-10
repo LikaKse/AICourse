@@ -1,0 +1,433 @@
+{
+  "samples": 16,
+  "entries": [
+    {
+      "run_id": "C06_q06_profile_b",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P2",
+      "question_id": "q06_profile_b",
+      "evaluator": {
+        "factual": true,
+        "usable": true,
+        "complete": true,
+        "truncated": false,
+        "citation_fail": false,
+        "copy": false,
+        "copy_coverage": 0.3544,
+        "reasons": []
+      },
+      "human": {
+        "verdict": "non_answer_echo",
+        "rubric_usable": false,
+        "note": "evidence header + excerpt + question; no independent answer"
+      },
+      "alignment": "false_positive",
+      "comment": "Evaluator usable=true; human sees no answer. Copy coverage 0.354 below 0.50 threshold."
+    },
+    {
+      "run_id": "C11_q01_mcp_servers",
+      "model_key": "qwen2.5-0.5b-instruct-q8_0",
+      "prompt_id": "P1",
+      "question_id": "q01_mcp_servers",
+      "evaluator": {
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": false,
+        "copy_coverage": 0.2823,
+        "reasons": [
+          "citation_missing"
+        ]
+      },
+      "human": {
+        "verdict": "mostly_correct_but_citation_format",
+        "rubric_usable": false,
+        "note": "three-server synthesis, but [1]/[2]/[3] labels; read_text_file placed under catalog"
+      },
+      "alignment": "policy_gap",
+      "comment": "Strict [S1] rubric rejects; human content is mostly correct but has a placement issue."
+    },
+    {
+      "run_id": "C05_q01_mcp_servers",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q01_mcp_servers",
+      "evaluator": {
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": false,
+        "copy_coverage": 0.3215,
+        "reasons": [
+          "additional_facts_missing",
+          "citation_missing"
+        ]
+      },
+      "human": {
+        "verdict": "mostly_correct_incomplete",
+        "rubric_usable": false,
+        "note": "three-server synthesis, numeric labels, read_text_file absent"
+      },
+      "alignment": "policy_gap",
+      "comment": "Strict citation/additional-fact rubric rejects; human content is mostly correct but incomplete."
+    },
+    {
+      "run_id": "C09_q01_mcp_servers",
+      "model_key": "qwen2.5-0.5b-instruct-q8_0",
+      "prompt_id": "P1",
+      "question_id": "q01_mcp_servers",
+      "evaluator": {
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": false,
+        "copy_coverage": 0.3215,
+        "reasons": [
+          "additional_facts_missing",
+          "citation_missing"
+        ]
+      },
+      "human": {
+        "verdict": "mostly_correct_incomplete",
+        "rubric_usable": false,
+        "note": "same as C05_q01; numeric labels, read_text_file absent"
+      },
+      "alignment": "policy_gap",
+      "comment": "Strict citation/additional-fact rubric rejects; human content is mostly correct but incomplete."
+    },
+    {
+      "run_id": "C05_q02_tool_routing",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q02_tool_routing",
+      "evaluator": {
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": true,
+        "citation_fail": false,
+        "copy": true,
+        "copy_coverage": 0.9015,
+        "reasons": [
+          "evidence_copy_suspected",
+          "truncated",
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_only_or_fragment"
+        ]
+      },
+      "human": {
+        "verdict": "truncated_evidence_echo",
+        "rubric_usable": false,
+        "note": "copies table/code, stops before no_parse explanation; 192 tokens"
+      },
+      "alignment": "agree",
+      "comment": "Evaluator factual=false, usable=false; human agrees unusable."
+    },
+    {
+      "run_id": "C07_q04_fetched_at",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q04_fetched_at",
+      "evaluator": {
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": false,
+        "copy_coverage": 0.2367,
+        "reasons": [
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_missing"
+        ]
+      },
+      "human": {
+        "verdict": "partial_incorrect",
+        "rubric_usable": false,
+        "note": "mentions fetched_at but omits observed_at/reason; says period_start/period_end"
+      },
+      "alignment": "agree",
+      "comment": "Evaluator false; human sees a partial/incorrect answer."
+    },
+    {
+      "run_id": "C05_q05_memory_layers",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q05_memory_layers",
+      "evaluator": {
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": false,
+        "copy": false,
+        "copy_coverage": 0.442,
+        "reasons": [
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_only_or_fragment"
+        ]
+      },
+      "human": {
+        "verdict": "incorrect",
+        "rubric_usable": false,
+        "note": "lists storage paths instead of what each layer stores; no profile"
+      },
+      "alignment": "agree",
+      "comment": "Evaluator false; human sees a question-comprehension failure."
+    },
+    {
+      "run_id": "C06_q09_demo_observations",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P2",
+      "question_id": "q09_demo_observations",
+      "evaluator": {
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": true,
+        "copy_coverage": 1.0,
+        "reasons": [
+          "evidence_copy_suspected",
+          "additional_facts_missing",
+          "citation_missing"
+        ]
+      },
+      "human": {
+        "verdict": "correct_but_verbatim",
+        "rubric_usable": false,
+        "note": "verbatim evidence bullet list, coverage 1.0, no citation"
+      },
+      "alignment": "agree",
+      "comment": "Evaluator factual=true but usable=false; human agrees it is not a synthesized answer."
+    },
+    {
+      "run_id": "C03_q08_content_text",
+      "model_key": "smollm2-360m-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q08_content_text",
+      "evaluator": {
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": true,
+        "citation_fail": true,
+        "copy": false,
+        "copy_coverage": 0.0,
+        "reasons": [
+          "truncated",
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_missing"
+        ]
+      },
+      "human": {
+        "verdict": "degenerate_repetition",
+        "rubric_usable": false,
+        "note": "repeats the question until max_tokens; no explanation"
+      },
+      "alignment": "agree",
+      "comment": "Evaluator false/unusable; human agrees."
+    },
+    {
+      "run_id": "C01_q07_intent",
+      "model_key": "smollm2-360m-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q07_intent",
+      "evaluator": {
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": true,
+        "copy_coverage": 0.713,
+        "reasons": [
+          "evidence_copy_suspected",
+          "citation_missing"
+        ]
+      },
+      "human": {
+        "verdict": "correct_code_echo",
+        "rubric_usable": false,
+        "note": "correct fields but repeats code and question, no [S1]"
+      },
+      "alignment": "agree",
+      "comment": "Evaluator factual=true/unusable; human agrees unusable."
+    },
+    {
+      "run_id": "C06_q02_tool_routing",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P2",
+      "question_id": "q02_tool_routing",
+      "evaluator": {
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": false,
+        "copy": false,
+        "copy_coverage": 0.4893,
+        "reasons": [
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_only_or_fragment"
+        ]
+      },
+      "human": {
+        "verdict": "incorrect_echo",
+        "rubric_usable": false,
+        "note": "wrong catalog__search__search examples, ends at Ответ:, misses route/no_parse"
+      },
+      "alignment": "agree_with_copy_caveat",
+      "comment": "Evaluator false/unusable; human agrees. Copy=false at coverage 0.489, just below 0.50: possible copy false negative."
+    },
+    {
+      "run_id": "C12_q03_task_errors",
+      "model_key": "qwen2.5-0.5b-instruct-q8_0",
+      "prompt_id": "P2",
+      "question_id": "q03_task_errors",
+      "evaluator": {
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": true,
+        "copy_coverage": 1.0,
+        "reasons": [
+          "evidence_copy_suspected",
+          "citation_missing"
+        ]
+      },
+      "human": {
+        "verdict": "correct_but_verbatim",
+        "rubric_usable": false,
+        "note": "two-line evidence copy, coverage 1.0, no citation"
+      },
+      "alignment": "agree",
+      "comment": "Evaluator factual=true/unusable; human agrees not a synthesized answer."
+    },
+    {
+      "run_id": "C08_q03_task_errors",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P2",
+      "question_id": "q03_task_errors",
+      "evaluator": {
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": false,
+        "copy_coverage": 0.0,
+        "reasons": [
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_missing",
+          "unexpected_abstention"
+        ]
+      },
+      "human": {
+        "verdict": "incorrect_abstention",
+        "rubric_usable": false,
+        "note": "says cannot answer although evidence contains required facts"
+      },
+      "alignment": "agree",
+      "comment": "Evaluator false/unusable; human agrees."
+    },
+    {
+      "run_id": "C07_q01_mcp_servers",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q01_mcp_servers",
+      "evaluator": {
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": true,
+        "citation_fail": true,
+        "copy": true,
+        "copy_coverage": 0.6328,
+        "reasons": [
+          "evidence_copy_suspected",
+          "truncated",
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_missing"
+        ]
+      },
+      "human": {
+        "verdict": "truncated_echo",
+        "rubric_usable": false,
+        "note": "evidence fragments/code, 192 tokens, numeric labels, ends mid-output"
+      },
+      "alignment": "agree",
+      "comment": "Evaluator false/unusable; human agrees."
+    },
+    {
+      "run_id": "C01_q08_content_text",
+      "model_key": "smollm2-360m-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q08_content_text",
+      "evaluator": {
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": true,
+        "citation_fail": false,
+        "copy": true,
+        "copy_coverage": 0.8311,
+        "reasons": [
+          "evidence_copy_suspected",
+          "truncated",
+          "additional_facts_missing"
+        ]
+      },
+      "human": {
+        "verdict": "correct_code_copy",
+        "rubric_usable": false,
+        "note": "verbatim code, 192 tokens, no synthesis"
+      },
+      "alignment": "agree",
+      "comment": "Evaluator factual=true/unusable; human agrees not a proper answer."
+    },
+    {
+      "run_id": "C10_q08_content_text",
+      "model_key": "qwen2.5-0.5b-instruct-q8_0",
+      "prompt_id": "P2",
+      "question_id": "q08_content_text",
+      "evaluator": {
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": true,
+        "copy_coverage": 0.9665,
+        "reasons": [
+          "evidence_copy_suspected",
+          "additional_facts_missing",
+          "citation_missing"
+        ]
+      },
+      "human": {
+        "verdict": "correct_code_copy",
+        "rubric_usable": false,
+        "note": "verbatim code block, coverage 0.9665, no citation"
+      },
+      "alignment": "agree",
+      "comment": "Evaluator factual=true/unusable; human agrees not a proper answer."
+    }
+  ]
+}

@@ -1,0 +1,885 @@
+{
+  "schema_version": "day29-eval-rubric.v1",
+  "eval_version": "day29-m4.6-v1",
+  "description": "Day29-local rubric. Day22 dataset stays read-only; this overlay is the authoritative quality rubric for M4.6+.",
+  "questions": {
+    "q01_mcp_servers": {
+      "question": "Какие три MCP-сервера и alias использует агент Дня 20? Для каждого сервера укажи тип (собственный Python или официальный), доступные инструменты и режим доступа; для filesystem отдельно укажи read-only и read_text_file.",
+      "required_facts": [
+        {
+          "id": "catalog",
+          "all_of": [
+            "catalog"
+          ]
+        },
+        {
+          "id": "notes",
+          "all_of": [
+            "notes"
+          ]
+        },
+        {
+          "id": "filesystem",
+          "all_of": [
+            "filesystem"
+          ]
+        },
+        {
+          "id": "readonly",
+          "any_of": [
+            "read-only",
+            "read only"
+          ]
+        },
+        {
+          "id": "tools",
+          "all_of": [
+            "get_item",
+            "get_note",
+            "summarize"
+          ]
+        },
+        {
+          "id": "catalog_type",
+          "regex_any": [
+            "catalog[^.]{0,100}собственн\\w*\\s+python"
+          ]
+        },
+        {
+          "id": "notes_type",
+          "regex_any": [
+            "notes[^.]{0,100}собственн\\w*\\s+python"
+          ]
+        },
+        {
+          "id": "filesystem_type",
+          "all_of": [
+            "server-filesystem@2.4.0"
+          ],
+          "any_of": [
+            "официальный"
+          ]
+        }
+      ],
+      "additional_facts": [
+        {
+          "id": "search",
+          "all_of": [
+            "search"
+          ]
+        },
+        {
+          "id": "read_text_file",
+          "all_of": [
+            "read_text_file"
+          ]
+        }
+      ],
+      "forbidden": [
+        "filesystem умеет писать",
+        "filesystem has write",
+        "filesystem может писать"
+      ],
+      "expected_abstained": false,
+      "citations_required": true,
+      "notes": "Required includes semantic structure (server types and package) to avoid keyword soup; search/read_text_file are additional completeness facts.",
+      "evidence_groups": [
+        {
+          "name": "catalog",
+          "all_of": [
+            "catalog"
+          ]
+        },
+        {
+          "name": "notes",
+          "all_of": [
+            "notes"
+          ]
+        },
+        {
+          "name": "filesystem",
+          "all_of": [
+            "filesystem",
+            "server-filesystem@2.4.0"
+          ]
+        },
+        {
+          "name": "read_only",
+          "any_of": [
+            "read-only",
+            "read only"
+          ]
+        }
+      ],
+      "required_top_k_by_context": {
+        "1024": 1,
+        "2048": 3
+      }
+    },
+    "q02_tool_routing": {
+      "question": "Как формируются публичные имена MCP-инструментов и почему catalog__search и notes__search не конфликтуют?",
+      "required_facts": [
+        {
+          "id": "format",
+          "regex_any": [
+            "server_alias>?\\s*__\\s*<?original_tool_name"
+          ]
+        },
+        {
+          "id": "route",
+          "all_of": [
+            "ToolRoute"
+          ]
+        },
+        {
+          "id": "no_parse",
+          "any_of": [
+            "не парсит",
+            "не угадывает"
+          ]
+        }
+      ],
+      "additional_facts": [
+        {
+          "id": "examples",
+          "all_of": [
+            "catalog__search",
+            "notes__search"
+          ]
+        },
+        {
+          "id": "exact_table",
+          "any_of": [
+            "точная таблица",
+            "exact table"
+          ]
+        }
+      ],
+      "forbidden": [
+        "менеджер определяет сервер по префиксу в рантайме"
+      ],
+      "expected_abstained": false,
+      "citations_required": true,
+      "evidence_groups": [
+        {
+          "name": "format",
+          "all_of": [
+            "<server_alias>__<original_tool_name>"
+          ]
+        },
+        {
+          "name": "route",
+          "all_of": [
+            "ToolRoute"
+          ]
+        },
+        {
+          "name": "no_parse",
+          "all_of": [
+            "не парсит"
+          ]
+        }
+      ],
+      "required_top_k_by_context": {
+        "1024": 1,
+        "2048": 3
+      }
+    },
+    "q03_task_errors": {
+      "question": "Что происходит при 404 и при 5xx/сетевой ошибке в MCP-инструменте get_task Дня 17?",
+      "required_facts": [
+        {
+          "id": "404",
+          "all_of": [
+            "404",
+            "TaskNotFound",
+            "ToolError"
+          ]
+        },
+        {
+          "id": "5xx",
+          "all_of": [
+            "5xx",
+            "TaskApiError",
+            "ToolError"
+          ]
+        },
+        {
+          "id": "network",
+          "regex_any": [
+            "(?:сеть|сети|network|таймаут|timeout|невалидный json)[^.]{0,160}TaskApiError[^.]{0,100}ToolError"
+          ]
+        }
+      ],
+      "additional_facts": [
+        {
+          "id": "invalid_json",
+          "any_of": [
+            "невалидный json",
+            "invalid json"
+          ]
+        },
+        {
+          "id": "timeout",
+          "any_of": [
+            "таймаут",
+            "timeout"
+          ]
+        }
+      ],
+      "forbidden": [
+        "404 возвращает пустой task",
+        "404 возвращает задачу"
+      ],
+      "expected_abstained": false,
+      "citations_required": true,
+      "evidence_groups": [
+        {
+          "name": "not_found",
+          "all_of": [
+            "TaskNotFound",
+            "404"
+          ]
+        },
+        {
+          "name": "api_error",
+          "all_of": [
+            "TaskApiError",
+            "5xx"
+          ]
+        },
+        {
+          "name": "tool_error",
+          "all_of": [
+            "ToolError"
+          ]
+        }
+      ],
+      "required_top_k_by_context": {
+        "1024": 5,
+        "2048": 5
+      }
+    },
+    "q04_fetched_at": {
+      "question": "По какому полю ObservationStore фильтрует периоды в read_observations и build_report и почему?",
+      "required_facts": [
+        {
+          "id": "fetched",
+          "all_of": [
+            "fetched_at"
+          ]
+        },
+        {
+          "id": "observed",
+          "all_of": [
+            "observed_at"
+          ]
+        },
+        {
+          "id": "reason",
+          "regex_any": [
+            "врем\\w*\\s+получения",
+            "каждый\\s+запуск"
+          ]
+        }
+      ],
+      "additional_facts": [
+        {
+          "id": "read_observations",
+          "all_of": [
+            "read_observations"
+          ]
+        },
+        {
+          "id": "build_report",
+          "all_of": [
+            "build_report"
+          ]
+        },
+        {
+          "id": "original_api_time",
+          "all_of": [
+            "observed_at"
+          ],
+          "any_of": [
+            "исходн\\w*\\s+врем",
+            "api"
+          ]
+        }
+      ],
+      "forbidden": [
+        "фильтрация по observed_at",
+        "фильтрует по observed_at"
+      ],
+      "expected_abstained": false,
+      "citations_required": true,
+      "evidence_groups": [
+        {
+          "name": "fetched",
+          "all_of": [
+            "Периоды всегда фильтруются по fetched_at"
+          ]
+        },
+        {
+          "name": "observed",
+          "all_of": [
+            "observed_at"
+          ]
+        },
+        {
+          "name": "reason",
+          "any_of": [
+            "времени получения",
+            "каждый запуск",
+            "отдельно"
+          ]
+        }
+      ],
+      "required_top_k_by_context": {
+        "1024": 5,
+        "2048": 5
+      }
+    },
+    "q05_memory_layers": {
+      "question": "Что хранят краткосрочная, рабочая и долговременная память в Дне 12?",
+      "required_facts": [
+        {
+          "id": "short",
+          "all_of": [
+            "краткосрочная"
+          ],
+          "regex_any": [
+            "диалог\\w*"
+          ]
+        },
+        {
+          "id": "working",
+          "all_of": [
+            "рабочая",
+            "цель",
+            "статус"
+          ],
+          "regex_any": [
+            "задач\\w*"
+          ]
+        },
+        {
+          "id": "long",
+          "all_of": [
+            "долговременная",
+            "факты"
+          ]
+        },
+        {
+          "id": "profile",
+          "all_of": [
+            "профиль"
+          ],
+          "regex_any": [
+            "отдельн\\w*"
+          ]
+        }
+      ],
+      "additional_facts": [
+        {
+          "id": "working_details",
+          "any_of": [
+            "срок",
+            "бюджет",
+            "ограничен",
+            "результат"
+          ]
+        },
+        {
+          "id": "long_decisions",
+          "any_of": [
+            "решен",
+            "знани"
+          ]
+        },
+        {
+          "id": "profile_not_layer",
+          "any_of": [
+            "не слой",
+            "не является слоем",
+            "не входит в слой"
+          ]
+        }
+      ],
+      "forbidden": [
+        "профиль хранится в long-term",
+        "профиль — слой памяти"
+      ],
+      "expected_abstained": false,
+      "citations_required": true,
+      "evidence_groups": [
+        {
+          "name": "short",
+          "all_of": [
+            "Краткосрочная память",
+            "история текущего диалога"
+          ]
+        },
+        {
+          "name": "working",
+          "all_of": [
+            "Рабочая память",
+            "цель",
+            "статус"
+          ]
+        },
+        {
+          "name": "long",
+          "all_of": [
+            "Долговременная память",
+            "устойчивые факты"
+          ]
+        },
+        {
+          "name": "profile",
+          "all_of": [
+            "Профиль пользователя",
+            "отдельное"
+          ]
+        }
+      ],
+      "required_top_k_by_context": {
+        "1024": 1,
+        "2048": 3
+      }
+    },
+    "q06_profile_b": {
+      "question": "Какие настройки у профиля B в отчёте персонализации?",
+      "required_facts": [
+        {
+          "id": "length",
+          "regex_any": [
+            "(?:length|длина)\\s*[:—=-]\\s*подробно"
+          ]
+        },
+        {
+          "id": "code",
+          "regex_any": [
+            "(?:code|код)\\s*[:—=-]\\s*не\\s+показывать"
+          ]
+        },
+        {
+          "id": "style",
+          "regex_any": [
+            "(?:style|стиль)\\s*[:—=-]\\s*формальный"
+          ]
+        }
+      ],
+      "additional_facts": [
+        {
+          "id": "profile_b",
+          "any_of": [
+            "профиль b",
+            "profile b"
+          ]
+        }
+      ],
+      "forbidden": [
+        "length: кратко",
+        "code: показывать",
+        "style: неформальный"
+      ],
+      "expected_abstained": false,
+      "citations_required": true,
+      "evidence_groups": [
+        {
+          "name": "profile",
+          "all_of": [
+            "Профиль B"
+          ]
+        },
+        {
+          "name": "length",
+          "all_of": [
+            "length: подробно"
+          ]
+        },
+        {
+          "name": "code",
+          "all_of": [
+            "code: не показывать"
+          ]
+        },
+        {
+          "name": "style",
+          "all_of": [
+            "style: формальный"
+          ]
+        }
+      ],
+      "required_top_k_by_context": {
+        "1024": 1,
+        "2048": 3
+      }
+    },
+    "q07_intent": {
+      "question": "Какие поля входят в dataclass Intent в flow_agent.py?",
+      "required_facts": [
+        {
+          "id": "context",
+          "regex_any": [
+            "context\\s*[:—=-]\\s*bool"
+          ]
+        },
+        {
+          "id": "catalog",
+          "regex_any": [
+            "catalog\\s*[:—=-]\\s*bool"
+          ]
+        },
+        {
+          "id": "notes",
+          "regex_any": [
+            "notes\\s*[:—=-]\\s*bool"
+          ]
+        }
+      ],
+      "additional_facts": [
+        {
+          "id": "dataclass_intent",
+          "any_of": [
+            "class intent",
+            "dataclass intent"
+          ]
+        }
+      ],
+      "forbidden": [
+        "context: str",
+        "catalog: list",
+        "notes: dict"
+      ],
+      "expected_abstained": false,
+      "citations_required": true,
+      "evidence_groups": [
+        {
+          "name": "class",
+          "all_of": [
+            "class Intent"
+          ]
+        },
+        {
+          "name": "context",
+          "all_of": [
+            "context: bool"
+          ]
+        },
+        {
+          "name": "catalog",
+          "all_of": [
+            "catalog: bool"
+          ]
+        },
+        {
+          "name": "notes",
+          "all_of": [
+            "notes: bool"
+          ]
+        }
+      ],
+      "required_top_k_by_context": {
+        "1024": 1,
+        "2048": 3
+      }
+    },
+    "q08_content_text": {
+      "question": "Как _content_text в mcp_client.py собирает текст из result.content?",
+      "required_facts": [
+        {
+          "id": "text",
+          "all_of": [
+            "TextContent",
+            "text"
+          ]
+        },
+        {
+          "id": "json",
+          "all_of": [
+            "model_dump",
+            "JSON"
+          ]
+        },
+        {
+          "id": "str",
+          "regex_any": [
+            "str\\s*\\(\\s*block\\s*\\)"
+          ]
+        },
+        {
+          "id": "join",
+          "any_of": [
+            "перевод строки",
+            "newline",
+            "join(chunks)"
+          ]
+        },
+        {
+          "id": "empty",
+          "any_of": [
+            "пустая строка",
+            "empty",
+            "strip"
+          ]
+        }
+      ],
+      "additional_facts": [
+        {
+          "id": "block_type",
+          "any_of": [
+            "block.type=text",
+            "type=text"
+          ]
+        },
+        {
+          "id": "block_text",
+          "any_of": [
+            "block.text"
+          ]
+        }
+      ],
+      "forbidden": [
+        "все блоки заменяются на JSON"
+      ],
+      "expected_abstained": false,
+      "citations_required": true,
+      "evidence_groups": [
+        {
+          "name": "def",
+          "all_of": [
+            "def _content_text"
+          ]
+        },
+        {
+          "name": "text",
+          "all_of": [
+            "TextContent",
+            "block.text"
+          ]
+        },
+        {
+          "name": "json",
+          "all_of": [
+            "model_dump",
+            "json.dumps"
+          ]
+        },
+        {
+          "name": "join",
+          "all_of": [
+            "join(chunks)"
+          ]
+        }
+      ],
+      "required_top_k_by_context": {
+        "1024": 1,
+        "2048": 3
+      }
+    },
+    "q09_demo_observations": {
+      "question": "Что показывает demo Дня 18 по наблюдениям и отчётам?",
+      "required_facts": [
+        {
+          "id": "observations",
+          "regex_any": [
+            "\\b4\\b\\s+(?:наблюден|строк)",
+            "четыре\\s+(?:наблюден|строк)"
+          ]
+        },
+        {
+          "id": "reports",
+          "regex_any": [
+            "(?:\\b2\\b|два)\\s+отчёт",
+            "report\\s*#1[^.]{0,240}report\\s*#2"
+          ]
+        },
+        {
+          "id": "report1",
+          "regex_any": [
+            "report\\s*#1[^.]{0,80}(?:2|две|двумя)"
+          ]
+        },
+        {
+          "id": "report2",
+          "regex_any": [
+            "report\\s*#2[^.]{0,80}(?:4|четыре|четырьмя)"
+          ]
+        },
+        {
+          "id": "ids",
+          "regex_any": [
+            "observation_ids\\s*=\\s*\\[?\\s*1\\s*,\\s*2\\s*,\\s*3\\s*,\\s*4"
+          ]
+        },
+        {
+          "id": "fetched",
+          "any_of": [
+            "fetched_at",
+            "разные"
+          ]
+        }
+      ],
+      "additional_facts": [
+        {
+          "id": "record_count",
+          "regex_any": [
+            "record_count\\s*=\\s*4"
+          ]
+        },
+        {
+          "id": "same_observed",
+          "any_of": [
+            "observed_at одинаков",
+            "observed_at совпада"
+          ]
+        }
+      ],
+      "forbidden": [
+        "3 наблюдения",
+        "1 отчёт",
+        "observation_ids=[1, 2, 3]"
+      ],
+      "expected_abstained": false,
+      "citations_required": true,
+      "evidence_groups": [
+        {
+          "name": "runs",
+          "all_of": [
+            "четыре строки"
+          ]
+        },
+        {
+          "name": "report1",
+          "all_of": [
+            "report #1",
+            "двумя записями"
+          ]
+        },
+        {
+          "name": "report2",
+          "all_of": [
+            "report #2",
+            "четырьмя записями"
+          ]
+        },
+        {
+          "name": "ids",
+          "all_of": [
+            "record_count=4",
+            "observation_ids=[1, 2, 3, 4]"
+          ]
+        }
+      ],
+      "required_top_k_by_context": {
+        "1024": 1,
+        "2048": 3
+      }
+    },
+    "q10_model_payload": {
+      "question": "Что возвращает MCPCallResult.to_model_payload при is_error=True и при is_error=False?",
+      "required_facts": [
+        {
+          "id": "error",
+          "all_of": [
+            "error"
+          ]
+        },
+        {
+          "id": "source",
+          "all_of": [
+            "source",
+            "mcp"
+          ]
+        },
+        {
+          "id": "tool",
+          "all_of": [
+            "tool"
+          ]
+        },
+        {
+          "id": "error_true",
+          "regex_any": [
+            "is_error\\s*(?:=|:)\\s*true[^.]{0,120}error",
+            "if\\s+self\\.is_error[^.]{0,120}error"
+          ]
+        },
+        {
+          "id": "false_branch",
+          "regex_any": [
+            "is_error\\s*(?:=|:)\\s*false[^.]{0,180}(?:source|tool)",
+            "payload[^.]{0,180}source[^.]{0,80}tool"
+          ],
+          "all_of": [
+            "source",
+            "mcp",
+            "tool"
+          ]
+        },
+        {
+          "id": "result",
+          "any_of": [
+            "structured",
+            "content"
+          ]
+        }
+      ],
+      "additional_facts": [
+        {
+          "id": "error_from_content",
+          "regex_any": [
+            "error[^.]{0,100}(?:content|сообщен)"
+          ]
+        },
+        {
+          "id": "structured_fallback",
+          "any_of": [
+            "structured",
+            "иначе из content"
+          ]
+        }
+      ],
+      "forbidden": [
+        "is_error=True возвращает source",
+        "is_error=true возвращает source"
+      ],
+      "expected_abstained": false,
+      "citations_required": true,
+      "evidence_groups": [
+        {
+          "name": "class",
+          "all_of": [
+            "class MCPCallResult"
+          ]
+        },
+        {
+          "name": "error",
+          "all_of": [
+            "is_error",
+            "\"error\""
+          ]
+        },
+        {
+          "name": "source",
+          "all_of": [
+            "\"source\": \"mcp\""
+          ]
+        },
+        {
+          "name": "result",
+          "all_of": [
+            "structured",
+            "result"
+          ]
+        }
+      ],
+      "required_top_k_by_context": {
+        "1024": 1,
+        "2048": 3
+      }
+    }
+  }
+}

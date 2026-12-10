@@ -1,0 +1,6 @@
+M4.17_F6_STABILITY_UTC=2026-12-10T18:45:54Z
+test: corrected M4.15 LockAndConcurrency.test_two_fresh_runs_same_dir_one_owner
+runs=20 pass=20 fail=0
+
+test: tests.test_m417_concurrency (fresh + resume single owner)
+runs=20 pass=20 fail=0

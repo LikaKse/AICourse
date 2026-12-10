@@ -1,0 +1,2 @@
+404 → `TaskNotFound` → MCP `ToolError`
+5xx, сеть, таймаут, невалидный JSON → `TaskApiError` → MCP `ToolError`

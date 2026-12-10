@@ -1,0 +1,40 @@
+Контекст:
+[S1]
+source: gemini-task20/README.md
+section: Публичные имена и маршрутизация
+lines: 42-71
+
+## Публичные имена и маршрутизация
+
+Формат:
+
+```text
+<server_alias>__<original_tool_name>
+```
+
+Пример:
+
+```text
+catalog__search
+catalog__get_item
+notes__search
+notes__get_note
+notes__summarize
+filesystem__read_text_file
+```
+
+`catalog__search` и `notes__search` имеют одинаковое оригинальное имя `search`.
+Маршрут хранится в точной таблице:
+
+```python
+routes["catalog__search"] = ToolRoute("catalog__search", "catalog", "search")
+routes["notes__search"] = ToolRoute("notes__search", "notes", "search")
+```
+
+Во время вызова менеджер берёт готовый `ToolRoute` из словаря. Он не парсит
+публичное имя и не угадывает сервер. Поэтому одинаковые имена на разных
+серверах не создают неоднозначности.
+
+Вопрос: Как формируются публичные имена MCP-инструментов и почему catalog__search и notes__search не конфликтуют?
+
+Ответ:

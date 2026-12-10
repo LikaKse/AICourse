@@ -1,0 +1,13 @@
+```python
+chunks: list[str] = []
+for block in getattr(result, "content", None) or []:
+    if isinstance(block, TextContent) or getattr(block, "type", None) == "text":
+        chunks.append(block.text)
+    elif hasattr(block, "model_dump"):
+        chunks.append(json.dumps(block.model_dump(mode="json"), ensure_ascii=False, default=str))
+    else:
+        chunks.append(str(block))
+text = "
+".join(chunks)
+return text if text.strip() else ""
+```

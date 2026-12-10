@@ -1,0 +1,44 @@
+
+
+Loading model... |-\|/-\| 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : /Users/ksevskayanzela/work/AICourse/gemini-task29/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q8_0.gguf
+ftype      : Q8_0
+modalities : text
+using custom system prompt
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+[1m[32m
+> Контекст:
+[S1]
+source: gemini-task12/README.md
+section: Актуальная архитектура
+lines: 7-14
+
+## Актуальная архитектура
+
+- **Краткосрочная память** — история текущего диалога, `state/short_term.json`.
+- **Рабочая память** — контекст текущей задачи: цель, срок, бюджет, ограничения, результаты, статус, `state/working_memory.json`.
+- ... (truncated)
+[0m[S1] [S2] [S3] [S4] [S5]
+[35m
+[ Prompt: 147.3 t/s | Generation: 33.2 t/s ]
+[0m
+
+Exiting...

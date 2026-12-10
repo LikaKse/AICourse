@@ -1,0 +1,4 @@
+[matrix] C01_q01 qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] C01_q02 qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=2 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp6evo6n1t/run

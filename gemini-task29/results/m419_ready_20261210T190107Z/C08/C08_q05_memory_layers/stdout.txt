@@ -1,0 +1,44 @@
+
+
+Loading model... |-\|/-\|/-\ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : /Users/ksevskayanzela/work/AICourse/gemini-task27/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q4_k_m.gguf
+ftype      : Q4_K - Medium
+modalities : text
+using custom system prompt
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+[1m[32m
+> Контекст:
+[S1]
+source: gemini-task12/README.md
+section: Актуальная архитектура
+lines: 7-14
+
+## Актуальная архитектура
+
+- **Краткосрочная память** — история текущего диалога, `state/short_term.json`.
+- **Рабочая память** — контекст текущей задачи: цель, срок, бюджет, ограничения, результаты, статус, `state/working_memory.json`.
+- ... (truncated)
+[0mКраткосрочная память хранит история текущего диалога, `state/short_term.json`. Рабочая память хранит контекст текущей задачи, `state/working_memory.json`. Долговремная память хранит устойчивые факты, решения и знания, `state/long_term.json`.
+[35m
+[ Prompt: 92.3 t/s | Generation: 16.6 t/s ]
+[0m
+
+Exiting...

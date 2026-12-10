@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "available_pages",
+      "ok": true,
+      "detail": "1142888 pages free+inactive+speculative (guard minimum 8192); raw free=4069"
+    },
+    {
+      "name": "swap_free",
+      "ok": true,
+      "detail": "1556.75 MB free (guard minimum 128.0 MB)"
+    },
+    {
+      "name": "pressure",
+      "ok": true,
+      "detail": "level 1 (critical 2)"
+    },
+    {
+      "name": "llama_processes",
+      "ok": true,
+      "detail": "no llama processes"
+    },
+    {
+      "name": "disk_free",
+      "ok": true,
+      "detail": "693491109888 bytes free (required 3585185056)"
+    }
+  ],
+  "sample": {
+    "free_pages": 4069,
+    "available_pages": 1142888,
+    "inactive_pages": 1136558,
+    "speculative_pages": 2261,
+    "compressed_pages": 1020464,
+    "file_backed_pages": 1138442,
+    "swap_used_mb": 1515.25,
+    "swap_free_mb": 1556.75,
+    "pressure_level": 1,
+    "memory_free_percent": 54
+  },
+  "thresholds": {
+    "min_available_pages": 8192,
+    "max_swap_growth_mb": 512.0,
+    "min_swap_free_mb": 128.0,
+    "critical_pressure_level": 2,
+    "required_disk_bytes": 3585185056
+  },
+  "disk": {
+    "root": "/Users/ksevskayanzela/work/AICourse/gemini-task29",
+    "free_bytes": 693491109888
+  }
+}

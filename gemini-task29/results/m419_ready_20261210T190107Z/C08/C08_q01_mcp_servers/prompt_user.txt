@@ -1,0 +1,73 @@
+Контекст:
+[S1]
+source: gemini-task20/README.md
+section: День 20. Orchestration MCP
+lines: 1-14
+
+# День 20. Orchestration MCP
+
+Один агент работает с тремя MCP-серверами:
+
+| Alias | Сервер | Инструменты |
+|---|---|---|
+| `catalog` | собственный Python | `search`, `get_item` |
+| `notes` | собственный Python | `search`, `get_note`, `summarize` |
+| `filesystem` | официальный `@modelcontextprotocol/server-filesystem@2.4.0` | read-only инструменты, включая `read_text_file` |
+
+**Автоматическая оркестрация выполняется детерминированным кодом, а не LLM.**
+`FlowAgent` — state machine: следующий инструмент выбирается по намерению запроса,
+доступности серверов и результатам предыдущих вызовов. Gemini и API-ключи не
+используются. Это сделано для предсказуемости и офлайн-тестируемости.
+
+[S2]
+source: gemini-task20/DEMO.md
+section: 4. Пояснение
+lines: 70-81
+
+## 4. Пояснение
+
+Проговорить:
+
+1. `MultiMCPManager` держит три независимых соединения.
+2. `ToolRoute` — точная таблица public name → server/original tool.
+3. `catalog__search` и `notes__search` неоднозначности не создают.
+4. `FlowAgent` — state machine: выбор зависит от запроса, доступности и
+   предыдущих результатов.
+5. Пустой search — валидный результат, зависимые шаги пропускаются.
+6. `is_error`, `structured_content` и `content` обрабатываются по контракту MCP SDK.
+7. Filesystem запускается с `--read-only --confine-roots <workspace>`.
+
+[S3]
+source: gemini-task20/README.md
+section: Архитектура
+lines: 16-40
+
+## Архитектура
+
+```text
+main.py
+  │
+  ▼
+MultiMCPManager
+  ├── ServerConnection("catalog")
+  │      AsyncExitStack → ClientSession → stdio
+  ├── ServerConnection("notes")
+  └── ServerConnection("filesystem")
+  │
+  ▼
+Unified tool catalog + exact ToolRoute map
+  │
+  ▼
+FlowAgent (state machine)
+  ├── filesystem__read_text_file
+  ├── catalog__search / catalog__get_item
+  └── notes__search / notes__get_note / notes__summarize
+```
+
+Каждый сервер имеет отдельное `AsyncExitStack` и `ClientSession`. Запуск
+последовательный; при закрытии используются LIFO-порядок, чтобы корректно
+выходить из anyio cancel scopes.
+
+Вопрос: Какие три MCP-сервера и alias использует агент Дня 20? Для каждого сервера укажи тип (собственный Python или официальный), доступные инструменты и режим доступа; для filesystem отдельно укажи read-only и read_text_file.
+
+Ответ:

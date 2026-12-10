@@ -1,0 +1,13 @@
+[С1] **Серверы и alias:** `catalog`, `notes`, `filesystem`
+
+**Инструменты:** `search`, `get_item`, `search`, `get_note`, `summarize`, `read_text_file`
+
+**Разрешения:** `search`, `get_item`, `search`, `get_note`, `summarize`, `read_text_file`
+
+**Режим доступа:** `search`, `get_item`, `search`, `get_note`, `summarize`, `read_text_file`
+
+**Read-only:** `read_text_file`
+
+**Read-only:** `read_text_file`
+
+**Read-only:** `read_text_file`

@@ -1,0 +1,10 @@
+resume refused: data_integrity_error for C01_q02: artifacts without journal row: answer.txt
+.resume refused: data_integrity_error for C01_q02: artifacts without journal row: answer.txt, metrics.json
+.resume refused: data_integrity_error for C01_q02: artifacts without journal row: metrics.json
+.resume refused: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmprikzcc1_/run/runs.jsonl:51: duplicate run_id R049
+.resume refused: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpg042zd9c/run/runs.jsonl:2: duplicate run_id C01_q01
+..........
+----------------------------------------------------------------------
+Ran 14 tests in 0.458s
+
+OK

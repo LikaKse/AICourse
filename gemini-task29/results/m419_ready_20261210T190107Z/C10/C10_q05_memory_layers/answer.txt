@@ -1,0 +1,1 @@
+[S1] Краткосрочная память хранится в `state/short_term.json`, рабочая память — в `state/working_memory.json`, долговременная память — в `state/long_term.json`.

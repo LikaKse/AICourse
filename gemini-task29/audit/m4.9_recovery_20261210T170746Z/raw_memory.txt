@@ -1,0 +1,22 @@
+RAW_MEMORY_BEGIN_UTC=2026-12-10T17:07:46Z
+--- sample1
+Mach Virtual Memory Statistics: (page size of 4096 bytes)
+Pages free:                              897866.
+Pages active:                           1131742.
+Pages inactive:                         1127692.
+Pages speculative:                        11439.
+Pages throttled:                              0.
+total = 1024,00M  used = 89,50M  free = 934,50M  (encrypted)
+1
+System-wide memory free percentage: 75%
+--- sample2 after 10s
+Mach Virtual Memory Statistics: (page size of 4096 bytes)
+Pages free:                              894240.
+Pages active:                           1092809.
+Pages inactive:                         1102970.
+Pages speculative:                        11612.
+Pages throttled:                              0.
+total = 1024,00M  used = 89,50M  free = 934,50M  (encrypted)
+1
+System-wide memory free percentage: 73%
+RAW_MEMORY_END_UTC=2026-12-10T17:07:56Z

@@ -1,0 +1,57 @@
+
+
+Loading model... |-\|/-\| 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : /Users/ksevskayanzela/work/AICourse/gemini-task29/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q8_0.gguf
+ftype      : Q8_0
+modalities : text
+using custom system prompt
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+[1m[32m
+> Контекст:
+[S1]
+source: gemini-task18/storage.py
+section: ObservationStore
+lines: 132-157
+
+                source=row["source"],
+            )
+            for row in rows
+        ]
+
+    def build_report(self, period_start: str, period_end: str) -> Report:
+        start, end = self._period(period_start, period_end)
+        with self._lock, self._conn:
+            aggregate = self._conn.execute(
+                """
+                SELECT
+                    COUNT(*) AS record_count,
+        ... (truncated)
+[0mПо полю `period_start` и `period_end` read_observations и build_report фильтруют периоды в следующем порядке:
+
+1. `period_start`: фильтрует периоды, которые были получены приложением.
+2. `period_end`: фильтрует периоды, которые были получены приложением.
+
+Это происходит потому, что периоды в `observations` таблице всегда фильтруются по `fetched_at` — времени получения данных приложением. `fetched_at` содержит время получения данных приложением, а `period_start` и `period_end` фиксируют эти периоды в таблице `observations`.
+[35m
+[ Prompt: 126.3 t/s | Generation: 27.8 t/s ]
+[0m
+
+Exiting...

@@ -1,0 +1,2 @@
+[MCPCallResult.to_model_payload(is_error=True, content="MCP-инструмент tool1 завершился с ошибкой.")]
+[MCPCallResult.to_model_payload(is_error=False, content="MCP-инструмент tool2")]

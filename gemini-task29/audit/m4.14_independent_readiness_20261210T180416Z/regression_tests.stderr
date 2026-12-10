@@ -1,0 +1,48 @@
+.REFUSED: --plan requires explicit --plan-out
+REFUSED: --refresh requires explicit --plan-out
+.REFUSED: --run requires explicit --plan-path
+REFUSED: --run requires explicit --plan-path
+.resume refused: data_integrity_error for C01_q02: artifacts without journal row: answer.txt, metrics.json
+.resume refused: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpcn34a4p3/run/runs.jsonl:41: duplicate run_id R039
+..........F.FF
+======================================================================
+FAIL: test_concurrent_resume_does_not_double_execute (__main__.SecurityM414.test_concurrent_resume_does_not_double_execute)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/audit/m4.14_independent_readiness_20261210T180416Z/regression_m414.py", line 370, in test_concurrent_resume_does_not_double_execute
+    self.assertEqual(errors, [], f"concurrent resume errors: {errors}")
+AssertionError: Lists differ: [FileNotFoundError(2, 'No such file or directory'), 0] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+FileNotFoundError(2, 'No such file or directory')
+
+- [FileNotFoundError(2, 'No such file or directory'), 0]
++ [] : concurrent resume errors: [FileNotFoundError(2, 'No such file or directory'), 0]
+
+======================================================================
+FAIL: test_plan_hash_toctou_does_not_accept_swapped_plan (__main__.SecurityM414.test_plan_hash_toctou_does_not_accept_swapped_plan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/audit/m4.14_independent_readiness_20261210T180416Z/regression_m414.py", line 340, in test_plan_hash_toctou_does_not_accept_swapped_plan
+    self.assertEqual(loaded["counts"], original["counts"], "TOCTOU swapped plan was accepted")
+AssertionError: {'cells': 120, 'planned': 95, 'context_overflow': 25} != {'cells': 120, 'planned': 94, 'context_overflow': 26}
+- {'cells': 120, 'context_overflow': 25, 'planned': 95}
+?                                     ^              ^
+
++ {'cells': 120, 'context_overflow': 26, 'planned': 94}
+?                                     ^              ^
+ : TOCTOU swapped plan was accepted
+
+======================================================================
+FAIL: test_symlinked_journal_cannot_write_outside_run_dir (__main__.SecurityM414.test_symlinked_journal_cannot_write_outside_run_dir)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ksevskayanzela/work/AICourse/gemini-task29/audit/m4.14_independent_readiness_20261210T180416Z/regression_m414.py", line 398, in test_symlinked_journal_cannot_write_outside_run_dir
+    self.assertEqual(code, 2)
+AssertionError: 0 != 2
+
+----------------------------------------------------------------------
+Ran 18 tests in 3.898s
+
+FAILED (failures=3)

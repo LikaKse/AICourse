@@ -1,0 +1,29 @@
+Контекст:
+[S1]
+source: gemini-task17/README.md
+section: Офлайн, без сети и Gemini
+lines: 240-258
+
+### Офлайн, без сети и Gemini
+
+```bash
+.venv/bin/python -m unittest discover -s tests -t . -v
+```
+
+Проверяется:
+
+- HTTP-клиент JSONPlaceholder на `httpx2.MockTransport`: 200, 404, 500,
+  таймаут, невалидный JSON, неверный `task_id`;
+- регистрация `get_task`, входная схема `task_id: integer`, output schema;
+- вызов через in-memory MCP `Client`;
+- `ToolError` → MCP `is_error=True`;
+- lifecycle `TaskMCPClient`: список инструментов, вызов, таймауты, ошибки,
+  закрытие сессии;
+- маршрутизация local/MCP;
+- fake Gemini → `get_task` → `FunctionResponse` → финальный ответ;
+- локальный `calculate` не сломан;
+- секретов нет в файлах.
+
+Вопрос: Что происходит при 404 и при 5xx/сетевой ошибке в MCP-инструменте get_task Дня 17?
+
+Ответ:

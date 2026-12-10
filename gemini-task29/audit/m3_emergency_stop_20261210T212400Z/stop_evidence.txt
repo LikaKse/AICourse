@@ -1,0 +1,19 @@
+Emergency stop evidence — 2026-12-10T21:25:30+0700
+
+Stopped process:
+  PID 18068, PPID 1, PGID 18067
+  cmd: python3 -B matrix.py --run --approved --resume results/m3_matrix_20261210T140607Z
+  start: 2026-12-10 21:21 (resume), stop: 2026-12-10 21:24
+  method: SIGSTOP parent -> SIGTERM child process group 19908 (llama-cli) -> SIGTERM 18068
+
+Child at stop: PID 19908, PGID 19908, llama-cli (smollm2 C02_q09_demo_observations)
+After stop: no matrix.py, no llama-cli/llama-tokenize/llama-server processes.
+
+Final process check:
+  none
+
+Git status at audit time:
+?? gemini-task29/
+
+git diff --stat:
+git diff --check: no output, exit 0

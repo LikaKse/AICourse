@@ -1,0 +1,1 @@
+[S1] [source: gemini-task18/DEMO.md] [section: 2. Демонстрационный запуск] [lines: 36-50]

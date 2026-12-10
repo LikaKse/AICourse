@@ -1,0 +1,7 @@
+Ответ:
+MCPCallResult.to_model_payload(self) -> dict[str, Any]
+
+То же само строгий RAG-ассистент, который применяется для применения как парамироватых парамироватых классов.
+
+Поэтому, вопрос:
+MCPCallResult.to_model_payload(self) -> dict[str, Any]

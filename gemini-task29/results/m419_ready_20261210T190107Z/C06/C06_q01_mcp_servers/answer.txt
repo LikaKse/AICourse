@@ -1,0 +1,5 @@
+| Alias | Сервер | Инструменты | режим доступа |
+|---|---|---|---|
+| `catalog` | собственный Python | `search`, `get_item` | собственный |
+| `notes` | собственный Python | `search`, `get_note`, `summarize` | собственный |
+| `filesystem` | официальный `@modelcontextprotocol/server-filesystem@2.4.0` | read-only инструменты, включая `read_text_file` | read-only |

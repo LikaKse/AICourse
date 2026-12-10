@@ -1,0 +1,82 @@
+Контекст:
+[S1]
+source: gemini-task17/mcp_client.py
+section: MCPCallResult
+lines: 63-78
+
+@dataclass(frozen=True)
+class MCPCallResult:
+    tool: str
+    content: str
+    structured: Any
+    is_error: bool
+
+    def to_model_payload(self) -> dict:
+        if self.is_error:
+            return {"error": self.content or f"MCP-инструмент {self.tool} завершился с ошибкой."}
+        payload: dict[str, Any] = {"source": "mcp", "tool": self.tool}
+        if self.structured is not None:
+            payload["result"] = self.structured
+        elif self.content:
+            payload["result"] = self.content
+        return payload
+
+[S2]
+source: gemini-task17/mcp_client.py
+section: TaskMCPClient
+lines: 234-255
+
+        try:
+            raw = await self._with_timeout(
+                self._session.call_tool(name, args),
+                self.call_timeout,
+                f"tools/call {name}",
+            )
+        except MCPError:
+            raise
+        except Exception as exc:
+            raise MCPToolError(f"Ошибка MCP-вызова {name}: {type(exc).__name__}: {exc}") from exc
+
+        content = _content_text(raw)
+        structured = getattr(raw, "structured_content", None)
+        is_error = bool(getattr(raw, "is_error", False))
+        result = MCPCallResult(tool=name, content=content, structured=structured, is_error=is_error)
+        if is_error:
+            logger.warning("MCP инструмент %s вернул ошибку: %s", name, _preview(content))
+        else:
+            logger.info("MCP результат %s: %s", name, _preview(structured if structured is not None else content))
+        return result
+
+    async def call_tool_for_model(self, name: str, arguments: dict[str, Any]) -> dict:
+
+
+[S3]
+source: gemini-task20/flow_agent.py
+section: FlowAgent
+lines: 185-204
+
+            return Action("notes_note", "notes__get_note", {"note_id": state.notes[0].id})
+
+        if state.note is not None and not state.summary_done:
+            state.summary_done = True
+            if not self._has(state, "notes__summarize", "notes_summary"):
+                return self._choose_action(state, intent, term)
+            return Action("notes_summary", "notes__summarize", {"note_ids": [state.note.id]})
+
+        return None
+
+    def _execute(self, action: Action, result: ToolCallResult, state: AgentState) -> StepRecord:
+        if result.is_error:
+            return self._record(action, result, "error", reason=result.error_text)
+        payload = result.structured
+        if payload is None:
+            return self._record(action, result, "invalid", reason="нет structuredContent")
+        try:
+            if action.key == "context":
+                model = FileContent.model_validate(payload)
+                state.context = model.content
+
+
+Вопрос: Что возвращает MCPCallResult.to_model_payload при is_error=True и при is_error=False?
+
+Ответ:

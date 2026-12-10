@@ -1,0 +1,3 @@
+[Short-term] state/short_term.json
+[Working] state/working_memory.json
+[Long-term] state/long_term.json

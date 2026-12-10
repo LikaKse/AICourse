@@ -1,0 +1,37 @@
+Контекст:
+[S1]
+source: gemini-task18/storage.py
+section: ObservationStore
+lines: 132-157
+
+                source=row["source"],
+            )
+            for row in rows
+        ]
+
+    def build_report(self, period_start: str, period_end: str) -> Report:
+        start, end = self._period(period_start, period_end)
+        with self._lock, self._conn:
+            aggregate = self._conn.execute(
+                """
+                SELECT
+                    COUNT(*) AS record_count,
+                    AVG(temperature_c) AS temperature_avg,
+                    MIN(temperature_c) AS temperature_min,
+                    MAX(temperature_c) AS temperature_max,
+                    AVG(wind_speed_kmh) AS wind_speed_avg
+                FROM observations
+                WHERE fetched_at >= ? AND fetched_at <= ?
+                """,
+                (start, end),
+            ).fetchone()
+            ids = [
+                row["id"]
+                for row in self._conn.execute(
+                    """
+                    SELECT id FROM observations
+
+
+Вопрос: По какому полю ObservationStore фильтрует периоды в read_observations и build_report и почему?
+
+Ответ:

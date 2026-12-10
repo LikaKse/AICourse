@@ -1,0 +1,21 @@
+Ответ:
+
+Контекст:
+[S1]
+source: gemini-task17/mcp_client.py
+section: MCPCallResult
+lines: 63-78
+
+@dataclass(frozen=True)
+class MCPCallResult:
+    tool: str
+    content: str
+    structured: Any
+    is_error: bool
+
+    def to_model_payload(self) -> dict:
+        if self.is_error:
+            return {"error": self.content or f"MCP-инструмент {self.tool} завершился с ошибкой."}
+        payload: dict[str, Any] = {"source": "mcp", "tool": self.tool}
+        if self.structured is not None:
+            payload["result"]

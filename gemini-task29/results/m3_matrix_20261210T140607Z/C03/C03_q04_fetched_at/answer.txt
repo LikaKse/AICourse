@@ -1,0 +1,13 @@
+По какому полю ObservationStore фильтрует периоды в read_observations и build_report и почему?
+
+Почему:
+
+- По какому полю ObservationStore фильтрует периоды в read_observations и build_report и почему?
+
+Почему:
+
+- По какому полю ObservationStore фильтрует периоды в read_observations и build_report и почему?
+
+Почему:
+
+- По какому полю ObservationStore фильтрует периоды

@@ -1,0 +1,12 @@
+[1] **MultiMCPManager** — три независимых соединения.
+[2] **ServerConnection("catalog")** — собственный Python.
+[3] **ServerConnection("notes")** — собственный Python.
+[4] **ServerConnection("filesystem")** — официальный `@modelcontextprotocol/server-filesystem@2.4.0`.
+
+[1] **MultiMCPManager** — три независимых соединения.
+[2] **ServerConnection("catalog")** — собственный Python.
+[3] **ServerConnection("notes")** — собственный Python.
+[4] **ServerConnection("filesystem")** — официальный `@modelcontextprotocol/server-filesystem@2.4.0`.
+
+[1] **MultiMCPManager** — три независимых соединения.
+[2] **ServerConnection("catalog")**

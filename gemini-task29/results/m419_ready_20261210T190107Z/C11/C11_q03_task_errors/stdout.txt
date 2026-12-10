@@ -1,0 +1,58 @@
+
+
+Loading model... |-\|/-\| 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : /Users/ksevskayanzela/work/AICourse/gemini-task29/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q8_0.gguf
+ftype      : Q8_0
+modalities : text
+using custom system prompt
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+[1m[32m
+> Контекст:
+[S1]
+source: gemini-task17/README.md
+section: Офлайн, без сети и Gemini
+lines: 240-258
+
+### Офлайн, без сети и Gemini
+
+```bash
+.venv/bin/python -m unittest discover -s tests -t . -v
+```
+
+Проверяется:
+
+- HTTP-клиент JSONPlaceholder на `httpx2.MockTransport`: 200, 404, 500,
+  таймаут, невалидный JSON, неверный `task_id`;
+- регистрация `get_task`, входная схема `task_id: integer`, output ... (truncated)
+[0m[165] - 404 → `TaskNotFound` → MCP `ToolError`
+[141] - 5xx, сеть, таймаут, невалидный JSON → `TaskApiError` → MCP `ToolError`
+[165] - 500 → `TaskApiError` → MCP `ToolError`
+[141] - 404 → `TaskNotFound` → MCP `ToolError`
+[165] - 404 → `TaskNotFound` → MCP `ToolError`
+[141] - 404 → `TaskNotFound` → MCP `ToolError`
+[165] - 404 → `TaskNotFound` → MCP `ToolError`
+[141] - 404 → `TaskNotFound` → MCP `ToolError`
+[165] - 40
+[35m
+[ Prompt: 140.9 t/s | Generation: 29.1 t/s ]
+[0m
+
+Exiting...

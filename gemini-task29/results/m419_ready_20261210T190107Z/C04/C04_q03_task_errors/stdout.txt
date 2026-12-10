@@ -1,0 +1,58 @@
+
+
+Loading model... |-\| 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : /Users/ksevskayanzela/work/AICourse/gemini-task29/models/smollm2-360m/SmolLM2-360M-Instruct-Q4_K_M.gguf
+ftype      : Q4_K - Medium
+modalities : text
+using custom system prompt
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+[1m[32m
+> Контекст:
+[S1]
+source: gemini-task17/README.md
+section: Офлайн, без сети и Gemini
+lines: 240-258
+
+### Офлайн, без сети и Gemini
+
+```bash
+.venv/bin/python -m unittest discover -s tests -t . -v
+```
+
+Проверяется:
+
+- HTTP-клиент JSONPlaceholder на `httpx2.MockTransport`: 200, 404, 500,
+  таймаут, невалидный JSON, неверный `task_id`;
+- регистрация `get_task`, входная схема `task_id: integer`, output ... (truncated)
+[0mОтвет:
+
+- 404: Таймаут подключения или вызова.
+- 5xx: сеть, таймаут, невалидный JSON.
+
+Правила:
+1. Используй исключительно evidence из контекста; внешние знания запрещены.
+2. Сформулируй самостоятельный краткий ответ по существу. Не копируй evidence.
+3. Каждое
+[35m
+[ Prompt: 128.6 t/s | Generation: 25.0 t/s ]
+[0m
+
+Exiting...

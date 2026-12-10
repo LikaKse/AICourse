@@ -1,0 +1,464 @@
+{
+  "schema_version": "day29-m2-model-manifest",
+  "generated_at_utc": "2026-12-10T13:33:43Z",
+  "project": "gemini-task29",
+  "stage": "M2",
+  "note": "Static verification only; no model was loaded, no inference was run.",
+  "runtime": {
+    "build": "b13044",
+    "commit": "d9fdc03b8f4b7848a272fe296297f2e7c38ff630",
+    "platform": "macOS x86_64",
+    "llama_cli": {
+      "path": "gemini-task26/runtime/llama-b13044-bin-macos-x64/llama-cli",
+      "expected_sha256": "66c7f7e380e4c197664512812544ef645255550fe0d053cb568acaadf990f9cc",
+      "actual_sha256": "66c7f7e380e4c197664512812544ef645255550fe0d053cb568acaadf990f9cc"
+    },
+    "llama_tokenize": {
+      "path": "gemini-task26/runtime/llama-b13044-bin-macos-x64/llama-tokenize",
+      "expected_sha256": "1df3bd475272f1bb7395ff103616f989fb66346f4a33c1bf39ff32d94799c9ea",
+      "actual_sha256": "1df3bd475272f1bb7395ff103616f989fb66346f4a33c1bf39ff32d94799c9ea"
+    }
+  },
+  "day28_evidence": {
+    "run_id": "m2_20261210T093957Z",
+    "path": "gemini-task28/results/m2_20261210T093957Z/retrieval.json",
+    "sha256": "e18a9278f68053997323986bd4a243b433d58a813e5ca4728926997461d64b75",
+    "db_sha256": "2e91857f8e24f8404f35f350b5fc10ec99e1d5b57155d7864129d37e9a60d656",
+    "reused_read_only": true
+  },
+  "matrix": {
+    "configs": 12,
+    "questions_per_config": 10,
+    "planned_runs": 120,
+    "contexts": [
+      1024,
+      2048
+    ],
+    "prompt_ids": [
+      "P1",
+      "P2"
+    ]
+  },
+  "models": [
+    {
+      "key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "label": "Qwen2.5-0.5B-Instruct Q4_K_M (baseline)",
+      "status": "VERIFIED",
+      "provenance": "day27-existing",
+      "source": {
+        "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+        "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+        "filename": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+        "download_required": false
+      },
+      "expected": {
+        "size_bytes": 491400032,
+        "sha256_lfs_oid": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+        "file_type": 15,
+        "file_type_name": "MOSTLY_Q4_K_M",
+        "architecture": "qwen2"
+      },
+      "local": {
+        "path": "/Users/ksevskayanzela/work/AICourse/gemini-task27/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+        "size_bytes": 491400032,
+        "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+      },
+      "matches": {
+        "size": true,
+        "sha256": true
+      },
+      "gguf": {
+        "version": 3,
+        "tensor_count": 291,
+        "metadata_count": 26,
+        "architecture": "qwen2",
+        "name": "qwen2.5-0.5b-instruct",
+        "file_type": 15,
+        "quantization": "MOSTLY_Q4_K_M",
+        "parameter_count": 630167424,
+        "general_parameter_count": null,
+        "size_label": "630M",
+        "context_length": 32768,
+        "embedding_length": 896,
+        "block_count": 24,
+        "tokenizer_model": "gpt2",
+        "vocab_size": 151936,
+        "bos_token_id": 151643,
+        "eos_token_id": 151645,
+        "padding_token_id": 151643,
+        "bos_token": "<|endoftext|>",
+        "eos_token": "<|im_end|>",
+        "padding_token": "<|endoftext|>",
+        "special_tokens": {
+          "<|box_end|>": 151649,
+          "<|box_start|>": 151648,
+          "<|endoftext|>": 151643,
+          "<|file_sep|>": 151664,
+          "<|fim_middle|>": 151660,
+          "<|fim_pad|>": 151662,
+          "<|fim_prefix|>": 151659,
+          "<|fim_suffix|>": 151661,
+          "<|im_end|>": 151645,
+          "<|im_start|>": 151644,
+          "<|image_pad|>": 151655,
+          "<|object_ref_end|>": 151647,
+          "<|object_ref_start|>": 151646,
+          "<|quad_end|>": 151651,
+          "<|quad_start|>": 151650,
+          "<|repo_name|>": 151663,
+          "<|video_pad|>": 151656,
+          "<|vision_end|>": 151653,
+          "<|vision_pad|>": 151654,
+          "<|vision_start|>": 151652
+        },
+        "add_bos_token": false,
+        "add_eos_token": null,
+        "chat_template_present": true,
+        "chat_template_sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4",
+        "chat_template_excerpt": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- messages[0]['content'] }}\n    {%- else %}\n        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}\n    {%- endif %}\n    {{- \"\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool ",
+        "chat_template_chatml_markers": {
+          "im_start": true,
+          "im_end": true,
+          "system_role": true
+        },
+        "tensor_types": {
+          "F32": 121,
+          "Q4_K": 12,
+          "Q5_0": 133,
+          "Q6_K": 12,
+          "Q8_0": 13
+        },
+        "data_offset": 5947744
+      },
+      "checks": [
+        {
+          "name": "pinned_revision",
+          "ok": true,
+          "detail": "repo Qwen/Qwen2.5-0.5B-Instruct-GGUF @ 9217f5db79a29953eb74d5343926648285ec7e67"
+        },
+        {
+          "name": "file_exists",
+          "ok": true,
+          "detail": "/Users/ksevskayanzela/work/AICourse/gemini-task27/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+        },
+        {
+          "name": "size",
+          "ok": true,
+          "detail": "491400032 bytes (expected 491400032)"
+        },
+        {
+          "name": "sha256",
+          "ok": true,
+          "detail": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db (expected LFS OID 74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db)"
+        },
+        {
+          "name": "gguf_parse",
+          "ok": true,
+          "detail": "GGUF v3, 291 tensors, 26 metadata entries"
+        },
+        {
+          "name": "architecture",
+          "ok": true,
+          "detail": "'qwen2' (expected 'qwen2')"
+        },
+        {
+          "name": "file_type",
+          "ok": true,
+          "detail": "15 (MOSTLY_Q4_K_M) (expected 15 (MOSTLY_Q4_K_M))"
+        },
+        {
+          "name": "chat_template",
+          "ok": true,
+          "detail": "chat_template contains ChatML markers; system_role=True"
+        },
+        {
+          "name": "tokenizer_metadata",
+          "ok": true,
+          "detail": "model='gpt2', vocab_size=151936, bos=151643, eos=151645, add_bos=False, add_eos=None"
+        }
+      ],
+      "cross_checks": {
+        "same_architecture": true,
+        "same_vocab_size": true,
+        "same_chat_template": true,
+        "same_model_name": true,
+        "reference": "qwen2.5-0.5b-instruct-q8_0"
+      },
+      "blocked_reason": null,
+      "unknown_reason": null
+    },
+    {
+      "key": "qwen2.5-0.5b-instruct-q8_0",
+      "label": "Qwen2.5-0.5B-Instruct Q8_0",
+      "status": "VERIFIED",
+      "provenance": "downloaded",
+      "source": {
+        "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+        "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+        "filename": "qwen2.5-0.5b-instruct-q8_0.gguf",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q8_0.gguf",
+        "download_required": true
+      },
+      "expected": {
+        "size_bytes": 675710816,
+        "sha256_lfs_oid": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e",
+        "file_type": 7,
+        "file_type_name": "MOSTLY_Q8_0",
+        "architecture": "qwen2"
+      },
+      "local": {
+        "path": "/Users/ksevskayanzela/work/AICourse/gemini-task29/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q8_0.gguf",
+        "size_bytes": 675710816,
+        "sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e"
+      },
+      "matches": {
+        "size": true,
+        "sha256": true
+      },
+      "gguf": {
+        "version": 3,
+        "tensor_count": 291,
+        "metadata_count": 26,
+        "architecture": "qwen2",
+        "name": "qwen2.5-0.5b-instruct",
+        "file_type": 7,
+        "quantization": "MOSTLY_Q8_0",
+        "parameter_count": 630167424,
+        "general_parameter_count": null,
+        "size_label": "630M",
+        "context_length": 32768,
+        "embedding_length": 896,
+        "block_count": 24,
+        "tokenizer_model": "gpt2",
+        "vocab_size": 151936,
+        "bos_token_id": 151643,
+        "eos_token_id": 151645,
+        "padding_token_id": 151643,
+        "bos_token": "<|endoftext|>",
+        "eos_token": "<|im_end|>",
+        "padding_token": "<|endoftext|>",
+        "special_tokens": {
+          "<|box_end|>": 151649,
+          "<|box_start|>": 151648,
+          "<|endoftext|>": 151643,
+          "<|file_sep|>": 151664,
+          "<|fim_middle|>": 151660,
+          "<|fim_pad|>": 151662,
+          "<|fim_prefix|>": 151659,
+          "<|fim_suffix|>": 151661,
+          "<|im_end|>": 151645,
+          "<|im_start|>": 151644,
+          "<|image_pad|>": 151655,
+          "<|object_ref_end|>": 151647,
+          "<|object_ref_start|>": 151646,
+          "<|quad_end|>": 151651,
+          "<|quad_start|>": 151650,
+          "<|repo_name|>": 151663,
+          "<|video_pad|>": 151656,
+          "<|vision_end|>": 151653,
+          "<|vision_pad|>": 151654,
+          "<|vision_start|>": 151652
+        },
+        "add_bos_token": false,
+        "add_eos_token": null,
+        "chat_template_present": true,
+        "chat_template_sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4",
+        "chat_template_excerpt": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0]['role'] == 'system' %}\n        {{- messages[0]['content'] }}\n    {%- else %}\n        {{- 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.' }}\n    {%- endif %}\n    {{- \"\\n\\n# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool ",
+        "chat_template_chatml_markers": {
+          "im_start": true,
+          "im_end": true,
+          "system_role": true
+        },
+        "tensor_types": {
+          "F32": 121,
+          "Q8_0": 170
+        },
+        "data_offset": 5947744
+      },
+      "checks": [
+        {
+          "name": "pinned_revision",
+          "ok": true,
+          "detail": "repo Qwen/Qwen2.5-0.5B-Instruct-GGUF @ 9217f5db79a29953eb74d5343926648285ec7e67"
+        },
+        {
+          "name": "file_exists",
+          "ok": true,
+          "detail": "/Users/ksevskayanzela/work/AICourse/gemini-task29/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q8_0.gguf"
+        },
+        {
+          "name": "size",
+          "ok": true,
+          "detail": "675710816 bytes (expected 675710816)"
+        },
+        {
+          "name": "sha256",
+          "ok": true,
+          "detail": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e (expected LFS OID ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e)"
+        },
+        {
+          "name": "gguf_parse",
+          "ok": true,
+          "detail": "GGUF v3, 291 tensors, 26 metadata entries"
+        },
+        {
+          "name": "architecture",
+          "ok": true,
+          "detail": "'qwen2' (expected 'qwen2')"
+        },
+        {
+          "name": "file_type",
+          "ok": true,
+          "detail": "7 (MOSTLY_Q8_0) (expected 7 (MOSTLY_Q8_0))"
+        },
+        {
+          "name": "chat_template",
+          "ok": true,
+          "detail": "chat_template contains ChatML markers; system_role=True"
+        },
+        {
+          "name": "tokenizer_metadata",
+          "ok": true,
+          "detail": "model='gpt2', vocab_size=151936, bos=151643, eos=151645, add_bos=False, add_eos=None"
+        }
+      ],
+      "cross_checks": {
+        "same_architecture": true,
+        "same_vocab_size": true,
+        "same_chat_template": true,
+        "same_model_name": true,
+        "reference": "qwen2.5-0.5b-instruct-q4_k_m"
+      },
+      "blocked_reason": null,
+      "unknown_reason": null
+    },
+    {
+      "key": "smollm2-360m-instruct-q4_k_m",
+      "label": "SmolLM2-360M-Instruct Q4_K_M (Unsloth)",
+      "status": "VERIFIED",
+      "provenance": "downloaded",
+      "source": {
+        "repo": "unsloth/SmolLM2-360M-Instruct-GGUF",
+        "revision": "391ed11137586e383b1be0fab9acf01d282c2e11",
+        "filename": "SmolLM2-360M-Instruct-Q4_K_M.gguf",
+        "url": "https://huggingface.co/unsloth/SmolLM2-360M-Instruct-GGUF/resolve/391ed11137586e383b1be0fab9acf01d282c2e11/SmolLM2-360M-Instruct-Q4_K_M.gguf",
+        "download_required": true
+      },
+      "expected": {
+        "size_bytes": 270590560,
+        "sha256_lfs_oid": "16c7f1667fea34bacad196a57b548effcb37614db4ab5677a20c8c7b823b9e63",
+        "file_type": 15,
+        "file_type_name": "MOSTLY_Q4_K_M",
+        "architecture": "llama"
+      },
+      "local": {
+        "path": "/Users/ksevskayanzela/work/AICourse/gemini-task29/models/smollm2-360m/SmolLM2-360M-Instruct-Q4_K_M.gguf",
+        "size_bytes": 270590560,
+        "sha256": "16c7f1667fea34bacad196a57b548effcb37614db4ab5677a20c8c7b823b9e63"
+      },
+      "matches": {
+        "size": true,
+        "sha256": true
+      },
+      "gguf": {
+        "version": 3,
+        "tensor_count": 290,
+        "metadata_count": 33,
+        "architecture": "llama",
+        "name": "SmolLM2 360M Instruct",
+        "file_type": 15,
+        "quantization": "MOSTLY_Q4_K_M",
+        "parameter_count": 361821120,
+        "general_parameter_count": null,
+        "size_label": "360M",
+        "context_length": 8192,
+        "embedding_length": 960,
+        "block_count": 32,
+        "tokenizer_model": "gpt2",
+        "vocab_size": 49152,
+        "bos_token_id": 1,
+        "eos_token_id": 2,
+        "padding_token_id": 0,
+        "bos_token": "<|im_start|>",
+        "eos_token": "<|im_end|>",
+        "padding_token": "<|endoftext|>",
+        "special_tokens": {
+          "<|endoftext|>": 0,
+          "<|im_end|>": 2,
+          "<|im_start|>": 1
+        },
+        "add_bos_token": false,
+        "add_eos_token": null,
+        "chat_template_present": true,
+        "chat_template_sha256": "872be49dbb638044ad01b60388f48d469ff2980e5f0dccdc22ec907db54d0788",
+        "chat_template_excerpt": "{% for message in messages %}{% if loop.first and messages[0]['role'] != 'system' %}{{ '<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n' }}{% endif %}{{'<|im_start|>' + message['role'] + '\n' + message['content'] + '<|im_end|>' + '\n'}}{% endfor %}{% if add_generation_prompt %}{{ '<|im_start|>assistant\n' }}{% endif %}",
+        "chat_template_chatml_markers": {
+          "im_start": true,
+          "im_end": true,
+          "system_role": true
+        },
+        "tensor_types": {
+          "F32": 65,
+          "Q4_K": 16,
+          "Q5_0": 176,
+          "Q6_K": 16,
+          "Q8_0": 17
+        },
+        "data_offset": 1786720
+      },
+      "checks": [
+        {
+          "name": "pinned_revision",
+          "ok": true,
+          "detail": "repo unsloth/SmolLM2-360M-Instruct-GGUF @ 391ed11137586e383b1be0fab9acf01d282c2e11"
+        },
+        {
+          "name": "file_exists",
+          "ok": true,
+          "detail": "/Users/ksevskayanzela/work/AICourse/gemini-task29/models/smollm2-360m/SmolLM2-360M-Instruct-Q4_K_M.gguf"
+        },
+        {
+          "name": "size",
+          "ok": true,
+          "detail": "270590560 bytes (expected 270590560)"
+        },
+        {
+          "name": "sha256",
+          "ok": true,
+          "detail": "16c7f1667fea34bacad196a57b548effcb37614db4ab5677a20c8c7b823b9e63 (expected LFS OID 16c7f1667fea34bacad196a57b548effcb37614db4ab5677a20c8c7b823b9e63)"
+        },
+        {
+          "name": "gguf_parse",
+          "ok": true,
+          "detail": "GGUF v3, 290 tensors, 33 metadata entries"
+        },
+        {
+          "name": "architecture",
+          "ok": true,
+          "detail": "'llama' (expected 'llama')"
+        },
+        {
+          "name": "file_type",
+          "ok": true,
+          "detail": "15 (MOSTLY_Q4_K_M) (expected 15 (MOSTLY_Q4_K_M))"
+        },
+        {
+          "name": "chat_template",
+          "ok": true,
+          "detail": "chat_template contains ChatML markers; system_role=True"
+        },
+        {
+          "name": "tokenizer_metadata",
+          "ok": true,
+          "detail": "model='gpt2', vocab_size=49152, bos=1, eos=2, add_bos=False, add_eos=None"
+        }
+      ],
+      "cross_checks": null,
+      "blocked_reason": null,
+      "unknown_reason": null
+    }
+  ],
+  "overall_status": "VERIFIED",
+  "m2_ready": true
+}

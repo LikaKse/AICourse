@@ -1,0 +1,6 @@
+- четыре строки `run #1..#4`;
+- одинаковый `observed_at` от Open-Meteo;
+- разные `fetched_at` — приложение учитывает каждый запуск;
+- `report #1` с двумя записями;
+- `report #2` с четырьмя записями;
+- `ObservationStore`: 4 строки и последний отчёт `record_count=4`, `observation_ids=[1, 2, 3, 4]`.

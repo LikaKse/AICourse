@@ -1,0 +1,47 @@
+M4.19 PROPOSED COMMAND — DO NOT EXECUTE WITHOUT SEPARATE EXPLICIT APPROVAL
+
+Working directory:
+  /Users/ksevskayanzela/work/AICourse/gemini-task29
+
+Approved plan:
+  results/m4.9_plan_20261210T170825Z/plan.json
+  (absolute: /Users/ksevskayanzela/work/AICourse/gemini-task29/results/m4.9_plan_20261210T170825Z/plan.json)
+Plan SHA-256 (file):
+  a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651
+Plan canonical SHA-256 (matrix.plan_sha256):
+  b5ef957290beab3cc959dd05a2d36bd9eaa57126180c9df11af2b7e35ade544b
+Plan cells: 120 total / 94 planned / 26 context_overflow
+
+Prepared run directory:
+  results/m419_ready_20261210T190107Z
+  (absolute: /Users/ksevskayanzela/work/AICourse/gemini-task29/results/m419_ready_20261210T190107Z)
+Run directory mode: 0700; owner uid 501; no symlinks; binding files only.
+
+Exact command for manual review:
+
+--------------------------------------------------------------------------
+cd /Users/ksevskayanzela/work/AICourse/gemini-task29
+
+PYTHONDONTWRITEBYTECODE=1 python3 -B matrix.py --run --approved \
+  --plan-path results/m4.9_plan_20261210T170825Z/plan.json \
+  --plan-sha256 a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651 \
+  --resume results/m419_ready_20261210T190107Z
+--------------------------------------------------------------------------
+
+Expected execution shape (not run in M4.19):
+  - 94 planned cells attempt generation;
+  - 26 context_overflow cells are already recorded and skipped;
+  - summary should report completed_valid + overflow = 94 + 26 = 120;
+  - the prepared `runs.jsonl` already contains the 26 overflow rows.
+
+Additional confirmation mechanism:
+  - `matrix.py --run` refuses unless `--approved` is present
+    (matrix.py:1816-1817).
+  - `--plan-sha256` is explicit and must equal the manifest SHA.
+  - `config.ALLOW_MODEL_RUNS` remains False; M4.19 did not change it.
+  - Memory Guard `preflight()` runs before the run and before every cell; a
+    FAIL must stop the run, never be bypassed.
+  - The user must separately sign `risk_acceptance.md` and give explicit
+    written approval for this exact command.
+
+DO NOT EXECUTE IN M4.19.

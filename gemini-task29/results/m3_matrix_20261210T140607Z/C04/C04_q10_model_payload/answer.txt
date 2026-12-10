@@ -1,0 +1,24 @@
+Ответ:
+
+@dataclass(frozen=True)
+class MCPCallResult:
+    tool: str
+    content: str
+    structured: Any
+    is_error: bool
+
+    def to_model_payload(self) -> dict:
+        if self.is_error:
+            return {"error": self.content or f"MCP-инструмент {self.tool} завершился с ошибкой."}
+        payload: dict[str, Any] = {"source": "mcp", "tool": self.tool}
+        if self.structured is not None:
+            payload["result"] = self.structured
+        elif self.content:
+            payload["result"] = self.content
+        return payload
+
+@dataclass(frozen=True)
+class MCPCallResult:
+    tool: str
+    content: str
+    structured

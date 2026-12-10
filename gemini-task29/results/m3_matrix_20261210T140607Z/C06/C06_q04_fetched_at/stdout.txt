@@ -1,0 +1,53 @@
+
+
+Loading model... |-\|/-\|/-\ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : /Users/ksevskayanzela/work/AICourse/gemini-task27/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q4_k_m.gguf
+ftype      : Q4_K - Medium
+modalities : text
+using custom system prompt
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+[1m[32m
+> Контекст:
+[S1]
+source: gemini-task18/storage.py
+section: ObservationStore
+lines: 132-157
+
+                source=row["source"],
+            )
+            for row in rows
+        ]
+
+    def build_report(self, period_start: str, period_end: str) -> Report:
+        start, end = self._period(period_start, period_end)
+        with self._lock, self._conn:
+            aggregate = self._conn.execute(
+                """
+                SELECT
+                    COUNT(*) AS record_count,
+        ... (truncated)
+[0mObservationStore фильтрует периоды в read_observations и build_report с помощью WHERE fetched_at >= ? AND fetched_at <= ?.
+Это условие позволяет выбрать только записи, которые были добавлены после определенного времени, и не были удалены до этого.
+[35m
+[ Prompt: 113.0 t/s | Generation: 26.6 t/s ]
+[0m
+
+Exiting...

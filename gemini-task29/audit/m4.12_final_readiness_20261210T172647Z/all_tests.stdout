@@ -1,0 +1,97 @@
+configs=12 planned_runs=120
+C01 smollm2-360m-instruct-q4_k_m ctx=1024 P1
+C02 smollm2-360m-instruct-q4_k_m ctx=1024 P2
+C03 smollm2-360m-instruct-q4_k_m ctx=2048 P1
+C04 smollm2-360m-instruct-q4_k_m ctx=2048 P2
+C05 qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1
+C06 qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P2
+C07 qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P1
+C08 qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P2
+C09 qwen2.5-0.5b-instruct-q8_0 ctx=1024 P1
+C10 qwen2.5-0.5b-instruct-q8_0 ctx=1024 P2
+C11 qwen2.5-0.5b-instruct-q8_0 ctx=2048 P1
+C12 qwen2.5-0.5b-instruct-q8_0 ctx=2048 P2
+{
+  "ok": false,
+  "checks": [],
+  "violations": [
+    "observability"
+  ]
+}
+{
+  "ok": true,
+  "checks": [],
+  "violations": []
+}
+[matrix] completed_valid=0 overflow=26 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpk_jz5ypj/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=0 overflow=0 stopped={'stage': 'failed', 'run_id': 'C01_q01', 'reason': 'failed', 'termination': {}}
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpv5mnwzuh/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpq2g4ns8m/run
+[matrix] completed_valid=0 overflow=0 stopped={'stage': 'preflight', 'run_id': 'C01_q01', 'config_id': 'C01', 'violations': ['swap_free'], 'checks': []}
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp9xkpkddz/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped={'stage': 'preflight', 'run_id': 'C01_q02', 'config_id': 'C01', 'violations': ['available_mib'], 'checks': []}
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpe2a00e9t/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmps0fu74tk/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpbkldschy/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp4d7nu6pp/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp2ualebkw/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpi7nv3mjj/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmps9amm7ui/run
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmps9amm7ui/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpdfv5vwf6/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpdgdv38oe/run
+[matrix] completed_valid=0 overflow=1 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpapa8x7g1/run
+[matrix] completed_valid=0 overflow=0 stopped={'stage': 'external_signal', 'signal': 'SIGTERM', 'run_id': 'C01_q01'}
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp860fik55/run
+[matrix] C01_q02 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=2 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp11k0vzxz/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpo0zjxawj/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=1 overflow=0 stopped=None
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp91oii5vz/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=0 overflow=0 stopped={'stage': 'data_integrity_error', 'run_id': 'C01_q01', 'reason': 'data_integrity_error', 'termination': {'status': 'terminated'}}
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpij8hpvxq/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=0 overflow=0 stopped={'stage': 'failed', 'run_id': 'C01_q01', 'reason': 'nonzero_exit', 'termination': {}}
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpydn2g_9a/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=0 overflow=0 stopped={'stage': 'guard_interrupted', 'run_id': 'C01_q01', 'reason': 'pressure', 'termination': {'status': 'terminated'}}
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmp48seqrtu/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=0 overflow=0 stopped={'stage': 'failed', 'run_id': 'C01_q01', 'reason': 'termination_failed', 'termination': {'status': 'termination_failed'}}
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpv3y9g_qf/run
+[matrix] C01_q01 model ctx=1024 P1 top1 prompt_tokens_plan=10
+[matrix] completed_valid=0 overflow=0 stopped={'stage': 'timeout', 'run_id': 'C01_q01', 'reason': 'timeout', 'termination': {'status': 'terminated'}}
+[matrix] wrote /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpmpaxd_hy/run
+S1 smollm2-360m-instruct-q4_k_m ctx=1024 P1 q01_mcp_servers
+S2 qwen2.5-0.5b-instruct-q4_k_m ctx=1024 P1 q01_mcp_servers
+S3 qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P2 q01_mcp_servers
+S4 qwen2.5-0.5b-instruct-q8_0 ctx=1024 P1 q01_mcp_servers
+S5 qwen2.5-0.5b-instruct-q4_k_m ctx=2048 P1 q01_mcp_servers

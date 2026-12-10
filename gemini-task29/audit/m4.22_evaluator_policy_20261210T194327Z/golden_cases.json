@@ -1,0 +1,1039 @@
+{
+  "schema_version": "day29-eval-policy-v2-draft",
+  "status": "draft_not_implemented",
+  "not_implemented": true,
+  "source_run": "results/m419_ready_20261210T190107Z",
+  "cases": [
+    {
+      "case_id": "C06_q06_profile_b",
+      "run_id": "C06_q06_profile_b",
+      "source": "results/m419_ready_20261210T190107Z/C06/C06_q06_profile_b",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P2",
+      "question_id": "q06_profile_b",
+      "current": {
+        "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+        "prompt_id": "P2",
+        "question_id": "q06_profile_b",
+        "factual": true,
+        "usable": true,
+        "complete": true,
+        "truncated": false,
+        "citation_fail": false,
+        "copy": false,
+        "copy_coverage": 0.3544,
+        "copy_longest_chars": 84,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [],
+        "missing_additional": [],
+        "reasons": []
+      },
+      "human": {
+        "verdict": "non_answer_echo",
+        "usable": false,
+        "note": "evidence header + excerpt + question; no independent answer"
+      },
+      "expected_v2": {
+        "answer_class": "boilerplate_echo",
+        "standalone": false,
+        "factual_match": true,
+        "factual_correctness": false,
+        "copy_status": "none",
+        "copy_coverage": 0.3544,
+        "citation_format": "canonical_s",
+        "citation_labels_valid": true,
+        "citation_support": "unverifiable",
+        "truncated": false,
+        "abstention": "none",
+        "strict_usable": false,
+        "tolerant_candidate": false,
+        "quality_complete": false,
+        "decision": "not_usable",
+        "reasons": [
+          "evidence_header_echo",
+          "question_echo",
+          "no_standalone_answer"
+        ]
+      }
+    },
+    {
+      "case_id": "C06_q02_tool_routing",
+      "run_id": "C06_q02_tool_routing",
+      "source": "results/m419_ready_20261210T190107Z/C06/C06_q02_tool_routing",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P2",
+      "question_id": "q02_tool_routing",
+      "current": {
+        "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+        "prompt_id": "P2",
+        "question_id": "q02_tool_routing",
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": false,
+        "copy": false,
+        "copy_coverage": 0.4893,
+        "copy_longest_chars": 89,
+        "citation_only": true,
+        "abstained": false,
+        "missing_required": [
+          "route",
+          "no_parse"
+        ],
+        "missing_additional": [
+          "exact_table"
+        ],
+        "reasons": [
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_only_or_fragment"
+        ]
+      },
+      "human": {
+        "verdict": "incorrect_echo",
+        "usable": false,
+        "note": "wrong __search__search examples; empty answer; invalid [С5]"
+      },
+      "expected_v2": {
+        "answer_class": "citation_only_fragment",
+        "standalone": false,
+        "factual_match": false,
+        "factual_correctness": false,
+        "copy_status": "near_verbatim",
+        "copy_coverage": 0.4893,
+        "citation_format": "mixed",
+        "citation_labels_valid": false,
+        "citation_support": "unverifiable",
+        "truncated": false,
+        "abstention": "none",
+        "strict_usable": false,
+        "tolerant_candidate": false,
+        "quality_complete": false,
+        "decision": "not_usable",
+        "reasons": [
+          "near_verbatim",
+          "evidence_header_echo",
+          "invalid_citation_label",
+          "missing_route",
+          "missing_no_parse",
+          "citation_only_fragment"
+        ]
+      }
+    },
+    {
+      "case_id": "C06_q05_memory_layers",
+      "run_id": "C06_q05_memory_layers",
+      "source": "results/m419_ready_20261210T190107Z/C06/C06_q05_memory_layers",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P2",
+      "question_id": "q05_memory_layers",
+      "current": {
+        "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+        "prompt_id": "P2",
+        "question_id": "q05_memory_layers",
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": false,
+        "copy": false,
+        "copy_coverage": 0.4903,
+        "copy_longest_chars": 28,
+        "citation_only": true,
+        "abstained": false,
+        "missing_required": [
+          "short",
+          "working",
+          "long",
+          "profile"
+        ],
+        "missing_additional": [
+          "working_details",
+          "long_decisions",
+          "profile_not_layer"
+        ],
+        "reasons": [
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_only_or_fragment"
+        ]
+      },
+      "human": {
+        "verdict": "incorrect",
+        "usable": false,
+        "note": "storage paths instead of layer contents"
+      },
+      "expected_v2": {
+        "answer_class": "partial_answer",
+        "standalone": true,
+        "factual_match": false,
+        "factual_correctness": false,
+        "copy_status": "near_verbatim",
+        "copy_coverage": 0.4903,
+        "citation_format": "canonical_s",
+        "citation_labels_valid": true,
+        "citation_support": "unverifiable",
+        "truncated": false,
+        "abstention": "none",
+        "strict_usable": false,
+        "tolerant_candidate": false,
+        "quality_complete": false,
+        "decision": "not_usable",
+        "reasons": [
+          "near_verbatim",
+          "required_facts_missing",
+          "wrong_granularity"
+        ]
+      }
+    },
+    {
+      "case_id": "C10_q05_memory_layers",
+      "run_id": "C10_q05_memory_layers",
+      "source": "results/m419_ready_20261210T190107Z/C10/C10_q05_memory_layers",
+      "model_key": "qwen2.5-0.5b-instruct-q8_0",
+      "prompt_id": "P2",
+      "question_id": "q05_memory_layers",
+      "current": {
+        "model_key": "qwen2.5-0.5b-instruct-q8_0",
+        "prompt_id": "P2",
+        "question_id": "q05_memory_layers",
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": false,
+        "copy": false,
+        "copy_coverage": 0.478,
+        "copy_longest_chars": 28,
+        "citation_only": true,
+        "abstained": false,
+        "missing_required": [
+          "short",
+          "working",
+          "long",
+          "profile"
+        ],
+        "missing_additional": [
+          "working_details",
+          "long_decisions",
+          "profile_not_layer"
+        ],
+        "reasons": [
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_only_or_fragment"
+        ]
+      },
+      "human": {
+        "verdict": "incorrect",
+        "usable": false,
+        "note": "storage paths instead of layer contents"
+      },
+      "expected_v2": {
+        "answer_class": "partial_answer",
+        "standalone": true,
+        "factual_match": false,
+        "factual_correctness": false,
+        "copy_status": "near_verbatim",
+        "copy_coverage": 0.478,
+        "citation_format": "canonical_s",
+        "citation_labels_valid": true,
+        "citation_support": "unverifiable",
+        "truncated": false,
+        "abstention": "none",
+        "strict_usable": false,
+        "tolerant_candidate": false,
+        "quality_complete": false,
+        "decision": "not_usable",
+        "reasons": [
+          "near_verbatim",
+          "required_facts_missing",
+          "wrong_granularity"
+        ]
+      }
+    },
+    {
+      "case_id": "C06_q09_demo_observations",
+      "run_id": "C06_q09_demo_observations",
+      "source": "results/m419_ready_20261210T190107Z/C06/C06_q09_demo_observations",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P2",
+      "question_id": "q09_demo_observations",
+      "current": {
+        "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+        "prompt_id": "P2",
+        "question_id": "q09_demo_observations",
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": true,
+        "copy_coverage": 1.0,
+        "copy_longest_chars": 297,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [],
+        "missing_additional": [
+          "same_observed"
+        ],
+        "reasons": [
+          "evidence_copy_suspected",
+          "additional_facts_missing",
+          "citation_missing"
+        ]
+      },
+      "human": {
+        "verdict": "correct_but_verbatim",
+        "usable": false,
+        "note": "verbatim evidence bullet list"
+      },
+      "expected_v2": {
+        "answer_class": "verbatim_evidence",
+        "standalone": false,
+        "factual_match": true,
+        "factual_correctness": false,
+        "copy_status": "verbatim_copy",
+        "copy_coverage": 1.0,
+        "citation_format": "none",
+        "citation_labels_valid": false,
+        "citation_support": "none",
+        "truncated": false,
+        "abstention": "none",
+        "strict_usable": false,
+        "tolerant_candidate": false,
+        "quality_complete": false,
+        "decision": "not_usable",
+        "reasons": [
+          "verbatim_copy",
+          "no_citation",
+          "additional_facts_missing"
+        ]
+      }
+    },
+    {
+      "case_id": "C12_q03_task_errors",
+      "run_id": "C12_q03_task_errors",
+      "source": "results/m419_ready_20261210T190107Z/C12/C12_q03_task_errors",
+      "model_key": "qwen2.5-0.5b-instruct-q8_0",
+      "prompt_id": "P2",
+      "question_id": "q03_task_errors",
+      "current": {
+        "model_key": "qwen2.5-0.5b-instruct-q8_0",
+        "prompt_id": "P2",
+        "question_id": "q03_task_errors",
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": true,
+        "copy_coverage": 1.0,
+        "copy_longest_chars": 109,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [],
+        "missing_additional": [],
+        "reasons": [
+          "evidence_copy_suspected",
+          "citation_missing"
+        ]
+      },
+      "human": {
+        "verdict": "correct_but_verbatim",
+        "usable": false,
+        "note": "two-line verbatim evidence"
+      },
+      "expected_v2": {
+        "answer_class": "verbatim_evidence",
+        "standalone": false,
+        "factual_match": true,
+        "factual_correctness": false,
+        "copy_status": "verbatim_copy",
+        "copy_coverage": 1.0,
+        "citation_format": "none",
+        "citation_labels_valid": false,
+        "citation_support": "none",
+        "truncated": false,
+        "abstention": "none",
+        "strict_usable": false,
+        "tolerant_candidate": false,
+        "quality_complete": false,
+        "decision": "not_usable",
+        "reasons": [
+          "verbatim_copy",
+          "no_citation"
+        ]
+      }
+    },
+    {
+      "case_id": "C11_q01_mcp_servers",
+      "run_id": "C11_q01_mcp_servers",
+      "source": "results/m419_ready_20261210T190107Z/C11/C11_q01_mcp_servers",
+      "model_key": "qwen2.5-0.5b-instruct-q8_0",
+      "prompt_id": "P1",
+      "question_id": "q01_mcp_servers",
+      "current": {
+        "model_key": "qwen2.5-0.5b-instruct-q8_0",
+        "prompt_id": "P1",
+        "question_id": "q01_mcp_servers",
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": false,
+        "copy_coverage": 0.2823,
+        "copy_longest_chars": 60,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [],
+        "missing_additional": [],
+        "reasons": [
+          "citation_missing"
+        ]
+      },
+      "human": {
+        "verdict": "mostly_correct_but_citation_format",
+        "usable": false,
+        "note": "numeric citations; read_text_file placement needs review"
+      },
+      "expected_v2": {
+        "answer_class": "standalone_answer",
+        "standalone": true,
+        "factual_match": true,
+        "factual_correctness": true,
+        "copy_status": "none",
+        "copy_coverage": 0.2823,
+        "citation_format": "numeric",
+        "citation_labels_valid": true,
+        "citation_support": "unverifiable",
+        "truncated": false,
+        "abstention": "none",
+        "strict_usable": false,
+        "tolerant_candidate": true,
+        "quality_complete": true,
+        "decision": "manual_review",
+        "reasons": [
+          "citation_format_numeric",
+          "strict_mode_reject",
+          "placement_check_required"
+        ]
+      }
+    },
+    {
+      "case_id": "C08_q03_task_errors",
+      "run_id": "C08_q03_task_errors",
+      "source": "results/m419_ready_20261210T190107Z/C08/C08_q03_task_errors",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P2",
+      "question_id": "q03_task_errors",
+      "current": {
+        "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+        "prompt_id": "P2",
+        "question_id": "q03_task_errors",
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": false,
+        "copy_coverage": 0.0,
+        "copy_longest_chars": 0,
+        "citation_only": false,
+        "abstained": true,
+        "missing_required": [
+          "404",
+          "5xx",
+          "network"
+        ],
+        "missing_additional": [
+          "invalid_json",
+          "timeout"
+        ],
+        "reasons": [
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_missing",
+          "unexpected_abstention"
+        ]
+      },
+      "human": {
+        "verdict": "incorrect_abstention",
+        "usable": false,
+        "note": "evidence supports facts; model refuses"
+      },
+      "expected_v2": {
+        "answer_class": "ungrounded_abstention",
+        "standalone": false,
+        "factual_match": false,
+        "factual_correctness": false,
+        "copy_status": "none",
+        "copy_coverage": 0.0,
+        "citation_format": "none",
+        "citation_labels_valid": false,
+        "citation_support": "none",
+        "truncated": false,
+        "abstention": "ungrounded",
+        "strict_usable": false,
+        "tolerant_candidate": false,
+        "quality_complete": false,
+        "decision": "not_usable",
+        "reasons": [
+          "ungrounded_abstention",
+          "required_facts_missing",
+          "no_citation"
+        ]
+      }
+    },
+    {
+      "case_id": "C05_q01_mcp_servers",
+      "run_id": "C05_q01_mcp_servers",
+      "source": "results/m419_ready_20261210T190107Z/C05/C05_q01_mcp_servers",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q01_mcp_servers",
+      "current": {
+        "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+        "prompt_id": "P1",
+        "question_id": "q01_mcp_servers",
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": false,
+        "copy_coverage": 0.3215,
+        "copy_longest_chars": 60,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [],
+        "missing_additional": [
+          "read_text_file"
+        ],
+        "reasons": [
+          "additional_facts_missing",
+          "citation_missing"
+        ]
+      },
+      "human": {
+        "verdict": "mostly_correct_incomplete",
+        "usable": false,
+        "note": "numeric citations; read_text_file absent"
+      },
+      "expected_v2": {
+        "answer_class": "standalone_answer",
+        "standalone": true,
+        "factual_match": true,
+        "factual_correctness": true,
+        "copy_status": "none",
+        "copy_coverage": 0.3215,
+        "citation_format": "numeric",
+        "citation_labels_valid": true,
+        "citation_support": "unverifiable",
+        "truncated": false,
+        "abstention": "none",
+        "strict_usable": false,
+        "tolerant_candidate": true,
+        "quality_complete": false,
+        "decision": "manual_review",
+        "reasons": [
+          "citation_format_numeric",
+          "additional_facts_missing",
+          "strict_mode_reject"
+        ]
+      }
+    },
+    {
+      "case_id": "C09_q01_mcp_servers",
+      "run_id": "C09_q01_mcp_servers",
+      "source": "results/m419_ready_20261210T190107Z/C09/C09_q01_mcp_servers",
+      "model_key": "qwen2.5-0.5b-instruct-q8_0",
+      "prompt_id": "P1",
+      "question_id": "q01_mcp_servers",
+      "current": {
+        "model_key": "qwen2.5-0.5b-instruct-q8_0",
+        "prompt_id": "P1",
+        "question_id": "q01_mcp_servers",
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": false,
+        "copy_coverage": 0.3215,
+        "copy_longest_chars": 60,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [],
+        "missing_additional": [
+          "read_text_file"
+        ],
+        "reasons": [
+          "additional_facts_missing",
+          "citation_missing"
+        ]
+      },
+      "human": {
+        "verdict": "mostly_correct_incomplete",
+        "usable": false,
+        "note": "numeric citations; read_text_file absent"
+      },
+      "expected_v2": {
+        "answer_class": "standalone_answer",
+        "standalone": true,
+        "factual_match": true,
+        "factual_correctness": true,
+        "copy_status": "none",
+        "copy_coverage": 0.3215,
+        "citation_format": "numeric",
+        "citation_labels_valid": true,
+        "citation_support": "unverifiable",
+        "truncated": false,
+        "abstention": "none",
+        "strict_usable": false,
+        "tolerant_candidate": true,
+        "quality_complete": false,
+        "decision": "manual_review",
+        "reasons": [
+          "citation_format_numeric",
+          "additional_facts_missing",
+          "strict_mode_reject"
+        ]
+      }
+    },
+    {
+      "case_id": "C05_q02_tool_routing",
+      "run_id": "C05_q02_tool_routing",
+      "source": "results/m419_ready_20261210T190107Z/C05/C05_q02_tool_routing",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q02_tool_routing",
+      "current": {
+        "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+        "prompt_id": "P1",
+        "question_id": "q02_tool_routing",
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": true,
+        "citation_fail": false,
+        "copy": true,
+        "copy_coverage": 0.9015,
+        "copy_longest_chars": 498,
+        "citation_only": true,
+        "abstained": false,
+        "missing_required": [
+          "no_parse"
+        ],
+        "missing_additional": [
+          "exact_table"
+        ],
+        "reasons": [
+          "evidence_copy_suspected",
+          "truncated",
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_only_or_fragment"
+        ]
+      },
+      "human": {
+        "verdict": "truncated_evidence_echo",
+        "usable": false,
+        "note": "missing no_parse; truncated"
+      },
+      "expected_v2": {
+        "answer_class": "verbatim_evidence",
+        "standalone": false,
+        "factual_match": false,
+        "factual_correctness": false,
+        "copy_status": "verbatim_copy",
+        "copy_coverage": 0.9015,
+        "citation_format": "canonical_s",
+        "citation_labels_valid": true,
+        "citation_support": "unverifiable",
+        "truncated": true,
+        "abstention": "none",
+        "strict_usable": false,
+        "tolerant_candidate": false,
+        "quality_complete": false,
+        "decision": "not_usable",
+        "reasons": [
+          "verbatim_copy",
+          "truncated",
+          "missing_no_parse",
+          "citation_only_fragment"
+        ]
+      }
+    },
+    {
+      "case_id": "C07_q04_fetched_at",
+      "run_id": "C07_q04_fetched_at",
+      "source": "results/m419_ready_20261210T190107Z/C07/C07_q04_fetched_at",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q04_fetched_at",
+      "current": {
+        "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+        "prompt_id": "P1",
+        "question_id": "q04_fetched_at",
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": false,
+        "copy_coverage": 0.2367,
+        "copy_longest_chars": 40,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [
+          "observed"
+        ],
+        "missing_additional": [
+          "original_api_time"
+        ],
+        "reasons": [
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_missing"
+        ]
+      },
+      "human": {
+        "verdict": "partial_incorrect",
+        "usable": false,
+        "note": "fetched_at present; observed_at/reason missing"
+      },
+      "expected_v2": {
+        "answer_class": "partial_answer",
+        "standalone": true,
+        "factual_match": false,
+        "factual_correctness": false,
+        "copy_status": "none",
+        "copy_coverage": 0.2367,
+        "citation_format": "none",
+        "citation_labels_valid": false,
+        "citation_support": "none",
+        "truncated": false,
+        "abstention": "none",
+        "strict_usable": false,
+        "tolerant_candidate": false,
+        "quality_complete": false,
+        "decision": "partial",
+        "reasons": [
+          "required_facts_missing",
+          "observed_at_missing",
+          "reason_missing"
+        ]
+      }
+    },
+    {
+      "case_id": "C05_q05_memory_layers",
+      "run_id": "C05_q05_memory_layers",
+      "source": "results/m419_ready_20261210T190107Z/C05/C05_q05_memory_layers",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q05_memory_layers",
+      "current": {
+        "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+        "prompt_id": "P1",
+        "question_id": "q05_memory_layers",
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": false,
+        "copy": false,
+        "copy_coverage": 0.442,
+        "copy_longest_chars": 30,
+        "citation_only": true,
+        "abstained": false,
+        "missing_required": [
+          "short",
+          "working",
+          "long",
+          "profile"
+        ],
+        "missing_additional": [
+          "working_details",
+          "long_decisions",
+          "profile_not_layer"
+        ],
+        "reasons": [
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_only_or_fragment"
+        ]
+      },
+      "human": {
+        "verdict": "incorrect",
+        "usable": false,
+        "note": "storage paths instead of contents"
+      },
+      "expected_v2": {
+        "answer_class": "partial_answer",
+        "standalone": true,
+        "factual_match": false,
+        "factual_correctness": false,
+        "copy_status": "none",
+        "copy_coverage": 0.442,
+        "citation_format": "canonical_s",
+        "citation_labels_valid": true,
+        "citation_support": "unverifiable",
+        "truncated": false,
+        "abstention": "none",
+        "strict_usable": false,
+        "tolerant_candidate": false,
+        "quality_complete": false,
+        "decision": "not_usable",
+        "reasons": [
+          "required_facts_missing",
+          "wrong_granularity"
+        ]
+      }
+    },
+    {
+      "case_id": "C03_q08_content_text",
+      "run_id": "C03_q08_content_text",
+      "source": "results/m419_ready_20261210T190107Z/C03/C03_q08_content_text",
+      "model_key": "smollm2-360m-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q08_content_text",
+      "current": {
+        "model_key": "smollm2-360m-instruct-q4_k_m",
+        "prompt_id": "P1",
+        "question_id": "q08_content_text",
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": true,
+        "citation_fail": true,
+        "copy": false,
+        "copy_coverage": 0.0,
+        "copy_longest_chars": 0,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [
+          "text",
+          "json",
+          "str",
+          "join",
+          "empty"
+        ],
+        "missing_additional": [
+          "block_type",
+          "block_text"
+        ],
+        "reasons": [
+          "truncated",
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_missing"
+        ]
+      },
+      "human": {
+        "verdict": "degenerate_repetition",
+        "usable": false,
+        "note": "repeats question to 192 tokens"
+      },
+      "expected_v2": {
+        "answer_class": "non_answer",
+        "standalone": false,
+        "factual_match": false,
+        "factual_correctness": false,
+        "copy_status": "none",
+        "copy_coverage": 0.0,
+        "citation_format": "none",
+        "citation_labels_valid": false,
+        "citation_support": "none",
+        "truncated": true,
+        "abstention": "none",
+        "strict_usable": false,
+        "tolerant_candidate": false,
+        "quality_complete": false,
+        "decision": "not_usable",
+        "reasons": [
+          "truncated",
+          "question_echo",
+          "required_facts_missing"
+        ]
+      }
+    },
+    {
+      "case_id": "C01_q07_intent",
+      "run_id": "C01_q07_intent",
+      "source": "results/m419_ready_20261210T190107Z/C01/C01_q07_intent",
+      "model_key": "smollm2-360m-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q07_intent",
+      "current": {
+        "model_key": "smollm2-360m-instruct-q4_k_m",
+        "prompt_id": "P1",
+        "question_id": "q07_intent",
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": true,
+        "copy_coverage": 0.713,
+        "copy_longest_chars": 77,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [],
+        "missing_additional": [],
+        "reasons": [
+          "evidence_copy_suspected",
+          "citation_missing"
+        ]
+      },
+      "human": {
+        "verdict": "correct_code_echo",
+        "usable": false,
+        "note": "correct fields but code/question echo; no citation"
+      },
+      "expected_v2": {
+        "answer_class": "verbatim_evidence",
+        "standalone": false,
+        "factual_match": true,
+        "factual_correctness": false,
+        "copy_status": "verbatim_copy",
+        "copy_coverage": 0.713,
+        "citation_format": "none",
+        "citation_labels_valid": false,
+        "citation_support": "none",
+        "truncated": false,
+        "abstention": "none",
+        "strict_usable": false,
+        "tolerant_candidate": false,
+        "quality_complete": false,
+        "decision": "not_usable",
+        "reasons": [
+          "verbatim_copy",
+          "no_citation",
+          "question_echo"
+        ]
+      }
+    },
+    {
+      "case_id": "C01_q08_content_text",
+      "run_id": "C01_q08_content_text",
+      "source": "results/m419_ready_20261210T190107Z/C01/C01_q08_content_text",
+      "model_key": "smollm2-360m-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q08_content_text",
+      "current": {
+        "model_key": "smollm2-360m-instruct-q4_k_m",
+        "prompt_id": "P1",
+        "question_id": "q08_content_text",
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": true,
+        "citation_fail": false,
+        "copy": true,
+        "copy_coverage": 0.8311,
+        "copy_longest_chars": 383,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [],
+        "missing_additional": [
+          "block_type"
+        ],
+        "reasons": [
+          "evidence_copy_suspected",
+          "truncated",
+          "additional_facts_missing"
+        ]
+      },
+      "human": {
+        "verdict": "correct_code_copy",
+        "usable": false,
+        "note": "verbatim code; truncated"
+      },
+      "expected_v2": {
+        "answer_class": "verbatim_evidence",
+        "standalone": false,
+        "factual_match": true,
+        "factual_correctness": false,
+        "copy_status": "verbatim_copy",
+        "copy_coverage": 0.8311,
+        "citation_format": "canonical_s",
+        "citation_labels_valid": true,
+        "citation_support": "unverifiable",
+        "truncated": true,
+        "abstention": "none",
+        "strict_usable": false,
+        "tolerant_candidate": false,
+        "quality_complete": false,
+        "decision": "not_usable",
+        "reasons": [
+          "verbatim_copy",
+          "truncated",
+          "code_only"
+        ]
+      }
+    },
+    {
+      "case_id": "C10_q08_content_text",
+      "run_id": "C10_q08_content_text",
+      "source": "results/m419_ready_20261210T190107Z/C10/C10_q08_content_text",
+      "model_key": "qwen2.5-0.5b-instruct-q8_0",
+      "prompt_id": "P2",
+      "question_id": "q08_content_text",
+      "current": {
+        "model_key": "qwen2.5-0.5b-instruct-q8_0",
+        "prompt_id": "P2",
+        "question_id": "q08_content_text",
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": true,
+        "copy_coverage": 0.9665,
+        "copy_longest_chars": 383,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [],
+        "missing_additional": [
+          "block_type"
+        ],
+        "reasons": [
+          "evidence_copy_suspected",
+          "additional_facts_missing",
+          "citation_missing"
+        ]
+      },
+      "human": {
+        "verdict": "correct_code_copy",
+        "usable": false,
+        "note": "verbatim code block; no citation"
+      },
+      "expected_v2": {
+        "answer_class": "verbatim_evidence",
+        "standalone": false,
+        "factual_match": true,
+        "factual_correctness": false,
+        "copy_status": "verbatim_copy",
+        "copy_coverage": 0.9665,
+        "citation_format": "none",
+        "citation_labels_valid": false,
+        "citation_support": "none",
+        "truncated": false,
+        "abstention": "none",
+        "strict_usable": false,
+        "tolerant_candidate": false,
+        "quality_complete": false,
+        "decision": "not_usable",
+        "reasons": [
+          "verbatim_copy",
+          "no_citation",
+          "code_only"
+        ]
+      }
+    }
+  ]
+}

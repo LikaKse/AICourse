@@ -1,0 +1,26 @@
+.[day29-m2] REFUSED: model execution is disabled in M2. M2 is preparation only; M3 smoke tests require separate approval.
+[day29-m2] REFUSED: model execution is disabled in M2. M2 is preparation only; M3 smoke tests require separate approval.
+[day29-m2] REFUSED: model execution is disabled in M2. M2 is preparation only; M3 smoke tests require separate approval.
+.......................................refused invalid plan: plan_version must be 'day29-m4.9'
+.....REFUSED: --plan-out points at a historical artifact
+.REFUSED: --plan requires explicit --plan-out
+.REFUSED: --refresh cannot use a historical plan as input
+.REFUSED: --refresh requires explicit --plan-out
+.REFUSED: --run requires explicit --plan-path
+..REFUSED: --run requires explicit --plan-path
+..REFUSED: explicit --plan-sha256 conflicts with manifest plan_sha256
+........resume refused: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpux2wqz0r/run/runs.jsonl:1: invalid JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+.resume refused: invalid run_meta.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+.resume refused: missing plan binding in /Users/ksevskayanzela/work/AICourse/gemini-task29/tmptwpswety/run
+.resume refused: run_meta plan file hash mismatch
+.resume refused: source plan hash mismatch
+..resume refused: plan hash mismatch
+.resume refused: data_integrity_error for C01_q01: prompt_sha256 mismatch
+.refused: could not lock run directory: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpwwxhbs8r/run
+.resume refused: run directory is locked: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpcdyr9b_9/run
+.................................................................................................................................................................REFUSED: real model execution requires explicit --approved
+............................
+----------------------------------------------------------------------
+Ran 259 tests in 4.635s
+
+OK

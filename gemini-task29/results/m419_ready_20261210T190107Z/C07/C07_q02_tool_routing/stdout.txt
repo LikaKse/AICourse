@@ -1,0 +1,88 @@
+
+
+Loading model... |-\|/-\|/ 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : /Users/ksevskayanzela/work/AICourse/gemini-task27/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q4_k_m.gguf
+ftype      : Q4_K - Medium
+modalities : text
+using custom system prompt
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+[1m[32m
+> Контекст:
+[S1]
+source: gemini-task20/README.md
+section: Публичные имена и маршрутизация
+lines: 42-71
+
+## Публичные имена и маршрутизация
+
+Формат:
+
+```text
+<server_alias>__<original_tool_name>
+```
+
+Пример:
+
+```text
+catalog__search
+catalog__get_item
+notes__search
+notes__get_note
+notes__summarize
+filesystem__read_text_file
+```
+
+`catalog__search` и `notes__search` имеют одинаковое оригинальное и� ... (truncated)
+[0m[S1]
+source: gemini-task20/README.md
+section: Публичные имена и маршрутизация
+
+[S2]
+source: gemini-task20/README.md
+section: State-machine FlowAgent
+
+[S3]
+source: gemini-task20/flow_agent.py
+section: classify_intent
+
+[1] 
+source: gemini-task20/README.md
+section: Публичные имена и маршрутизация
+
+[2] 
+source: gemini-task20/README.md
+section: State-machine FlowAgent
+
+[3] 
+source: gemini-task20/flow_agent.py
+section: classify_intent
+
+[4] 
+source: gemini-task20/README.md
+section: Публичные имена и маршрутизация
+
+[5] 
+source: gemini-task20/README
+[35m
+[ Prompt: 91.3 t/s | Generation: 20.5 t/s ]
+[0m
+
+Exiting...

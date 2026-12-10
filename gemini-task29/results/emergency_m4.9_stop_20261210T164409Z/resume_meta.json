@@ -1,0 +1,13 @@
+{
+  "schema_version": "day29-m3-resume-meta",
+  "resumed_at_utc": "2026-12-10T16:40:59Z",
+  "plan_sha256": "946f6034d1e87d2c10e91ae9e2dfee8b8acea9d3a3c8f9e6adacedeeedc41ee8",
+  "pid": 2033,
+  "argv": [
+    "matrix.py",
+    "--run",
+    "--resume",
+    "results/m3_matrix_20261210T140607Z",
+    "--approved"
+  ]
+}

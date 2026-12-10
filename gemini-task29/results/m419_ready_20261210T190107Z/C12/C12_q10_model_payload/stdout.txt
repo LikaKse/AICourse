@@ -1,0 +1,53 @@
+
+
+Loading model... |-\|/-\| 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b13044-d9fdc03b8
+model      : /Users/ksevskayanzela/work/AICourse/gemini-task29/models/qwen2.5-0.5b/qwen2.5-0.5b-instruct-q8_0.gguf
+ftype      : Q8_0
+modalities : text
+using custom system prompt
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+[1m[32m
+> Контекст:
+[S1]
+source: gemini-task17/mcp_client.py
+section: MCPCallResult
+lines: 63-78
+
+@dataclass(frozen=True)
+class MCPCallResult:
+    tool: str
+    content: str
+    structured: Any
+    is_error: bool
+
+    def to_model_payload(self) -> dict:
+        if self.is_error:
+            return {"error": self.content or f"MCP-инструмент {self.tool} завершился с ошибкой."}
+        payload: dict[str, Any] = {"source": "mcp", "tool": self.tool}
+        if self.structure ... (truncated)
+[0m```python
+{"error": "MCP-инструмент tool1 завершился с ошибкой.", "content": "MCP-инструмент tool1 завершился с ошибкой."}
+```
+[35m
+[ Prompt: 121.3 t/s | Generation: 23.2 t/s ]
+[0m
+
+Exiting...

@@ -1,0 +1,6 @@
+[source: gemini-task20/README.md]
+section: День 20. Orchestration MCP
+
+[alias: `catalog`]
+[alias: `notes`]
+[alias: `filesystem`]

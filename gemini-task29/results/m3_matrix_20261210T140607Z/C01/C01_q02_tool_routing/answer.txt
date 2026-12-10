@@ -1,0 +1,15 @@
+Публичные имена и маршрутизация:
+
+```text
+<server_alias>__<original_tool_name>
+```
+
+Публичные имена имеют одинаковое оригинальное имя `search`.
+Маршрут хранится в точной таблице:
+
+```python
+routes["catalog__search"] = ToolRoute("catalog__search", "catalog", "search")
+routes["notes__search"] = ToolRoute("notes__search", "notes", "search")
+```
+
+Почему `catalog__search` и `notes__search` не ко

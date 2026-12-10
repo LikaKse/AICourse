@@ -1,0 +1,34 @@
+test_concurrent_directory_substitution_never_escapes (tests.test_m417_security.DescriptorF2.test_concurrent_directory_substitution_never_escapes) ... ok
+test_directory_swapped_after_walk_cannot_redirect_write (tests.test_m417_security.DescriptorF2.test_directory_swapped_after_walk_cannot_redirect_write) ... ok
+test_directory_swapped_before_temp_creation_cannot_redirect (tests.test_m417_security.DescriptorF2.test_directory_swapped_before_temp_creation_cannot_redirect) ... ok
+test_directory_swapped_immediately_before_replace_cannot_redirect (tests.test_m417_security.DescriptorF2.test_directory_swapped_immediately_before_replace_cannot_redirect) ... ok
+test_non_regular_and_traversal_still_rejected (tests.test_m417_security.DescriptorF2.test_non_regular_and_traversal_still_rejected) ... ok
+test_parent_directory_symlink_is_rejected (tests.test_m417_security.DescriptorF2.test_parent_directory_symlink_is_rejected) ... ok
+test_failed_lock_leaves_adoptable_directory_and_next_run_succeeds (tests.test_m417_security.FreshLockF3.test_failed_lock_leaves_adoptable_directory_and_next_run_succeeds) ... ok
+test_initialized_directory_is_still_refused (tests.test_m417_security.FreshLockF3.test_initialized_directory_is_still_refused) ... ok
+test_lock_is_held_before_initialization_writes (tests.test_m417_security.FreshLockF3.test_lock_is_held_before_initialization_writes) ... ok
+test_lockonly_leftover_is_adopted (tests.test_m417_security.FreshLockF3.test_lockonly_leftover_is_adopted) ... ok
+test_plan_leftover_without_run_meta_is_adopted_and_rebound (tests.test_m417_security.FreshLockF3.test_plan_leftover_without_run_meta_is_adopted_and_rebound) ... ok
+test_append_text_rejects_hardlink_and_preserves_external_bytes (tests.test_m417_security.HardLinkF1.test_append_text_rejects_hardlink_and_preserves_external_bytes) ... ok
+test_concurrent_appends_do_not_lose_rows (tests.test_m417_security.HardLinkF1.test_concurrent_appends_do_not_lose_rows) ... ok
+test_hardlink_created_during_append_is_rejected (tests.test_m417_security.HardLinkF1.test_hardlink_created_during_append_is_rejected) ... ok
+test_hardlink_created_immediately_before_replace_is_harmless (tests.test_m417_security.HardLinkF1.test_hardlink_created_immediately_before_replace_is_harmless) ... ok
+test_resume_with_hardlinked_artifact_refused_before_spawn (tests.test_m417_security.HardLinkF1.test_resume_with_hardlinked_artifact_refused_before_spawn) ... ok
+test_resume_with_hardlinked_journal_refused_before_spawn (tests.test_m417_security.HardLinkF1.test_resume_with_hardlinked_journal_refused_before_spawn) ... ok
+test_write_and_append_preserve_existing_mode (tests.test_m417_security.HardLinkF1.test_write_and_append_preserve_existing_mode) ... ok
+test_write_exception_preserves_old_bytes_and_leaves_no_temp (tests.test_m417_security.HardLinkF1.test_write_exception_preserves_old_bytes_and_leaves_no_temp) ... ok
+test_write_text_rejects_hardlink_and_preserves_external_bytes (tests.test_m417_security.HardLinkF1.test_write_text_rejects_hardlink_and_preserves_external_bytes) ... ok
+test_concurrent_writers_have_exactly_one_winner (tests.test_m417_security.PlanRaceF5.test_concurrent_writers_have_exactly_one_winner) ... ok
+test_existing_plan_is_refused_without_change (tests.test_m417_security.PlanRaceF5.test_existing_plan_is_refused_without_change) ... ok
+test_same_second_stopped_evidence_is_unique (tests.test_m417_security.ResumeEvidenceF4.test_same_second_stopped_evidence_is_unique) ... ok
+test_same_second_summaries_are_unique_and_preserved (tests.test_m417_security.ResumeEvidenceF4.test_same_second_summaries_are_unique_and_preserved) ... ok
+test_run_one_refuses_hardlinked_artifact_before_popen (tests.test_m417_security.SmokeHardLink.test_run_one_refuses_hardlinked_artifact_before_popen) ... ok
+test_two_fresh_runs_single_owner (tests.test_m417_concurrency.ConcurrencyF6.test_two_fresh_runs_single_owner) ... refused: could not lock run directory: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpn3xb9u7d/run
+ok
+test_two_resumes_single_owner (tests.test_m417_concurrency.ConcurrencyF6.test_two_resumes_single_owner) ... resume refused: run directory is locked: /Users/ksevskayanzela/work/AICourse/gemini-task29/tmpc68rf7rw/run
+ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.826s
+
+OK

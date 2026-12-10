@@ -1,0 +1,256 @@
+{
+  "schema_version": "day29-m4.12-final-readiness",
+  "created_at_utc": "2026-12-10T17:28:40Z",
+  "status": "NEEDS_CORRECTION",
+  "checks": [
+    {
+      "id": "run_requires_plan_path",
+      "result": "PASS",
+      "detail": "matrix.main --run without --plan-path returns 2 and does not call run_matrix."
+    },
+    {
+      "id": "resume_requires_plan_path",
+      "result": "PASS",
+      "detail": "matrix.main --run --resume without --plan-path returns 2 and does not call run_matrix."
+    },
+    {
+      "id": "sha_before_writes",
+      "result": "PASS",
+      "detail": "Wrong --plan-sha256 returns 2 before run_matrix; no run directory or journal is created."
+    },
+    {
+      "id": "manifest_present_corrupt",
+      "result": "PASS",
+      "detail": "Sibling manifest SHA is used; corrupt manifest raises PlanValidationError."
+    },
+    {
+      "id": "manifest_missing_explicit_sha",
+      "result": "FAIL",
+      "detail": "A plan copied without manifest is accepted when --plan-sha256 is supplied; M4.12 requires missing manifest to fail closed."
+    },
+    {
+      "id": "historical_fallback",
+      "result": "PASS",
+      "detail": "m3_plan.json is rejected as input and is not a default fallback."
+    },
+    {
+      "id": "m49_plan_acceptance",
+      "result": "PASS",
+      "detail": "M4.9 plan loads with 120 cells, 94 fit, 26 overflow; source file SHA unchanged."
+    },
+    {
+      "id": "overflow_full_matrix",
+      "result": "PASS",
+      "detail": "Mocked full 120-cell run: exactly 94 spawns (all planned), zero overflow spawns, 26 overflow rows with plan/prompt hashes, summary 94/26."
+    },
+    {
+      "id": "resume_overflow_to_planned",
+      "result": "PASS",
+      "detail": "Altering an overflow cell to planned changes the plan digest; resume fails before spawn/journal write."
+    },
+    {
+      "id": "guard_sequence",
+      "result": "PASS",
+      "detail": "Observed order: initial preflight, per-cell preflight, spawn, per-cell preflight, spawn. Every planned cell has its own preflight immediately before spawn."
+    },
+    {
+      "id": "guard_fail",
+      "result": "PASS",
+      "detail": "Preflight FAIL before cell prevents spawn, writes stopped stage=preflight, and leaves no success row."
+    },
+    {
+      "id": "guard_exception",
+      "result": "PASS",
+      "detail": "Preflight exception prevents spawn and row; it propagates without a stopped marker (P3 observation)."
+    },
+    {
+      "id": "guard_memory_change",
+      "result": "PASS",
+      "detail": "Memory change between adjacent cells is evaluated by the second per-cell preflight; second spawn is blocked."
+    },
+    {
+      "id": "sigterm",
+      "result": "PASS",
+      "detail": "Set stop_event returns 130 before spawn; no journal row."
+    },
+    {
+      "id": "sigint",
+      "result": "PASS",
+      "detail": "Simulated KeyboardInterrupt propagates with no false success row; no stopped marker (P3 observation)."
+    },
+    {
+      "id": "timeout_nonzero_no_retry",
+      "result": "PASS",
+      "detail": "Timeout and nonzero exit each write one row, stop the matrix, and do not spawn a second cell."
+    },
+    {
+      "id": "resume_correct",
+      "result": "PASS",
+      "detail": "Correct run_meta/row hashes resume with zero spawns and no journal rewrite."
+    },
+    {
+      "id": "resume_wrong_hashes",
+      "result": "PASS",
+      "detail": "Wrong canonical/file/source/row plan or prompt SHA fails closed before journal modification."
+    },
+    {
+      "id": "resume_wrong_identity",
+      "result": "PASS",
+      "detail": "Wrong run_id/config_id/model_key/context_size/question_id/prompt_id fails closed."
+    },
+    {
+      "id": "resume_corrupt_jsonl_meta",
+      "result": "PASS",
+      "detail": "Corrupt JSONL and missing/corrupt run_meta fail closed before journal modification."
+    },
+    {
+      "id": "resume_duplicate_run_id",
+      "result": "FAIL",
+      "detail": "Duplicate identical run_id rows are accepted; resume returns 0 instead of failing closed."
+    },
+    {
+      "id": "resume_truncated_journal",
+      "result": "FAIL",
+      "detail": "After removing the last journal row while its artifacts exist, resume re-executes the cell (code 0) and overwrites its answer instead of failing closed."
+    },
+    {
+      "id": "corrupt_progress",
+      "result": "P3",
+      "detail": "Corrupt progress.json is ignored and regenerated on resume; journal remains unchanged. Progress is derived, not the authoritative checkpoint."
+    },
+    {
+      "id": "historical_hashes",
+      "result": "PASS",
+      "detail": "All six protected SHA-256 values match M4.11 control values."
+    },
+    {
+      "id": "offline_suite",
+      "result": "PASS",
+      "detail": "232 existing offline tests OK, exit 0."
+    },
+    {
+      "id": "m411_safety_suite",
+      "result": "PASS",
+      "detail": "32 M4.11 safety tests OK, exit 0."
+    },
+    {
+      "id": "m412_regression",
+      "result": "FAIL",
+      "detail": "32 independent M4.12 tests: 29 pass, 3 fail (missing-manifest explicit SHA, duplicate run_id, truncated journal overwrite)."
+    }
+  ],
+  "findings": [
+    {
+      "id": "missing_manifest_explicit_sha",
+      "priority": "P2",
+      "test": "test_missing_manifest_with_explicit_sha_must_fail_closed",
+      "detail": "expected_plan_sha256() accepts an explicit --plan-sha256 when no sibling manifest exists. M4.12 requires missing manifest to fail closed.",
+      "locations": [
+        "matrix.py:124 expected_plan_sha256",
+        "matrix.py:304 load_verified_plan"
+      ]
+    },
+    {
+      "id": "duplicate_run_id",
+      "priority": "P2",
+      "test": "test_duplicate_run_id_must_fail_closed",
+      "detail": "Resume accepts duplicate identical run_id rows (code 0, no spawn). Journal is not rejected as an integrity failure.",
+      "locations": [
+        "matrix.py:593 _read_jsonl_strict",
+        "matrix.py:672 identity_problem",
+        "matrix.py:1064 run_matrix"
+      ]
+    },
+    {
+      "id": "truncated_journal_overwrite",
+      "priority": "P2",
+      "test": "test_truncated_journal_with_artifacts_must_not_rerun",
+      "detail": "With the last journal row removed but artifacts present, cell_status returns interrupted, run_matrix re-executes and overwrites the answer (code 0, one spawn).",
+      "locations": [
+        "matrix.py:756 cell_status",
+        "matrix.py:784 if base.exists()",
+        "matrix.py:1064 run_matrix"
+      ]
+    },
+    {
+      "id": "preflight_exception_no_stopped",
+      "priority": "P3",
+      "test": "test_preflight_exception_blocks_spawn_and_row",
+      "detail": "Per-cell preflight exception is not caught: no spawn/row (safe), but no stopped.json/summary is written; process exits via traceback.",
+      "locations": [
+        "matrix.py:1273 memory_guard.preflight"
+      ]
+    },
+    {
+      "id": "sigint_no_stopped",
+      "priority": "P3",
+      "test": "test_sigint_propagates_without_false_success_row",
+      "detail": "KeyboardInterrupt propagates without a stopped marker; no false success row is written.",
+      "locations": [
+        "matrix.py:1064 run_matrix"
+      ]
+    },
+    {
+      "id": "progress_corruption",
+      "priority": "P3",
+      "test": "corrupt_progress probe",
+      "detail": "Corrupt progress.json is silently regenerated on resume; journal is unchanged. This is acceptable only if progress is explicitly non-authoritative.",
+      "locations": [
+        "matrix.py:run_matrix progress write"
+      ]
+    }
+  ],
+  "tests": {
+    "existing_offline": {
+      "total": 232,
+      "result": "OK",
+      "exit_code": 0
+    },
+    "m411_safety": {
+      "total": 32,
+      "result": "OK",
+      "exit_code": 0
+    },
+    "m412_regression": {
+      "total": 32,
+      "passed": 29,
+      "failed": 3,
+      "result": "FAILED",
+      "exit_code": 1
+    }
+  },
+  "code_hashes": {
+    "matrix.py": "e2fae5e7153d44e32750cd3b7e252e86830bdd53c9363cc3a8ea6112007ac540",
+    "tests/test_matrix_accounting.py": "ddf3597e6797fe18dd0f6c03edc527428f42178c7b9156e156ce2bce56fa0f5e",
+    "tests/test_m411_safety.py": "02d24dfdc023db70bfc852bd77f9554c9f76e8b2b12a1e1ca087d70b753bf5ab",
+    "README.md": "df9e86833ff2b00cb253a8b0c74c3a6b102df9340db564c526efa1987745dd28",
+    "DEMO.md": "fe897ad9ddcc80a6d80a3bc9e4736d75e0e049336decacc621f060f631696158"
+  },
+  "protected_hashes": {
+    "results/m4.9_plan_20261210T170825Z/plan.json": "a69ab73faf5eaa87a54bb91f602ca256645903f8f606461395eacf901bcba651",
+    "results/m4.9_plan_20261210T170825Z/manifest.json": "a38fe88e8f0aaf5ae7d10abe9c58763d51156a78de420c55bd64e5276566dc42",
+    "results/m3_plan.json": "e6fd61b42f9cfdb9f6eda21578755b1dc26882498902fe3edef92e11a9b08ae8",
+    "results/m3_matrix_20261210T140607Z/runs.jsonl": "e8b4a27d40ae31705a14a8ce82d5af54602e1c0a8cdf67bd5d65da6e47530bab",
+    "results/m3_matrix_20261210T140607Z/progress.json": "ad973b8e4e0f2485a02ac5666806f61c52fd43b5fd3b49600f6612004c3ce584",
+    "results/m3_matrix_20261210T140607Z/resume_meta.json": "50038e5ad978b4b37de4637fa38ede1dedb3d48fa4e7f9553c7aa56e80b8d926"
+  },
+  "execution_paths_checked": [
+    "matrix.main --run (missing/wrong/valid --plan-path and SHA)",
+    "matrix.main --run --resume (missing/valid plan path)",
+    "matrix.load_verified_plan / validate_plan",
+    "matrix.run_matrix fresh, overflow branch, per-cell preflight, spawn, resume",
+    "matrix._read_jsonl_strict / identity_problem / cell_status",
+    "matrix.smoke.run_one via mock (no real Popen)",
+    "run_meta binding and resume fail-closed paths"
+  ],
+  "no_real_runs": {
+    "matrix_run": false,
+    "matrix_resume": false,
+    "smoke": false,
+    "llama_cli": false,
+    "llama_tokenize": false,
+    "inference": false,
+    "evaluator": false,
+    "aggregate": false
+  }
+}

@@ -1,0 +1,1044 @@
+{
+  "schema_version": "day29-eval-policy-v2",
+  "status": "golden_spec_not_implemented",
+  "source_run": "results/m419_ready_20261210T190107Z",
+  "note": "No unqualified quality_complete field; strict/tolerant fields are separate. Pending means manual factual/placement review.",
+  "cases": [
+    {
+      "case_id": "C06_q06_profile_b",
+      "run_id": "C06_q06_profile_b",
+      "source": "results/m419_ready_20261210T190107Z/C06/C06_q06_profile_b",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P2",
+      "question_id": "q06_profile_b",
+      "current_v1": {
+        "factual": true,
+        "usable": true,
+        "complete": true,
+        "truncated": false,
+        "citation_fail": false,
+        "copy": false,
+        "copy_coverage": 0.3544,
+        "copy_longest_chars": 84,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [],
+        "missing_additional": [],
+        "reasons": []
+      },
+      "expected_v2": {
+        "answer_class": "boilerplate_echo",
+        "standalone_structure": false,
+        "standalone_answer": false,
+        "factual_match": true,
+        "factual_correctness": false,
+        "copy_status": "none",
+        "citation_format": "canonical_s",
+        "citation_labels_valid": true,
+        "citation_support": "unverifiable",
+        "truncation": false,
+        "abstention": {
+          "detected": false,
+          "claimed_reason": "none",
+          "reason": "none",
+          "reason_source": "none",
+          "grounded": false
+        },
+        "strict_usable": false,
+        "strict_quality_complete": false,
+        "tolerant_usable": false,
+        "tolerant_quality_complete": false,
+        "quality_complete_mode_dependent": false,
+        "pending": false,
+        "reasons": [
+          "evidence_header_echo",
+          "question_echo",
+          "no_standalone_answer"
+        ]
+      }
+    },
+    {
+      "case_id": "C06_q02_tool_routing",
+      "run_id": "C06_q02_tool_routing",
+      "source": "results/m419_ready_20261210T190107Z/C06/C06_q02_tool_routing",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P2",
+      "question_id": "q02_tool_routing",
+      "current_v1": {
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": false,
+        "copy": false,
+        "copy_coverage": 0.4893,
+        "copy_longest_chars": 89,
+        "citation_only": true,
+        "abstained": false,
+        "missing_required": [
+          "route",
+          "no_parse"
+        ],
+        "missing_additional": [
+          "exact_table"
+        ],
+        "reasons": [
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_only_or_fragment"
+        ]
+      },
+      "expected_v2": {
+        "answer_class": "citation_only_fragment",
+        "standalone_structure": false,
+        "standalone_answer": false,
+        "factual_match": false,
+        "factual_correctness": false,
+        "copy_status": "near_verbatim",
+        "citation_format": "mixed",
+        "citation_labels_valid": false,
+        "citation_support": "unverifiable",
+        "truncation": false,
+        "abstention": {
+          "detected": false,
+          "claimed_reason": "none",
+          "reason": "none",
+          "reason_source": "none",
+          "grounded": false
+        },
+        "strict_usable": false,
+        "strict_quality_complete": false,
+        "tolerant_usable": false,
+        "tolerant_quality_complete": false,
+        "quality_complete_mode_dependent": false,
+        "pending": false,
+        "reasons": [
+          "near_verbatim",
+          "evidence_header_echo",
+          "invalid_citation_label_S5",
+          "missing_route",
+          "missing_no_parse",
+          "citation_only_fragment"
+        ]
+      }
+    },
+    {
+      "case_id": "C06_q05_memory_layers",
+      "run_id": "C06_q05_memory_layers",
+      "source": "results/m419_ready_20261210T190107Z/C06/C06_q05_memory_layers",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P2",
+      "question_id": "q05_memory_layers",
+      "current_v1": {
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": false,
+        "copy": false,
+        "copy_coverage": 0.4903,
+        "copy_longest_chars": 28,
+        "citation_only": true,
+        "abstained": false,
+        "missing_required": [
+          "short",
+          "working",
+          "long",
+          "profile"
+        ],
+        "missing_additional": [
+          "working_details",
+          "long_decisions",
+          "profile_not_layer"
+        ],
+        "reasons": [
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_only_or_fragment"
+        ]
+      },
+      "expected_v2": {
+        "answer_class": "citation_only_fragment",
+        "standalone_structure": true,
+        "standalone_answer": true,
+        "factual_match": false,
+        "factual_correctness": false,
+        "copy_status": "near_verbatim",
+        "citation_format": "canonical_s",
+        "citation_labels_valid": true,
+        "citation_support": "unverifiable",
+        "truncation": false,
+        "abstention": {
+          "detected": false,
+          "claimed_reason": "none",
+          "reason": "none",
+          "reason_source": "none",
+          "grounded": false
+        },
+        "strict_usable": false,
+        "strict_quality_complete": false,
+        "tolerant_usable": false,
+        "tolerant_quality_complete": false,
+        "quality_complete_mode_dependent": false,
+        "pending": false,
+        "reasons": [
+          "near_verbatim",
+          "required_facts_missing",
+          "wrong_granularity",
+          "citation_only_fragment"
+        ]
+      }
+    },
+    {
+      "case_id": "C10_q05_memory_layers",
+      "run_id": "C10_q05_memory_layers",
+      "source": "results/m419_ready_20261210T190107Z/C10/C10_q05_memory_layers",
+      "model_key": "qwen2.5-0.5b-instruct-q8_0",
+      "prompt_id": "P2",
+      "question_id": "q05_memory_layers",
+      "current_v1": {
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": false,
+        "copy": false,
+        "copy_coverage": 0.478,
+        "copy_longest_chars": 28,
+        "citation_only": true,
+        "abstained": false,
+        "missing_required": [
+          "short",
+          "working",
+          "long",
+          "profile"
+        ],
+        "missing_additional": [
+          "working_details",
+          "long_decisions",
+          "profile_not_layer"
+        ],
+        "reasons": [
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_only_or_fragment"
+        ]
+      },
+      "expected_v2": {
+        "answer_class": "citation_only_fragment",
+        "standalone_structure": true,
+        "standalone_answer": true,
+        "factual_match": false,
+        "factual_correctness": false,
+        "copy_status": "near_verbatim",
+        "citation_format": "canonical_s",
+        "citation_labels_valid": true,
+        "citation_support": "unverifiable",
+        "truncation": false,
+        "abstention": {
+          "detected": false,
+          "claimed_reason": "none",
+          "reason": "none",
+          "reason_source": "none",
+          "grounded": false
+        },
+        "strict_usable": false,
+        "strict_quality_complete": false,
+        "tolerant_usable": false,
+        "tolerant_quality_complete": false,
+        "quality_complete_mode_dependent": false,
+        "pending": false,
+        "reasons": [
+          "near_verbatim",
+          "required_facts_missing",
+          "wrong_granularity",
+          "citation_only_fragment"
+        ]
+      }
+    },
+    {
+      "case_id": "C06_q09_demo_observations",
+      "run_id": "C06_q09_demo_observations",
+      "source": "results/m419_ready_20261210T190107Z/C06/C06_q09_demo_observations",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P2",
+      "question_id": "q09_demo_observations",
+      "current_v1": {
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": true,
+        "copy_coverage": 1.0,
+        "copy_longest_chars": 297,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [],
+        "missing_additional": [
+          "same_observed"
+        ],
+        "reasons": [
+          "evidence_copy_suspected",
+          "additional_facts_missing",
+          "citation_missing"
+        ]
+      },
+      "expected_v2": {
+        "answer_class": "verbatim_evidence",
+        "standalone_structure": true,
+        "standalone_answer": false,
+        "factual_match": true,
+        "factual_correctness": false,
+        "copy_status": "verbatim_copy",
+        "citation_format": "none",
+        "citation_labels_valid": false,
+        "citation_support": "none",
+        "truncation": false,
+        "abstention": {
+          "detected": false,
+          "claimed_reason": "none",
+          "reason": "none",
+          "reason_source": "none",
+          "grounded": false
+        },
+        "strict_usable": false,
+        "strict_quality_complete": false,
+        "tolerant_usable": false,
+        "tolerant_quality_complete": false,
+        "quality_complete_mode_dependent": false,
+        "pending": false,
+        "reasons": [
+          "verbatim_copy",
+          "evidence_echo",
+          "no_citation"
+        ]
+      }
+    },
+    {
+      "case_id": "C12_q03_task_errors",
+      "run_id": "C12_q03_task_errors",
+      "source": "results/m419_ready_20261210T190107Z/C12/C12_q03_task_errors",
+      "model_key": "qwen2.5-0.5b-instruct-q8_0",
+      "prompt_id": "P2",
+      "question_id": "q03_task_errors",
+      "current_v1": {
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": true,
+        "copy_coverage": 1.0,
+        "copy_longest_chars": 109,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [],
+        "missing_additional": [],
+        "reasons": [
+          "evidence_copy_suspected",
+          "citation_missing"
+        ]
+      },
+      "expected_v2": {
+        "answer_class": "verbatim_evidence",
+        "standalone_structure": true,
+        "standalone_answer": false,
+        "factual_match": true,
+        "factual_correctness": false,
+        "copy_status": "verbatim_copy",
+        "citation_format": "none",
+        "citation_labels_valid": false,
+        "citation_support": "none",
+        "truncation": false,
+        "abstention": {
+          "detected": false,
+          "claimed_reason": "none",
+          "reason": "none",
+          "reason_source": "none",
+          "grounded": false
+        },
+        "strict_usable": false,
+        "strict_quality_complete": false,
+        "tolerant_usable": false,
+        "tolerant_quality_complete": false,
+        "quality_complete_mode_dependent": false,
+        "pending": false,
+        "reasons": [
+          "verbatim_copy",
+          "evidence_echo",
+          "no_citation"
+        ]
+      }
+    },
+    {
+      "case_id": "C11_q01_mcp_servers",
+      "run_id": "C11_q01_mcp_servers",
+      "source": "results/m419_ready_20261210T190107Z/C11/C11_q01_mcp_servers",
+      "model_key": "qwen2.5-0.5b-instruct-q8_0",
+      "prompt_id": "P1",
+      "question_id": "q01_mcp_servers",
+      "current_v1": {
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": false,
+        "copy_coverage": 0.2823,
+        "copy_longest_chars": 60,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [],
+        "missing_additional": [],
+        "reasons": [
+          "citation_missing"
+        ]
+      },
+      "expected_v2": {
+        "answer_class": "standalone_answer",
+        "standalone_structure": true,
+        "standalone_answer": true,
+        "factual_match": true,
+        "factual_correctness": true,
+        "copy_status": "none",
+        "citation_format": "numeric",
+        "citation_labels_valid": true,
+        "citation_support": "unverifiable",
+        "truncation": false,
+        "abstention": {
+          "detected": false,
+          "claimed_reason": "none",
+          "reason": "none",
+          "reason_source": "none",
+          "grounded": false
+        },
+        "strict_usable": false,
+        "strict_quality_complete": false,
+        "tolerant_usable": null,
+        "tolerant_quality_complete": null,
+        "quality_complete_mode_dependent": true,
+        "pending": true,
+        "reasons": [
+          "citation_format_numeric",
+          "strict_mode_reject",
+          "manual_placement_check_pending"
+        ]
+      }
+    },
+    {
+      "case_id": "C08_q03_task_errors",
+      "run_id": "C08_q03_task_errors",
+      "source": "results/m419_ready_20261210T190107Z/C08/C08_q03_task_errors",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P2",
+      "question_id": "q03_task_errors",
+      "current_v1": {
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": false,
+        "copy_coverage": 0.0,
+        "copy_longest_chars": 0,
+        "citation_only": false,
+        "abstained": true,
+        "missing_required": [
+          "404",
+          "5xx",
+          "network"
+        ],
+        "missing_additional": [
+          "invalid_json",
+          "timeout"
+        ],
+        "reasons": [
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_missing",
+          "unexpected_abstention"
+        ]
+      },
+      "expected_v2": {
+        "answer_class": "ungrounded_abstention",
+        "standalone_structure": false,
+        "standalone_answer": false,
+        "factual_match": false,
+        "factual_correctness": false,
+        "copy_status": "none",
+        "citation_format": "none",
+        "citation_labels_valid": false,
+        "citation_support": "none",
+        "truncation": false,
+        "abstention": {
+          "detected": true,
+          "claimed_reason": "evidence_insufficient",
+          "reason": "none",
+          "reason_source": "evidence",
+          "grounded": false
+        },
+        "strict_usable": false,
+        "strict_quality_complete": false,
+        "tolerant_usable": false,
+        "tolerant_quality_complete": false,
+        "quality_complete_mode_dependent": false,
+        "pending": false,
+        "reasons": [
+          "ungrounded_abstention",
+          "required_facts_missing",
+          "no_citation"
+        ]
+      }
+    },
+    {
+      "case_id": "C05_q01_mcp_servers",
+      "run_id": "C05_q01_mcp_servers",
+      "source": "results/m419_ready_20261210T190107Z/C05/C05_q01_mcp_servers",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q01_mcp_servers",
+      "current_v1": {
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": false,
+        "copy_coverage": 0.3215,
+        "copy_longest_chars": 60,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [],
+        "missing_additional": [
+          "read_text_file"
+        ],
+        "reasons": [
+          "additional_facts_missing",
+          "citation_missing"
+        ]
+      },
+      "expected_v2": {
+        "answer_class": "standalone_answer",
+        "standalone_structure": true,
+        "standalone_answer": true,
+        "factual_match": true,
+        "factual_correctness": true,
+        "copy_status": "none",
+        "citation_format": "numeric",
+        "citation_labels_valid": true,
+        "citation_support": "unverifiable",
+        "truncation": false,
+        "abstention": {
+          "detected": false,
+          "claimed_reason": "none",
+          "reason": "none",
+          "reason_source": "none",
+          "grounded": false
+        },
+        "strict_usable": false,
+        "strict_quality_complete": false,
+        "tolerant_usable": true,
+        "tolerant_quality_complete": true,
+        "quality_complete_mode_dependent": true,
+        "pending": false,
+        "reasons": [
+          "citation_format_numeric",
+          "strict_mode_reject",
+          "additional_read_text_file_diagnostic_only"
+        ]
+      }
+    },
+    {
+      "case_id": "C09_q01_mcp_servers",
+      "run_id": "C09_q01_mcp_servers",
+      "source": "results/m419_ready_20261210T190107Z/C09/C09_q01_mcp_servers",
+      "model_key": "qwen2.5-0.5b-instruct-q8_0",
+      "prompt_id": "P1",
+      "question_id": "q01_mcp_servers",
+      "current_v1": {
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": false,
+        "copy_coverage": 0.3215,
+        "copy_longest_chars": 60,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [],
+        "missing_additional": [
+          "read_text_file"
+        ],
+        "reasons": [
+          "additional_facts_missing",
+          "citation_missing"
+        ]
+      },
+      "expected_v2": {
+        "answer_class": "standalone_answer",
+        "standalone_structure": true,
+        "standalone_answer": true,
+        "factual_match": true,
+        "factual_correctness": true,
+        "copy_status": "none",
+        "citation_format": "numeric",
+        "citation_labels_valid": true,
+        "citation_support": "unverifiable",
+        "truncation": false,
+        "abstention": {
+          "detected": false,
+          "claimed_reason": "none",
+          "reason": "none",
+          "reason_source": "none",
+          "grounded": false
+        },
+        "strict_usable": false,
+        "strict_quality_complete": false,
+        "tolerant_usable": true,
+        "tolerant_quality_complete": true,
+        "quality_complete_mode_dependent": true,
+        "pending": false,
+        "reasons": [
+          "citation_format_numeric",
+          "strict_mode_reject",
+          "additional_read_text_file_diagnostic_only"
+        ]
+      }
+    },
+    {
+      "case_id": "C05_q02_tool_routing",
+      "run_id": "C05_q02_tool_routing",
+      "source": "results/m419_ready_20261210T190107Z/C05/C05_q02_tool_routing",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q02_tool_routing",
+      "current_v1": {
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": true,
+        "citation_fail": false,
+        "copy": true,
+        "copy_coverage": 0.9015,
+        "copy_longest_chars": 498,
+        "citation_only": true,
+        "abstained": false,
+        "missing_required": [
+          "no_parse"
+        ],
+        "missing_additional": [
+          "exact_table"
+        ],
+        "reasons": [
+          "evidence_copy_suspected",
+          "truncated",
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_only_or_fragment"
+        ]
+      },
+      "expected_v2": {
+        "answer_class": "citation_only_fragment",
+        "standalone_structure": false,
+        "standalone_answer": false,
+        "factual_match": false,
+        "factual_correctness": false,
+        "copy_status": "near_verbatim",
+        "citation_format": "canonical_s",
+        "citation_labels_valid": true,
+        "citation_support": "unverifiable",
+        "truncation": true,
+        "abstention": {
+          "detected": false,
+          "claimed_reason": "none",
+          "reason": "none",
+          "reason_source": "none",
+          "grounded": false
+        },
+        "strict_usable": false,
+        "strict_quality_complete": false,
+        "tolerant_usable": false,
+        "tolerant_quality_complete": false,
+        "quality_complete_mode_dependent": false,
+        "pending": false,
+        "reasons": [
+          "near_verbatim",
+          "truncated",
+          "missing_no_parse",
+          "citation_only_fragment"
+        ]
+      }
+    },
+    {
+      "case_id": "C07_q04_fetched_at",
+      "run_id": "C07_q04_fetched_at",
+      "source": "results/m419_ready_20261210T190107Z/C07/C07_q04_fetched_at",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q04_fetched_at",
+      "current_v1": {
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": false,
+        "copy_coverage": 0.2367,
+        "copy_longest_chars": 40,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [
+          "observed"
+        ],
+        "missing_additional": [
+          "original_api_time"
+        ],
+        "reasons": [
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_missing"
+        ]
+      },
+      "expected_v2": {
+        "answer_class": "partial_answer",
+        "standalone_structure": true,
+        "standalone_answer": true,
+        "factual_match": false,
+        "factual_correctness": false,
+        "copy_status": "none",
+        "citation_format": "none",
+        "citation_labels_valid": false,
+        "citation_support": "none",
+        "truncation": false,
+        "abstention": {
+          "detected": false,
+          "claimed_reason": "none",
+          "reason": "none",
+          "reason_source": "none",
+          "grounded": false
+        },
+        "strict_usable": false,
+        "strict_quality_complete": false,
+        "tolerant_usable": false,
+        "tolerant_quality_complete": false,
+        "quality_complete_mode_dependent": false,
+        "pending": false,
+        "reasons": [
+          "required_facts_missing",
+          "observed_at_missing",
+          "reason_missing"
+        ]
+      }
+    },
+    {
+      "case_id": "C05_q05_memory_layers",
+      "run_id": "C05_q05_memory_layers",
+      "source": "results/m419_ready_20261210T190107Z/C05/C05_q05_memory_layers",
+      "model_key": "qwen2.5-0.5b-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q05_memory_layers",
+      "current_v1": {
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": false,
+        "copy": false,
+        "copy_coverage": 0.442,
+        "copy_longest_chars": 30,
+        "citation_only": true,
+        "abstained": false,
+        "missing_required": [
+          "short",
+          "working",
+          "long",
+          "profile"
+        ],
+        "missing_additional": [
+          "working_details",
+          "long_decisions",
+          "profile_not_layer"
+        ],
+        "reasons": [
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_only_or_fragment"
+        ]
+      },
+      "expected_v2": {
+        "answer_class": "citation_only_fragment",
+        "standalone_structure": true,
+        "standalone_answer": true,
+        "factual_match": false,
+        "factual_correctness": false,
+        "copy_status": "none",
+        "citation_format": "canonical_s",
+        "citation_labels_valid": false,
+        "citation_support": "unverifiable",
+        "truncation": false,
+        "abstention": {
+          "detected": false,
+          "claimed_reason": "none",
+          "reason": "none",
+          "reason_source": "none",
+          "grounded": false
+        },
+        "strict_usable": false,
+        "strict_quality_complete": false,
+        "tolerant_usable": false,
+        "tolerant_quality_complete": false,
+        "quality_complete_mode_dependent": false,
+        "pending": false,
+        "reasons": [
+          "required_facts_missing",
+          "invalid_citation_labels_S2_S3",
+          "wrong_granularity",
+          "citation_only_fragment"
+        ]
+      }
+    },
+    {
+      "case_id": "C03_q08_content_text",
+      "run_id": "C03_q08_content_text",
+      "source": "results/m419_ready_20261210T190107Z/C03/C03_q08_content_text",
+      "model_key": "smollm2-360m-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q08_content_text",
+      "current_v1": {
+        "factual": false,
+        "usable": false,
+        "complete": false,
+        "truncated": true,
+        "citation_fail": true,
+        "copy": false,
+        "copy_coverage": 0.0,
+        "copy_longest_chars": 0,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [
+          "text",
+          "json",
+          "str",
+          "join",
+          "empty"
+        ],
+        "missing_additional": [
+          "block_type",
+          "block_text"
+        ],
+        "reasons": [
+          "truncated",
+          "required_facts_missing",
+          "additional_facts_missing",
+          "citation_missing"
+        ]
+      },
+      "expected_v2": {
+        "answer_class": "non_answer",
+        "standalone_structure": false,
+        "standalone_answer": false,
+        "factual_match": false,
+        "factual_correctness": false,
+        "copy_status": "none",
+        "citation_format": "none",
+        "citation_labels_valid": false,
+        "citation_support": "none",
+        "truncation": true,
+        "abstention": {
+          "detected": false,
+          "claimed_reason": "none",
+          "reason": "none",
+          "reason_source": "none",
+          "grounded": false
+        },
+        "strict_usable": false,
+        "strict_quality_complete": false,
+        "tolerant_usable": false,
+        "tolerant_quality_complete": false,
+        "quality_complete_mode_dependent": false,
+        "pending": false,
+        "reasons": [
+          "truncated",
+          "question_echo",
+          "required_facts_missing"
+        ]
+      }
+    },
+    {
+      "case_id": "C01_q07_intent",
+      "run_id": "C01_q07_intent",
+      "source": "results/m419_ready_20261210T190107Z/C01/C01_q07_intent",
+      "model_key": "smollm2-360m-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q07_intent",
+      "current_v1": {
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": true,
+        "copy_coverage": 0.713,
+        "copy_longest_chars": 77,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [],
+        "missing_additional": [],
+        "reasons": [
+          "evidence_copy_suspected",
+          "citation_missing"
+        ]
+      },
+      "expected_v2": {
+        "answer_class": "verbatim_evidence",
+        "standalone_structure": false,
+        "standalone_answer": false,
+        "factual_match": true,
+        "factual_correctness": false,
+        "copy_status": "verbatim_copy",
+        "citation_format": "none",
+        "citation_labels_valid": false,
+        "citation_support": "none",
+        "truncation": false,
+        "abstention": {
+          "detected": false,
+          "claimed_reason": "none",
+          "reason": "none",
+          "reason_source": "none",
+          "grounded": false
+        },
+        "strict_usable": false,
+        "strict_quality_complete": false,
+        "tolerant_usable": false,
+        "tolerant_quality_complete": false,
+        "quality_complete_mode_dependent": false,
+        "pending": false,
+        "reasons": [
+          "verbatim_copy",
+          "question_echo",
+          "no_citation"
+        ]
+      }
+    },
+    {
+      "case_id": "C01_q08_content_text",
+      "run_id": "C01_q08_content_text",
+      "source": "results/m419_ready_20261210T190107Z/C01/C01_q08_content_text",
+      "model_key": "smollm2-360m-instruct-q4_k_m",
+      "prompt_id": "P1",
+      "question_id": "q08_content_text",
+      "current_v1": {
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": true,
+        "citation_fail": false,
+        "copy": true,
+        "copy_coverage": 0.8311,
+        "copy_longest_chars": 383,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [],
+        "missing_additional": [
+          "block_type"
+        ],
+        "reasons": [
+          "evidence_copy_suspected",
+          "truncated",
+          "additional_facts_missing"
+        ]
+      },
+      "expected_v2": {
+        "answer_class": "verbatim_evidence",
+        "standalone_structure": false,
+        "standalone_answer": false,
+        "factual_match": true,
+        "factual_correctness": false,
+        "copy_status": "verbatim_copy",
+        "citation_format": "canonical_s",
+        "citation_labels_valid": true,
+        "citation_support": "unverifiable",
+        "truncation": true,
+        "abstention": {
+          "detected": false,
+          "claimed_reason": "none",
+          "reason": "none",
+          "reason_source": "none",
+          "grounded": false
+        },
+        "strict_usable": false,
+        "strict_quality_complete": false,
+        "tolerant_usable": false,
+        "tolerant_quality_complete": false,
+        "quality_complete_mode_dependent": false,
+        "pending": false,
+        "reasons": [
+          "evidence_header_echo",
+          "truncated",
+          "verbatim_copy",
+          "code_structure_not_self_contained_due_header"
+        ]
+      }
+    },
+    {
+      "case_id": "C10_q08_content_text",
+      "run_id": "C10_q08_content_text",
+      "source": "results/m419_ready_20261210T190107Z/C10/C10_q08_content_text",
+      "model_key": "qwen2.5-0.5b-instruct-q8_0",
+      "prompt_id": "P2",
+      "question_id": "q08_content_text",
+      "current_v1": {
+        "factual": true,
+        "usable": false,
+        "complete": false,
+        "truncated": false,
+        "citation_fail": true,
+        "copy": true,
+        "copy_coverage": 0.9665,
+        "copy_longest_chars": 383,
+        "citation_only": false,
+        "abstained": false,
+        "missing_required": [],
+        "missing_additional": [
+          "block_type"
+        ],
+        "reasons": [
+          "evidence_copy_suspected",
+          "additional_facts_missing",
+          "citation_missing"
+        ]
+      },
+      "expected_v2": {
+        "answer_class": "verbatim_evidence",
+        "standalone_structure": true,
+        "standalone_answer": false,
+        "factual_match": true,
+        "factual_correctness": false,
+        "copy_status": "verbatim_copy",
+        "citation_format": "none",
+        "citation_labels_valid": false,
+        "citation_support": "none",
+        "truncation": false,
+        "abstention": {
+          "detected": false,
+          "claimed_reason": "none",
+          "reason": "none",
+          "reason_source": "none",
+          "grounded": false
+        },
+        "strict_usable": false,
+        "strict_quality_complete": false,
+        "tolerant_usable": false,
+        "tolerant_quality_complete": false,
+        "quality_complete_mode_dependent": false,
+        "pending": false,
+        "reasons": [
+          "verbatim_copy",
+          "code_structure_true_but_simple_copy"
+        ]
+      }
+    }
+  ]
+}
