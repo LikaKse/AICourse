@@ -1,0 +1,21 @@
+id,category,policy_category,private,privacy_protected,mode,local_valid,local_error,cloud_attempted,cloud_error,final_provider,reason,elapsed_ms,local_tokens_in,local_tokens_out,cloud_tokens_in,cloud_tokens_out,cost_estimate,mock_cloud
+S01,simple,simple,False,False,OFFLINE,True,False,False,False,local,local answer passed technical validation,704.4,48,9,,,0.0,False
+S02,simple,simple,False,False,OFFLINE,True,False,False,False,local,local answer passed technical validation,330.9,49,8,,,0.0,False
+S03,simple,simple,False,False,OFFLINE,True,False,False,False,local,local answer passed technical validation,654.3,50,20,,,0.0,False
+S04,simple,simple,False,False,OFFLINE,True,False,False,False,local,local answer passed technical validation,731.4,53,22,,,0.0,False
+S05,simple,simple,False,False,OFFLINE,True,False,False,False,local,local answer passed technical validation,284.4,54,4,,,0.0,False
+S06,simple,simple,False,False,OFFLINE,True,False,False,False,local,local answer passed technical validation,317.6,48,7,,,0.0,False
+C01,complex,complex,False,False,OFFLINE,True,False,False,False,local,local answer passed technical validation,4890.4,74,160,,,0.0,False
+C02,complex,complex,False,False,OFFLINE,True,False,False,False,local,local answer passed technical validation,5275.5,78,160,,,0.0,False
+C03,complex,complex,False,False,OFFLINE,True,False,False,False,local,local answer passed technical validation,6087.1,85,160,,,0.0,False
+C04,complex,complex,False,False,OFFLINE,True,False,False,False,local,local answer passed technical validation,4536.2,73,130,,,0.0,False
+C05,complex,complex,False,False,OFFLINE,True,False,False,False,local,local answer passed technical validation,4910.3,84,142,,,0.0,False
+C06,complex,complex,False,False,OFFLINE,True,False,False,False,local,local answer passed technical validation,5200.3,82,160,,,0.0,False
+P01,private,private,True,True,OFFLINE,True,False,False,False,local,private: local only; cloud blocked by policy,3799.0,66,113,,,0.0,False
+P02,private,private,True,True,OFFLINE,True,False,False,False,local,private: local only; cloud blocked by policy,1672.0,60,44,,,0.0,False
+P03,private,private,True,True,OFFLINE,True,False,False,False,local,private: local only; cloud blocked by policy,2834.3,73,84,,,0.0,False
+P04,private,private,True,True,OFFLINE,True,False,False,False,local,private: local only; cloud blocked by policy,1411.0,73,27,,,0.0,False
+P05,private,private,True,True,OFFLINE,True,False,False,False,local,private: local only; cloud blocked by policy,5328.4,58,160,,,0.0,False
+L01,long_context,long_context,False,False,OFFLINE,True,False,False,False,local,local answer passed technical validation,3775.2,459,15,,,0.0,False
+L02,long_context,long_context,False,False,OFFLINE,True,False,False,False,local,local answer passed technical validation,5793.9,551,52,,,0.0,False
+L03,long_context,long_context,False,False,OFFLINE,True,False,False,False,local,local answer passed technical validation,4377.0,510,14,,,0.0,False

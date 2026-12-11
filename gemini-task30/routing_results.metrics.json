@@ -1,0 +1,28 @@
+{
+  "total": 20,
+  "local_final": 20,
+  "cloud_final": 0,
+  "local_share": 1.0,
+  "cloud_attempted": 0,
+  "cloud_failed": 0,
+  "privacy_protected": 5,
+  "privacy_kept": 20,
+  "privacy_kept_share": 1.0,
+  "local_valid": 20,
+  "offline": 20,
+  "online": 0,
+  "mock_cloud_calls": 0,
+  "all_cloud_cost_estimate": 0.00234966,
+  "cloud_cost_all_attempts": 0.0,
+  "real_cloud_cost_estimate": 0.0,
+  "estimated_savings": 0.00234966,
+  "local_tokens_in": 2628,
+  "local_tokens_out": 1491,
+  "cloud_tokens_in": 0,
+  "cloud_tokens_out": 0,
+  "avg_elapsed_ms": 3145.7,
+  "pricing_per_1m": {
+    "input": 0.27,
+    "output": 1.1
+  }
+}

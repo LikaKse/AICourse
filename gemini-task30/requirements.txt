@@ -1,0 +1,4 @@
+# Day30 uses only the Python standard library.
+# No third-party runtime dependencies are required.
+#
+# Optional: none.
